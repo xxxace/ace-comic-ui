@@ -1,0 +1,211 @@
+{
+  "ac": {
+    "color": {
+      "$type": "color",
+      "neutral": {
+        "0": { "$value": "#ffffff" },
+        "25": { "$value": "#f8fafc" },
+        "50": { "$value": "#f3f5f9" },
+        "100": { "$value": "#ebf0f7" },
+        "200": { "$value": "#dde3ee" },
+        "300": { "$value": "#c6cfde" },
+        "400": { "$value": "#94a3b8" },
+        "500": { "$value": "#64748b" },
+        "600": { "$value": "#4b5563" },
+        "700": { "$value": "#334155" },
+        "800": { "$value": "#222634" },
+        "850": { "$value": "#171a23" },
+        "900": { "$value": "#0f1117" },
+        "950": { "$value": "#0d0e14" },
+        "1000": { "$value": "#050608" }
+      },
+      "zinc": {
+        "100": { "$value": "#f4f4f5" },
+        "200": { "$value": "#e4e4e7" },
+        "400": { "$value": "#a1a1aa" },
+        "500": { "$value": "#71717a" },
+        "600": { "$value": "#52525b" },
+        "800": { "$value": "#27272a" },
+        "900": { "$value": "#18181b" },
+        "950": { "$value": "#0a0a0a" }
+      },
+      "cobalt": {
+        "100": { "$value": "#dbeafe" },
+        "400": { "$value": "#60a5fa" },
+        "500": { "$value": "#3b82f6" },
+        "600": { "$value": "#2563eb" },
+        "700": { "$value": "#1d4ed8" }
+      },
+      "cyan": {
+        "100": { "$value": "#cffafe" },
+        "400": { "$value": "#22d3ee" },
+        "500": { "$value": "#06b6d4" },
+        "700": { "$value": "#0369a1" }
+      },
+      "sky": {
+        "400": { "$value": "#38bdf8" },
+        "700": { "$value": "#0369a1" }
+      },
+      "crimson": {
+        "100": { "$value": "#ffe4e8" },
+        "400": { "$value": "#fb7185" },
+        "500": { "$value": "#f43f5e" },
+        "600": { "$value": "#dc264c" },
+        "700": { "$value": "#be123c" }
+      },
+      "emerald": {
+        "400": { "$value": "#34d399" },
+        "700": { "$value": "#047857" }
+      },
+      "tangerine": {
+        "400": { "$value": "#fb923c" },
+        "700": { "$value": "#c2410c" }
+      },
+      "indigo": {
+        "950": { "$value": "#0b1020" }
+      },
+      "inkAlpha": {
+        "12": { "$value": "rgba(13, 14, 20, 0.12)" },
+        "16": { "$value": "rgba(13, 14, 20, 0.16)" },
+        "24": { "$value": "rgba(13, 14, 20, 0.24)" },
+        "56": { "$value": "rgba(13, 14, 20, 0.56)" }
+      },
+      "chalkAlpha": {
+        "14": { "$value": "rgba(244, 246, 250, 0.14)" },
+        "22": { "$value": "rgba(244, 246, 250, 0.22)" },
+        "64": { "$value": "rgba(5, 6, 8, 0.64)" }
+      }
+    },
+    "stroke": {
+      "$type": "dimension",
+      "none": { "$value": "0px" },
+      "hairline": { "$value": "1px" },
+      "sm": { "$value": "1.5px" },
+      "md": { "$value": "2px" },
+      "lg": { "$value": "3px" },
+      "xl": { "$value": "4px" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": { "$value": "0px" },
+      "xs": { "$value": "4px" },
+      "sm": { "$value": "6px" },
+      "md": { "$value": "12px" },
+      "lg": { "$value": "16px" },
+      "xl": { "$value": "24px" },
+      "pill": { "$value": "9999px" }
+    },
+    "space": {
+      "$type": "dimension",
+      "0": { "$value": "0px" },
+      "1": { "$value": "4px" },
+      "2": { "$value": "8px" },
+      "3": { "$value": "12px" },
+      "4": { "$value": "16px" },
+      "5": { "$value": "20px" },
+      "6": { "$value": "24px" },
+      "8": { "$value": "32px" },
+      "10": { "$value": "40px" },
+      "12": { "$value": "48px" }
+    },
+    "shadow": {
+      "offset": {
+        "$type": "dimension",
+        "none": { "$value": "0px" },
+        "sm": { "$value": "2px" },
+        "md": { "$value": "3px" },
+        "lg": { "$value": "4px" },
+        "xl": { "$value": "6px" }
+      }
+    },
+    "halftone": {
+      "size": {
+        "$type": "dimension",
+        "sm": { "$value": "6px" },
+        "md": { "$value": "8px" },
+        "lg": { "$value": "10px" }
+      },
+      "dot": {
+        "$type": "dimension",
+        "sm": { "$value": "1.1px" },
+        "md": { "$value": "1.5px" },
+        "lg": { "$value": "2px" }
+      }
+    },
+    "tilt": {
+      "$type": "string",
+      "none": { "$value": "0deg" },
+      "subtle": { "$value": "-1deg" },
+      "subtle-pos": { "$value": "1deg" },
+      "sfx": { "$value": "-6deg" }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": "\"Inter\", \"HarmonyOS Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, -apple-system, sans-serif"
+        },
+        "display": {
+          "$value": "\"Archivo Black\", \"HarmonyOS Sans SC\", \"PingFang SC\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif"
+        },
+        "mono": {
+          "$value": "\"JetBrains Mono\", \"Cascadia Code\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        }
+      },
+      "size": {
+        "$type": "dimension",
+        "xs": { "$value": "12px" },
+        "sm": { "$value": "14px" },
+        "md": { "$value": "16px" },
+        "lg": { "$value": "18px" },
+        "xl": { "$value": "22px" },
+        "2xl": { "$value": "28px" },
+        "sfx": { "$value": "36px" }
+      },
+      "weight": {
+        "$type": "number",
+        "regular": { "$value": 400 },
+        "medium": { "$value": 500 },
+        "semibold": { "$value": 600 },
+        "bold": { "$value": 700 },
+        "black": { "$value": 900 }
+      },
+      "lineHeight": {
+        "$type": "number",
+        "tight": { "$value": 1.15 },
+        "snug": { "$value": 1.3 },
+        "normal": { "$value": 1.5 },
+        "relaxed": { "$value": 1.65 }
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "instant": { "$value": "0ms" },
+        "press": { "$value": "80ms" },
+        "snappy": { "$value": "140ms" },
+        "pop": { "$value": "220ms" },
+        "panel": { "$value": "280ms" },
+        "impact": { "$value": "420ms" }
+      },
+      "easing": {
+        "$type": "string",
+        "snappy": { "$value": "cubic-bezier(0.2, 0.9, 0.3, 1)" },
+        "overshoot": { "$value": "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+        "exit": { "$value": "cubic-bezier(0.4, 0, 1, 1)" },
+        "stepped": { "$value": "steps(4, end)" }
+      }
+    },
+    "z": {
+      "$type": "number",
+      "base": { "$value": 0 },
+      "sticky": { "$value": 100 },
+      "dropdown": { "$value": 1000 },
+      "overlay": { "$value": 1200 },
+      "modal": { "$value": 1300 },
+      "popover": { "$value": 1400 },
+      "toast": { "$value": 1500 },
+      "tooltip": { "$value": 1600 }
+    }
+  }
+}

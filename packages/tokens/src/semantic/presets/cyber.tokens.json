@@ -1,0 +1,19 @@
+{
+  "ac": {
+    "color": {
+      "$type": "color",
+      "canvas": { "$value": "{ac.color.neutral.25}" },
+      "ink": { "$value": "{ac.color.indigo.950}" },
+      "border": { "$value": "{ac.color.indigo.950}" },
+      "shadow": { "$value": "{ac.color.indigo.950}" },
+      "primary": { "$value": "{ac.color.cyan.700}" },
+      "primary-hover": { "$value": "{ac.color.cobalt.700}" },
+      "primary-subtle": { "$value": "{ac.color.cyan.100}" },
+      "on-primary": { "$value": "{ac.color.neutral.0}" },
+      "secondary": { "$value": "{ac.color.cyan.500}" },
+      "on-secondary": { "$value": "{ac.color.indigo.950}" },
+      "shadow-accent": { "$value": "{ac.color.cyan.500}" },
+      "focus-ring": { "$value": "{ac.color.cyan.700}" }
+    }
+  }
+}

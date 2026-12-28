@@ -1,0 +1,42 @@
+{
+  "ac": {
+    "color": {
+      "$type": "color",
+      "canvas": { "$value": "{ac.color.neutral.900}" },
+      "surface": { "$value": "{ac.color.neutral.850}" },
+      "surface-muted": { "$value": "{ac.color.neutral.800}" },
+      "surface-elevated": { "$value": "{ac.color.neutral.800}" },
+      "ink": { "$value": "{ac.color.neutral.50}" },
+      "ink-muted": { "$value": "{ac.color.neutral.300}" },
+      "ink-inverse": { "$value": "{ac.color.neutral.900}" },
+      "border": { "$value": "{ac.color.neutral.50}" },
+      "border-subtle": { "$value": "{ac.color.neutral.700}" },
+      "shadow": { "$value": "{ac.color.neutral.500}" },
+      "shadow-accent": { "$value": "{ac.color.cobalt.400}" },
+      "overlay": { "$value": "{ac.color.chalkAlpha.64}" },
+      "primary": { "$value": "{ac.color.cobalt.400}" },
+      "primary-hover": { "$value": "{ac.color.cobalt.500}" },
+      "primary-subtle": { "$value": "{ac.color.neutral.800}" },
+      "on-primary": { "$value": "{ac.color.neutral.900}" },
+      "secondary": { "$value": "{ac.color.cyan.400}" },
+      "secondary-subtle": { "$value": "{ac.color.neutral.800}" },
+      "on-secondary": { "$value": "{ac.color.neutral.900}" },
+      "impact": { "$value": "{ac.color.crimson.400}" },
+      "impact-hover": { "$value": "{ac.color.crimson.500}" },
+      "impact-subtle": { "$value": "{ac.color.neutral.800}" },
+      "on-impact": { "$value": "{ac.color.neutral.900}" },
+      "danger": { "$value": "{ac.color.crimson.400}" },
+      "danger-hover": { "$value": "{ac.color.crimson.500}" },
+      "on-danger": { "$value": "{ac.color.neutral.900}" },
+      "success": { "$value": "{ac.color.emerald.400}" },
+      "on-success": { "$value": "{ac.color.neutral.900}" },
+      "warning": { "$value": "{ac.color.tangerine.400}" },
+      "on-warning": { "$value": "{ac.color.neutral.900}" },
+      "info": { "$value": "{ac.color.sky.400}" },
+      "on-info": { "$value": "{ac.color.neutral.900}" },
+      "focus-ring": { "$value": "{ac.color.cobalt.400}" },
+      "halftone": { "$value": "{ac.color.chalkAlpha.14}" },
+      "speedline": { "$value": "{ac.color.chalkAlpha.22}" }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
+
+@layer ac.reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--ac-color-canvas);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    line-height: var(--ac-font-line-height-normal);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}

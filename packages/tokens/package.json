@@ -1,0 +1,21 @@
+{
+  "name": "@ace-comic/tokens",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": ["*.css", "./dist/**/*.css"],
+  "exports": {
+    "./css": "./dist/tokens.css",
+    "./reset": "./dist/reset.css",
+    "./tailwind": "./dist/tokens.tailwind.css",
+    "./json": "./dist/tokens.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "echo ok"
+  },
+  "devDependencies": {
+    "style-dictionary": "catalog:"
+  }
+}
