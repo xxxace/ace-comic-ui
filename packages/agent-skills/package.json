@@ -1,0 +1,10 @@
+{
+  "name": "@ace-comic/agent-skills",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "files": ["skills"],
+  "scripts": {
+    "typecheck": "echo ok"
+  }
+}

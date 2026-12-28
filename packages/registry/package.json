@@ -1,0 +1,17 @@
+{
+  "name": "@ace-comic/registry",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    "./index": "./dist/index.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "echo ok"
+  },
+  "dependencies": {
+    "@ace-comic/tokens": "workspace:*"
+  }
+}

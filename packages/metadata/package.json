@@ -1,0 +1,23 @@
+{
+  "name": "@ace-comic/metadata",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": {
+    "./manifest": "./dist/component-manifest.json",
+    "./web-types": "./dist/web-types.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsx ./scripts/build.ts",
+    "typecheck": "echo ok"
+  },
+  "dependencies": {
+    "@ace-comic/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vue-component-meta": "catalog:"
+  }
+}

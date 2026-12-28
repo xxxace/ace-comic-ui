@@ -1,0 +1,114 @@
+{
+  "name": "@ace-comic/ui",
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "**/*.css",
+    "./dist/**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./resolver": {
+      "types": "./dist/resolver.d.ts",
+      "import": "./dist/resolver.js"
+    },
+    "./accordion/style.css": "./dist/accordion/style.css",
+    "./alert/style.css": "./dist/alert/style.css",
+    "./alert-dialog/style.css": "./dist/alert-dialog/style.css",
+    "./avatar/style.css": "./dist/avatar/style.css",
+    "./badge/style.css": "./dist/badge/style.css",
+    "./breadcrumb/style.css": "./dist/breadcrumb/style.css",
+    "./button/style.css": "./dist/button/style.css",
+    "./card/style.css": "./dist/card/style.css",
+    "./checkbox/style.css": "./dist/checkbox/style.css",
+    "./combobox/style.css": "./dist/combobox/style.css",
+    "./comic-grid/style.css": "./dist/comic-grid/style.css",
+    "./command/style.css": "./dist/command/style.css",
+    "./config-provider/style.css": "./dist/config-provider/style.css",
+    "./countdown/style.css": "./dist/countdown/style.css",
+    "./dialog/style.css": "./dist/dialog/style.css",
+    "./divider/style.css": "./dist/divider/style.css",
+    "./drawer/style.css": "./dist/drawer/style.css",
+    "./dropdown-menu/style.css": "./dist/dropdown-menu/style.css",
+    "./empty/style.css": "./dist/empty/style.css",
+    "./field/style.css": "./dist/field/style.css",
+    "./form/style.css": "./dist/form/style.css",
+    "./halftone/style.css": "./dist/halftone/style.css",
+    "./image/style.css": "./dist/image/style.css",
+    "./impact-burst/style.css": "./dist/impact-burst/style.css",
+    "./input/style.css": "./dist/input/style.css",
+    "./keypad/style.css": "./dist/keypad/style.css",
+    "./knob/style.css": "./dist/knob/style.css",
+    "./lightbox/style.css": "./dist/lightbox/style.css",
+    "./like-button/style.css": "./dist/like-button/style.css",
+    "./list/style.css": "./dist/list/style.css",
+    "./number-input/style.css": "./dist/number-input/style.css",
+    "./onomatopoeia/style.css": "./dist/onomatopoeia/style.css",
+    "./pagination/style.css": "./dist/pagination/style.css",
+    "./panel/style.css": "./dist/panel/style.css",
+    "./pin-input/style.css": "./dist/pin-input/style.css",
+    "./popover/style.css": "./dist/popover/style.css",
+    "./progress/style.css": "./dist/progress/style.css",
+    "./radio-group/style.css": "./dist/radio-group/style.css",
+    "./rating/style.css": "./dist/rating/style.css",
+    "./result/style.css": "./dist/result/style.css",
+    "./segmented/style.css": "./dist/segmented/style.css",
+    "./select/style.css": "./dist/select/style.css",
+    "./skeleton/style.css": "./dist/skeleton/style.css",
+    "./slide-confirm/style.css": "./dist/slide-confirm/style.css",
+    "./slider/style.css": "./dist/slider/style.css",
+    "./speech-bubble/style.css": "./dist/speech-bubble/style.css",
+    "./speed-lines/style.css": "./dist/speed-lines/style.css",
+    "./spinner/style.css": "./dist/spinner/style.css",
+    "./steps/style.css": "./dist/steps/style.css",
+    "./sticker/style.css": "./dist/sticker/style.css",
+    "./strip/style.css": "./dist/strip/style.css",
+    "./switch/style.css": "./dist/switch/style.css",
+    "./table/style.css": "./dist/table/style.css",
+    "./tabs/style.css": "./dist/tabs/style.css",
+    "./tag/style.css": "./dist/tag/style.css",
+    "./textarea/style.css": "./dist/textarea/style.css",
+    "./toast/style.css": "./dist/toast/style.css",
+    "./tooltip/style.css": "./dist/tooltip/style.css",
+    "./upload/style.css": "./dist/upload/style.css",
+    "./voice-pulse/style.css": "./dist/voice-pulse/style.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./reset.css": "./dist/reset.css",
+    "./style.css": "./dist/style.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./volar": {
+      "types": "./volar.d.ts"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "volar.d.ts"
+  ],
+  "scripts": {
+    "build": "tsdown && node ./scripts/copy-assets.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ace-comic/components": "workspace:*",
+    "@ace-comic/hooks": "workspace:*",
+    "@ace-comic/icons": "workspace:*",
+    "@ace-comic/motion": "workspace:*",
+    "@ace-comic/resolver": "workspace:*",
+    "@ace-comic/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5.0"
+  },
+  "devDependencies": {
+    "vue": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
