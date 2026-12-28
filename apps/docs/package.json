@@ -1,0 +1,20 @@
+{
+  "name": "@ace-comic/docs",
+  "private": true,
+  "version": "0.0.1",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview",
+    "typecheck": "echo ok"
+  },
+  "dependencies": {
+    "@ace-comic/ui": "workspace:*",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "vitepress": "catalog:"
+  }
+}
