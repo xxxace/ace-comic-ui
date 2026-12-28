@@ -1,0 +1,8 @@
+pre-commit:
+  parallel: true
+  commands:
+    oxlint:
+      glob: "*.{ts,tsx,js,mjs,vue}"
+      run: pnpm oxlint {staged_files}
+    verify:
+      run: pnpm verify:repo

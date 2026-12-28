@@ -1,0 +1,4 @@
+# .cursor/rules/project.mdc (thin pointer to AGENTS.md)
+Follow `AGENTS.md` at repository root and the closest nested `AGENTS.md` (e.g., `packages/components/AGENTS.md`) before making edits.
+Check `docs/adr/` before changing dependencies, build tools, CSS layering, or public component APIs.
+Respect `LICENSE`: no Anthropic / Claude integrations or `CLAUDE.md`.

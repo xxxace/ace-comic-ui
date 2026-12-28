@@ -1,0 +1,53 @@
+{
+  "name": "ace-comic-ui",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ace-comic/playground dev",
+    "docs:dev": "pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/docs dev",
+    "docs:build": "pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/docs build",
+    "build:tokens": "pnpm --filter @ace-comic/tokens build",
+    "build": "pnpm --filter @ace-comic/tokens build && pnpm --filter @ace-comic/hooks build && pnpm --filter @ace-comic/motion build && pnpm --filter @ace-comic/icons build && pnpm --filter @ace-comic/resolver build && pnpm --filter @ace-comic/components build && pnpm --filter @ace-comic/ui build && pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/registry build && pnpm --filter @ace-comic/cli build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "oxlint && eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "verify:repo": "tsx scripts/check-repo.ts",
+    "sync:exports": "tsx scripts/sync-exports.ts",
+    "gen:component": "tsx scripts/gen-component.ts",
+    "changeset": "changeset",
+    "prepare": "node -e \"if (require('node:fs').existsSync('.git')) require('node:child_process').execSync('lefthook install', { stdio: 'inherit' })\""
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "catalog:",
+    "@changesets/cli": "catalog:",
+    "@eslint/js": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "@vitest/browser": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "@vue/test-utils": "catalog:",
+    "axe-core": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-vue": "catalog:",
+    "happy-dom": "catalog:",
+    "lefthook": "catalog:",
+    "oxlint": "catalog:",
+    "playwright": "catalog:",
+    "prettier": "catalog:",
+    "publint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-eslint-parser": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
