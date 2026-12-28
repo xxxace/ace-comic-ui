@@ -1,0 +1,6 @@
+@layer ac.components {
+  .ac-config-provider {
+    background-color: var(--ac-color-canvas);
+    color: var(--ac-color-ink);
+  }
+}

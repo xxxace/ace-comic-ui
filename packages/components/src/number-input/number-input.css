@@ -1,0 +1,94 @@
+@layer ac.components {
+  .ac-number-input {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 40px;
+    padding-inline: var(--ac-space-1);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-number-input:focus-within {
+    border-color: var(--ac-color-focus-ring);
+  }
+
+  .ac-number-input:has(:focus-visible) {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-number-input[data-disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .ac-number-input__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 30px;
+    block-size: 30px;
+    padding: 0;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    cursor: pointer;
+    transition:
+      background-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-number-input__btn:not(:disabled):hover {
+      background-color: var(--ac-color-surface-muted);
+    }
+  }
+
+  .ac-number-input__btn:not(:disabled):active {
+    transform: scale(0.9);
+  }
+
+  .ac-number-input__btn:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ac-number-input__btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ac-number-input__input {
+    min-inline-size: 48px;
+    inline-size: 56px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: var(--ac-font-family-mono);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-number-input__btn {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-number-input,
+    .ac-number-input__btn {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+  }
+}

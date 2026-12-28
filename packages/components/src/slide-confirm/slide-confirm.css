@@ -1,0 +1,135 @@
+@layer ac.components {
+  .ac-slide-confirm {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: min(320px, 100%);
+    block-size: 48px;
+    padding: 4px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-color-shadow);
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    transition:
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-slide-confirm__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 0;
+    background-color: var(--ac-color-primary-subtle);
+    border-radius: inherit;
+    pointer-events: none;
+    transition: inline-size var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-slide-confirm.is-dragging .ac-slide-confirm__fill,
+  .ac-slide-confirm.is-dragging .ac-slide-confirm__thumb {
+    transition: none;
+  }
+
+  .ac-slide-confirm.is-confirmed {
+    background-color: var(--ac-color-ink);
+    color: var(--ac-color-ink-inverse);
+    animation: ac-slide-pop 280ms var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-slide-confirm.is-confirmed .ac-slide-confirm__fill {
+    display: none;
+  }
+
+  .ac-slide-confirm__thumb {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 0;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-secondary);
+    color: var(--ac-color-ink);
+    cursor: grab;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transition: transform var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-slide-confirm.is-confirmed .ac-slide-confirm__thumb {
+    margin-inline-start: auto;
+    border-color: var(--ac-color-surface);
+    background-color: var(--ac-color-secondary);
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .ac-slide-confirm__thumb:active:not(:disabled) {
+    cursor: grabbing;
+  }
+
+  .ac-slide-confirm__thumb:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-slide-confirm__thumb:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .ac-slide-confirm__label {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 44px;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-slide-confirm,
+    .ac-slide-confirm__fill,
+    .ac-slide-confirm__thumb {
+      transition: none;
+    }
+
+    .ac-slide-confirm.is-confirmed {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-slide-confirm,
+    .ac-slide-confirm__thumb {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+  }
+
+  @keyframes ac-slide-pop {
+    0% {
+      transform: scale(0.97);
+    }
+    55% {
+      transform: scale(1.03);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

@@ -1,0 +1,121 @@
+@layer ac.components {
+  .ac-onomatopoeia {
+    --ac-sfx-color: var(--ac-color-ink);
+    --ac-sfx-stroke: var(--ac-color-surface);
+    --ac-sfx-accent: var(--ac-color-secondary);
+    --ac-sfx-shadow: var(--ac-color-shadow);
+    --ac-sfx-size: var(--ac-font-size-2xl);
+    --ac-sfx-halo: 2.5px;
+    --ac-sfx-off: 3px;
+    --ac-sfx-off2: 5px;
+    --ac-sfx-tilt: 0deg;
+
+    display: inline-block;
+    position: relative;
+    line-height: 1;
+    user-select: none;
+    transform: rotate(var(--ac-sfx-tilt)) skewX(-9deg);
+    transform-origin: center;
+  }
+
+  .ac-onomatopoeia.is-tilted {
+    --ac-sfx-tilt: var(--ac-tilt-sfx);
+  }
+
+  /* Sizes scale typography, clean halo radius, and hard drop block proportionally. */
+  .ac-onomatopoeia--sm {
+    --ac-sfx-size: var(--ac-font-size-lg);
+    --ac-sfx-halo: 1.8px;
+    --ac-sfx-off: 2px;
+    --ac-sfx-off2: 3.5px;
+  }
+
+  .ac-onomatopoeia--lg {
+    --ac-sfx-size: var(--ac-font-size-sfx);
+    --ac-sfx-halo: 3.2px;
+    --ac-sfx-off: 3.5px;
+    --ac-sfx-off2: 6px;
+  }
+
+  .ac-onomatopoeia--xl {
+    --ac-sfx-size: 52px;
+    --ac-sfx-halo: 4px;
+    --ac-sfx-off: 4.5px;
+    --ac-sfx-off2: 7.5px;
+  }
+
+  /* Tones (zero yellow; crisp comic ink / cobalt / cyan / crimson pairings) */
+  .ac-onomatopoeia--primary {
+    --ac-sfx-color: var(--ac-color-primary);
+    --ac-sfx-accent: var(--ac-color-secondary);
+    --ac-sfx-shadow: var(--ac-color-shadow);
+  }
+
+  .ac-onomatopoeia--secondary {
+    --ac-sfx-color: var(--ac-color-secondary);
+    --ac-sfx-accent: var(--ac-color-ink);
+    --ac-sfx-shadow: var(--ac-color-primary);
+  }
+
+  .ac-onomatopoeia--impact {
+    --ac-sfx-color: var(--ac-color-impact);
+    --ac-sfx-accent: var(--ac-color-secondary);
+    --ac-sfx-shadow: var(--ac-color-shadow);
+  }
+
+  /* Multi-direction circular halo eliminates Chromium's jagged -webkit-text-stroke miter spikes on CJK glyphs. */
+  .ac-onomatopoeia__text {
+    display: inline-block;
+    font-family: var(--ac-font-family-display);
+    font-size: var(--ac-sfx-size);
+    font-weight: var(--ac-font-weight-black);
+    letter-spacing: 0.02em;
+    color: var(--ac-sfx-color);
+    text-shadow:
+      calc(var(--ac-sfx-halo) * -1) 0 0 var(--ac-sfx-stroke),
+      var(--ac-sfx-halo) 0 0 var(--ac-sfx-stroke),
+      0 calc(var(--ac-sfx-halo) * -1) 0 var(--ac-sfx-stroke),
+      0 var(--ac-sfx-halo) 0 var(--ac-sfx-stroke),
+      calc(var(--ac-sfx-halo) * -0.71) calc(var(--ac-sfx-halo) * -0.71) 0 var(--ac-sfx-stroke),
+      calc(var(--ac-sfx-halo) * 0.71) calc(var(--ac-sfx-halo) * -0.71) 0 var(--ac-sfx-stroke),
+      calc(var(--ac-sfx-halo) * -0.71) calc(var(--ac-sfx-halo) * 0.71) 0 var(--ac-sfx-stroke),
+      calc(var(--ac-sfx-halo) * 0.71) calc(var(--ac-sfx-halo) * 0.71) 0 var(--ac-sfx-stroke),
+      var(--ac-sfx-off) var(--ac-sfx-off) 0 var(--ac-sfx-accent),
+      calc(var(--ac-sfx-off) + var(--ac-sfx-halo) * 0.5)
+        calc(var(--ac-sfx-off) + var(--ac-sfx-halo) * 0.5) 0 var(--ac-sfx-accent),
+      var(--ac-sfx-off2) var(--ac-sfx-off2) 0 var(--ac-sfx-shadow);
+  }
+
+  .ac-onomatopoeia.is-pop .ac-onomatopoeia__text {
+    animation: ac-onomatopoeia-pop var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot)
+      both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-onomatopoeia.is-pop .ac-onomatopoeia__text {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-onomatopoeia__text {
+      text-shadow: none;
+      color: CanvasText;
+    }
+  }
+
+  @keyframes ac-onomatopoeia-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.45) rotate(-8deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1.12) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+}

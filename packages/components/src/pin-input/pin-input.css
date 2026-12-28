@@ -1,0 +1,52 @@
+@layer ac.components {
+  .ac-pin-input {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-2);
+  }
+
+  .ac-pin-input__slot {
+    inline-size: 42px;
+    block-size: 46px;
+    padding: 0;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-mono);
+    font-size: var(--ac-font-size-lg);
+    font-weight: var(--ac-font-weight-black);
+    text-align: center;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot),
+      border-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-pin-input__slot:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+    border-color: var(--ac-color-focus-ring);
+    transform: translate3d(-1px, -2px, 0);
+  }
+
+  .ac-pin-input__slot:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-pin-input__slot {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-pin-input__slot {
+      box-shadow: none;
+      border-color: FieldText;
+    }
+  }
+}

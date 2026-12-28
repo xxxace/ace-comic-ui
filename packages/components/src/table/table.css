@@ -1,0 +1,60 @@
+@layer ac.components {
+  .ac-table-wrap {
+    overflow-x: auto;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    color: var(--ac-color-ink);
+  }
+
+  .ac-table__caption {
+    padding: var(--ac-space-3) var(--ac-space-4);
+    text-align: start;
+    font-weight: var(--ac-font-weight-bold);
+    border-block-end: var(--ac-border-width-hairline) solid var(--ac-color-border-subtle);
+  }
+
+  .ac-table__th {
+    padding: var(--ac-space-3) var(--ac-space-4);
+    background-color: var(--ac-color-ink);
+    color: var(--ac-color-ink-inverse);
+    font-weight: var(--ac-font-weight-bold);
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .ac-table__td {
+    padding: var(--ac-space-3) var(--ac-space-4);
+    border-block-start: var(--ac-border-width-hairline) solid var(--ac-color-border-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ac-table.is-striped tbody tr:nth-child(even) {
+    background-color: var(--ac-color-surface-muted);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-table tbody tr:hover {
+      background-color: var(--ac-color-primary-subtle);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-table-wrap {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+
+    .ac-table__th {
+      border-block-end: 2px solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,49 @@
+@layer ac.components {
+  .ac-avatar {
+    --ac-avatar-size: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ac-avatar-size);
+    block-size: var(--ac-avatar-size);
+    overflow: hidden;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface-muted);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-black);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    user-select: none;
+  }
+
+  .ac-avatar--sm {
+    --ac-avatar-size: 32px;
+    font-size: var(--ac-font-size-xs);
+  }
+
+  .ac-avatar--lg {
+    --ac-avatar-size: 56px;
+    font-size: var(--ac-font-size-lg);
+  }
+
+  .ac-avatar--rounded {
+    border-radius: var(--ac-radius-panel);
+  }
+
+  .ac-avatar__image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .ac-avatar__fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

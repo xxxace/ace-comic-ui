@@ -1,0 +1,108 @@
+@layer ac.components {
+  .ac-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    block-size: 30px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .ac-slider[data-disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .ac-slider__track {
+    position: relative;
+    flex-grow: 1;
+    block-size: 12px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    overflow: hidden;
+  }
+
+  .ac-slider__range {
+    position: absolute;
+    block-size: 100%;
+    background-color: var(--ac-color-primary);
+    transition: background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  /* High-energy turbo state matching the reference video slider at max */
+  .ac-slider.is-turbo .ac-slider__range {
+    background-color: var(--ac-color-impact);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0px 6px,
+      var(--ac-color-chalk-alpha-22) 6px 12px
+    );
+  }
+
+  .ac-slider__thumb {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    cursor: grab;
+    transform: scale(1);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot),
+      background-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-slider__thumb::after {
+    content: '';
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-slider:not([data-disabled]) .ac-slider__thumb:hover {
+      transform: scale(1.12);
+    }
+  }
+
+  .ac-slider__thumb:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-slider__thumb:active {
+    cursor: grabbing;
+    background-color: var(--ac-color-secondary);
+    transform: scale(1.16);
+  }
+
+  .ac-slider.is-turbo .ac-slider__thumb::after {
+    background-color: var(--ac-color-impact);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-slider__range,
+    .ac-slider__thumb {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-slider__track,
+    .ac-slider__thumb {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-slider__range {
+      background-color: Highlight;
+    }
+  }
+}

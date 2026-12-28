@@ -1,0 +1,336 @@
+@layer ac.components {
+  .ac-impact-burst {
+    --ac-burst-primary: var(--ac-color-impact);
+    --ac-burst-secondary: var(--ac-color-secondary);
+    --ac-burst-ink: var(--ac-color-ink);
+    --ac-burst-surface: var(--ac-color-surface);
+    --ac-burst-scale: 1;
+
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    vertical-align: middle;
+  }
+
+  .ac-impact-burst.is-bursting {
+    z-index: 10;
+  }
+
+  .ac-impact-burst--primary {
+    --ac-burst-primary: var(--ac-color-primary);
+    --ac-burst-secondary: var(--ac-color-secondary);
+  }
+
+  .ac-impact-burst--secondary {
+    --ac-burst-primary: var(--ac-color-secondary);
+    --ac-burst-secondary: var(--ac-color-primary);
+  }
+
+  .ac-impact-burst--ink {
+    --ac-burst-primary: var(--ac-color-ink);
+    --ac-burst-secondary: var(--ac-color-ink-muted);
+  }
+
+  .ac-impact-burst--sm {
+    --ac-burst-scale: 0.72;
+  }
+
+  .ac-impact-burst--lg {
+    --ac-burst-scale: 1.25;
+  }
+
+  .ac-impact-burst__stage {
+    position: absolute;
+    inset: -72px -96px;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(var(--ac-burst-scale));
+  }
+
+  .ac-impact-burst__content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+  }
+
+  .ac-impact-burst.is-bursting .ac-impact-burst__content {
+    animation: ac-burst-recoil 280ms var(--ac-motion-easing-overshoot) both;
+  }
+
+  .ac-impact-burst__ring {
+    position: absolute;
+    inset: 22% 24%;
+    z-index: 1;
+    border: 3px solid var(--ac-burst-primary);
+    border-radius: var(--ac-radius-pill);
+    pointer-events: none;
+    animation: ac-burst-ring 420ms var(--ac-motion-easing-snappy) forwards;
+  }
+
+  /* Multi-layer starburst polygon rays (instant 0-80ms hit-stop snap -> hold -> fade) */
+  .ac-impact-burst__rays {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: center;
+    animation: ac-burst-rays 560ms var(--ac-motion-easing-snappy) forwards;
+  }
+
+  /* Comic dust puffs popping outward left & right */
+  .ac-impact-burst__puff {
+    position: absolute;
+    z-index: 3;
+    inline-size: 46px;
+    block-size: 32px;
+    fill: var(--ac-burst-surface);
+    stroke: var(--ac-burst-ink);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+
+  .ac-impact-burst__puff--left {
+    inset-inline-start: 4px;
+    inset-block-start: 56%;
+    animation: ac-burst-puff-left 560ms var(--ac-motion-easing-overshoot) forwards;
+  }
+
+  .ac-impact-burst__puff--right {
+    inset-inline-end: 4px;
+    inset-block-start: 56%;
+    animation: ac-burst-puff-right 560ms var(--ac-motion-easing-overshoot) forwards;
+  }
+
+  /* Flying angular cel-shaded manga shards */
+  .ac-impact-burst__shard {
+    position: absolute;
+    z-index: 3;
+    inline-size: 10px;
+    block-size: 10px;
+    background-color: var(--ac-burst-surface);
+    border: 2px solid var(--ac-burst-ink);
+    clip-path: polygon(50% 0%, 100% 42%, 78% 100%, 18% 88%, 0% 34%);
+    transform-origin: center;
+    animation: ac-burst-shard 520ms var(--ac-motion-easing-snappy) forwards;
+  }
+
+  .ac-impact-burst__shard--1 {
+    --ac-shard-x: -96px;
+    --ac-shard-y: -48px;
+    --ac-shard-r: -140deg;
+  }
+
+  .ac-impact-burst__shard--2 {
+    --ac-shard-x: 92px;
+    --ac-shard-y: -54px;
+    --ac-shard-r: 130deg;
+    inline-size: 11px;
+    block-size: 11px;
+  }
+
+  .ac-impact-burst__shard--3 {
+    --ac-shard-x: -88px;
+    --ac-shard-y: 44px;
+    --ac-shard-r: -80deg;
+    background-color: var(--ac-burst-primary);
+  }
+
+  .ac-impact-burst__shard--4 {
+    --ac-shard-x: 98px;
+    --ac-shard-y: 42px;
+    --ac-shard-r: 170deg;
+    background-color: var(--ac-burst-secondary);
+  }
+
+  .ac-impact-burst__shard--5 {
+    --ac-shard-x: -36px;
+    --ac-shard-y: -64px;
+    --ac-shard-r: 70deg;
+    inline-size: 7px;
+    block-size: 7px;
+    background-color: var(--ac-burst-ink);
+  }
+
+  .ac-impact-burst__shard--6 {
+    --ac-shard-x: 44px;
+    --ac-shard-y: 60px;
+    --ac-shard-r: -115deg;
+    inline-size: 8px;
+    block-size: 8px;
+    background-color: var(--ac-burst-primary);
+  }
+
+  /* Optional explicit SFX popup text (clean circular halo, zero jagged miter spikes) */
+  .ac-impact-burst__sfx {
+    position: absolute;
+    inset-block-end: calc(100% + 8px);
+    inset-inline-start: 50%;
+    z-index: 4;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: var(--ac-font-family-display);
+    font-size: var(--ac-font-size-2xl);
+    font-weight: var(--ac-font-weight-black);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--ac-burst-ink);
+    text-shadow:
+      -2.5px 0 0 var(--ac-burst-surface),
+      2.5px 0 0 var(--ac-burst-surface),
+      0 -2.5px 0 var(--ac-burst-surface),
+      0 2.5px 0 var(--ac-burst-surface),
+      -1.8px -1.8px 0 var(--ac-burst-surface),
+      1.8px -1.8px 0 var(--ac-burst-surface),
+      -1.8px 1.8px 0 var(--ac-burst-surface),
+      1.8px 1.8px 0 var(--ac-burst-surface),
+      3px 3px 0 var(--ac-burst-secondary),
+      5px 5px 0 var(--ac-burst-primary);
+    animation: ac-burst-sfx 600ms var(--ac-motion-easing-overshoot) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-impact-burst__stage,
+    .ac-impact-burst__sfx {
+      display: none;
+    }
+
+    .ac-impact-burst.is-bursting .ac-impact-burst__content {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .ac-impact-burst__stage,
+    .ac-impact-burst__sfx {
+      display: none;
+    }
+  }
+
+  @keyframes ac-burst-recoil {
+    0% {
+      transform: scale(0.92);
+    }
+    38% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ac-burst-ring {
+    0% {
+      opacity: 0.95;
+      transform: scale(0.65);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.65);
+    }
+  }
+
+  @keyframes ac-burst-rays {
+    0% {
+      opacity: 0;
+      transform: scale(0.32);
+    }
+    12% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    52% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.16);
+    }
+  }
+
+  @keyframes ac-burst-puff-left {
+    0% {
+      opacity: 0;
+      transform: translate(12px, -50%) scale(0.35);
+    }
+    18% {
+      opacity: 1;
+      transform: translate(-18px, -50%) scale(1.05);
+    }
+    65% {
+      opacity: 0.95;
+      transform: translate(-32px, -58%) scale(1.12);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-44px, -68%) scale(1.24);
+    }
+  }
+
+  @keyframes ac-burst-puff-right {
+    0% {
+      opacity: 0;
+      transform: translate(-12px, -50%) scale(0.35);
+    }
+    18% {
+      opacity: 1;
+      transform: translate(18px, -50%) scale(1.05);
+    }
+    65% {
+      opacity: 0.95;
+      transform: translate(32px, -58%) scale(1.12);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(44px, -68%) scale(1.24);
+    }
+  }
+
+  @keyframes ac-burst-shard {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.4) rotate(0deg);
+    }
+    16% {
+      opacity: 1;
+      transform: translate(calc(var(--ac-shard-x) * 0.45), calc(var(--ac-shard-y) * 0.45))
+        scale(1.1) rotate(calc(var(--ac-shard-r) * 0.4));
+    }
+    68% {
+      opacity: 1;
+      transform: translate(var(--ac-shard-x), var(--ac-shard-y)) scale(0.95)
+        rotate(var(--ac-shard-r));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--ac-shard-x) * 1.15), calc(var(--ac-shard-y) * 1.15 + 10px))
+        scale(0.55) rotate(calc(var(--ac-shard-r) * 1.25));
+    }
+  }
+
+  @keyframes ac-burst-sfx {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(0.45) rotate(-10deg) skewX(-9deg);
+    }
+    16% {
+      opacity: 1;
+      transform: translate(-50%, -6px) scale(1.14) rotate(-5deg) skewX(-9deg);
+    }
+    60% {
+      opacity: 1;
+      transform: translate(-50%, -8px) scale(1) rotate(-6deg) skewX(-9deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -18px) scale(0.96) rotate(-6deg) skewX(-9deg);
+    }
+  }
+}

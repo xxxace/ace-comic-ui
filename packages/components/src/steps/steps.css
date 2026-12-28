@@ -1,0 +1,87 @@
+@layer ac.components {
+  .ac-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ac-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--ac-font-family-sans);
+  }
+
+  .ac-steps__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-2);
+    color: var(--ac-color-ink-muted);
+  }
+
+  .ac-steps__index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 28px;
+    block-size: 28px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-black);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ac-steps__item.is-done .ac-steps__index {
+    background-color: var(--ac-color-success);
+    color: var(--ac-color-on-success);
+  }
+
+  .ac-steps__item.is-active {
+    color: var(--ac-color-ink);
+  }
+
+  .ac-steps__item.is-active .ac-steps__index {
+    background-color: var(--ac-color-primary);
+    color: var(--ac-color-on-primary);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    animation: ac-steps-pop var(--ac-motion-duration-snappy) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-steps__title {
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+  }
+
+  .ac-steps__desc {
+    display: block;
+    font-size: var(--ac-font-size-xs);
+    color: var(--ac-color-ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-steps__item.is-active .ac-steps__index {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-steps__item.is-active .ac-steps__index {
+      box-shadow: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .ac-steps__item.is-done .ac-steps__index {
+      border-color: Highlight;
+    }
+  }
+
+  @keyframes ac-steps-pop {
+    from {
+      transform: scale(0.8);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}

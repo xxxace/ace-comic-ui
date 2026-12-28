@@ -1,0 +1,96 @@
+@layer ac.components {
+  .ac-like-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-2);
+    min-block-size: 40px;
+    padding-inline: var(--ac-space-4);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-mono);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-like-button:not(:disabled):hover {
+      background-color: var(--ac-color-surface-muted);
+      transform: translate3d(-1px, -1px, 0);
+    }
+  }
+
+  .ac-like-button.is-liked {
+    background-color: var(--ac-color-impact-subtle);
+    border-color: var(--ac-color-impact);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-impact);
+  }
+
+  .ac-like-button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ac-color-ink);
+  }
+
+  .ac-like-button.is-liked .ac-like-button__icon {
+    color: var(--ac-color-impact);
+    animation: ac-like-pop 340ms var(--ac-motion-easing-overshoot) both;
+  }
+
+  .ac-like-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .ac-like-button:active:not(:disabled) {
+    transform: translate3d(2px, 2px, 0);
+  }
+
+  .ac-like-button:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-like-button {
+      transition: none;
+    }
+
+    .ac-like-button.is-liked .ac-like-button__icon {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-like-button {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+  }
+
+  @keyframes ac-like-pop {
+    0% {
+      transform: scale(0.7);
+    }
+    45% {
+      transform: scale(1.38) rotate(-8deg);
+    }
+    75% {
+      transform: scale(0.95) rotate(3deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+  }
+}

@@ -1,0 +1,97 @@
+@layer ac.components {
+  .ac-upload {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ac-space-2);
+    box-sizing: border-box;
+    min-block-size: 120px;
+    padding: var(--ac-space-5);
+    border: var(--ac-border-width-default) dashed var(--ac-color-border);
+    border-radius: var(--ac-radius-dialog);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      transform var(--ac-motion-duration-snappy) var(--ac-motion-easing-overshoot);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-upload:not(.is-disabled):hover {
+      background-color: var(--ac-color-surface-muted);
+      transform: translate3d(-1px, -2px, 0);
+    }
+  }
+
+  .ac-upload.is-dragging {
+    border-style: solid;
+    border-color: var(--ac-color-primary);
+    background-color: var(--ac-color-primary-subtle);
+    transform: scale(1.02);
+  }
+
+  .ac-upload.is-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .ac-upload:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-upload.has-screentone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--ac-color-halftone) var(--ac-halftone-dot-md),
+      transparent calc(var(--ac-halftone-dot-md) + 0.4px)
+    );
+    background-size: var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
+    mask-image: linear-gradient(315deg, black 0%, black 16%, transparent 34%);
+    -webkit-mask-image: linear-gradient(315deg, black 0%, black 16%, transparent 34%);
+  }
+
+  .ac-upload__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ac-upload__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-upload {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-upload {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-upload.has-screentone::after {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,133 @@
+@layer ac.components {
+  .ac-countdown {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-space-3);
+    padding: var(--ac-space-5) var(--ac-space-6);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-dialog);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-color-shadow);
+    overflow: hidden;
+    transition: border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  /* Integral bottom-right corner halftone shading matching the reference video timer card */
+  .ac-countdown::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--ac-color-halftone) var(--ac-halftone-dot-sm),
+      transparent calc(var(--ac-halftone-dot-sm) + 0.4px)
+    );
+    background-size: var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
+    mask-image: linear-gradient(315deg, black 0%, black 16%, transparent 32%);
+    -webkit-mask-image: linear-gradient(315deg, black 0%, black 16%, transparent 32%);
+  }
+
+  .ac-countdown.is-done {
+    border-color: var(--ac-color-impact);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-color-impact);
+    animation: ac-countdown-done 360ms var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-countdown__time {
+    position: relative;
+    z-index: 1;
+    font-family: var(--ac-font-family-mono);
+    font-size: var(--ac-font-size-sfx);
+    font-weight: var(--ac-font-weight-black);
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .ac-countdown.is-done .ac-countdown__time {
+    color: var(--ac-color-impact);
+  }
+
+  .ac-countdown__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: var(--ac-space-2);
+  }
+
+  .ac-countdown__btn {
+    min-block-size: 32px;
+    padding-inline: var(--ac-space-3);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-countdown__btn:hover {
+      background-color: var(--ac-color-surface-muted);
+      transform: translate3d(-1px, -1px, 0);
+    }
+  }
+
+  .ac-countdown__btn:active {
+    transform: translate3d(2px, 2px, 0);
+  }
+
+  .ac-countdown__btn:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-countdown,
+    .ac-countdown__btn {
+      transition: none;
+    }
+
+    .ac-countdown.is-done {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-countdown,
+    .ac-countdown__btn {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-countdown::after {
+      display: none;
+    }
+  }
+
+  @keyframes ac-countdown-done {
+    0% {
+      transform: scale(0.95);
+    }
+    45% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

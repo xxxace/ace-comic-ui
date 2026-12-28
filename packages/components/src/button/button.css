@@ -1,0 +1,270 @@
+@layer ac.components {
+  .ac-button {
+    --ac-button-bg: var(--ac-color-surface);
+    --ac-button-bg-hover: var(--ac-color-surface-muted);
+    --ac-button-color: var(--ac-color-ink);
+    --ac-button-border-color: var(--ac-color-border);
+    --ac-button-shadow-color: var(--ac-color-shadow);
+    --ac-button-shadow-offset: var(--ac-shadow-hard-offset);
+    --ac-button-radius: var(--ac-radius-control);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ac-space-2);
+    box-sizing: border-box;
+    min-block-size: 40px;
+    padding-block: var(--ac-space-2);
+    padding-inline: var(--ac-space-5);
+    border: var(--ac-border-width-default) solid var(--ac-button-border-color);
+    border-radius: var(--ac-button-radius);
+    background-color: var(--ac-button-bg);
+    color: var(--ac-button-color);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    line-height: var(--ac-font-line-height-tight);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: var(--ac-button-shadow-offset) var(--ac-button-shadow-offset) 0 0
+      var(--ac-button-shadow-color);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  /* Shapes */
+  .ac-button--rounded {
+    --ac-button-radius: var(--ac-radius-panel);
+  }
+
+  .ac-button--square {
+    --ac-button-radius: var(--ac-radius-field);
+  }
+
+  /* Sizes */
+  .ac-button--sm {
+    min-block-size: 32px;
+    padding-block: var(--ac-space-1);
+    padding-inline: var(--ac-space-3);
+    font-size: var(--ac-font-size-xs);
+    --ac-button-shadow-offset: var(--ac-shadow-hard-sm);
+  }
+
+  .ac-button--lg {
+    min-block-size: 48px;
+    padding-block: var(--ac-space-3);
+    padding-inline: var(--ac-space-6);
+    font-size: var(--ac-font-size-md);
+    --ac-button-shadow-offset: var(--ac-shadow-hard-lg);
+  }
+
+  .ac-button.is-icon-only {
+    inline-size: 40px;
+    padding-inline: 0;
+  }
+
+  .ac-button--sm.is-icon-only {
+    inline-size: 32px;
+  }
+
+  .ac-button--lg.is-icon-only {
+    inline-size: 48px;
+  }
+
+  .ac-button.is-block {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  /* Variants */
+  .ac-button--primary {
+    --ac-button-bg: var(--ac-color-primary);
+    --ac-button-bg-hover: var(--ac-color-primary-hover);
+    --ac-button-color: var(--ac-color-on-primary);
+  }
+
+  .ac-button--secondary {
+    --ac-button-bg: var(--ac-color-secondary);
+    --ac-button-bg-hover: var(--ac-color-secondary-subtle);
+    --ac-button-color: var(--ac-color-on-secondary);
+  }
+
+  .ac-button--impact,
+  .ac-button--danger {
+    --ac-button-bg: var(--ac-color-impact);
+    --ac-button-bg-hover: var(--ac-color-impact-hover);
+    --ac-button-color: var(--ac-color-on-impact);
+  }
+
+  .ac-button--ghost {
+    --ac-button-bg: transparent;
+    --ac-button-bg-hover: var(--ac-color-surface-muted);
+    --ac-button-border-color: transparent;
+    --ac-button-shadow-offset: 0px;
+  }
+
+  .ac-button--link {
+    --ac-button-bg: transparent;
+    --ac-button-bg-hover: transparent;
+    --ac-button-color: var(--ac-color-primary);
+    --ac-button-border-color: transparent;
+    --ac-button-shadow-offset: 0px;
+    min-block-size: 28px;
+    padding-inline: var(--ac-space-1);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Shadow overrides */
+  .ac-button--shadow-none {
+    --ac-button-shadow-offset: 0px;
+    box-shadow: none;
+  }
+
+  .ac-button--shadow-accent {
+    --ac-button-shadow-color: var(--ac-color-shadow-accent);
+  }
+
+  .ac-button--shadow-ink {
+    --ac-button-shadow-color: var(--ac-color-shadow);
+  }
+
+  /* Hover & Press (compositor-only transform; guarded against sticky touch hover) */
+  @media (hover: hover) and (pointer: fine) {
+    .ac-button:not(:disabled):not(.is-loading):hover {
+      background-color: var(--ac-button-bg-hover);
+      transform: translate3d(-1px, -1px, 0);
+    }
+
+    .ac-button--ghost:not(:disabled):not(.is-loading):hover,
+    .ac-button--link:not(:disabled):not(.is-loading):hover {
+      transform: none;
+    }
+  }
+
+  .ac-button:not(:disabled):not(.is-loading):active {
+    transform: translate3d(var(--ac-button-shadow-offset), var(--ac-button-shadow-offset), 0);
+  }
+
+  .ac-button--ghost:not(:disabled):not(.is-loading):active,
+  .ac-button--link:not(:disabled):not(.is-loading):active {
+    transform: scale(0.98);
+  }
+
+  .ac-button:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-button:disabled,
+  .ac-button.is-loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ac-button__content {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-1);
+  }
+
+  .ac-button__spinner {
+    position: relative;
+    z-index: 1;
+    inline-size: 1em;
+    block-size: 1em;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--ac-radius-pill);
+    animation: ac-button-spin 0.7s linear infinite;
+  }
+
+  .ac-button__burst {
+    position: absolute;
+    inset: -22px -28px;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ac-button__burst-svg {
+    inline-size: 100%;
+    block-size: 100%;
+    animation: ac-button-burst 440ms var(--ac-motion-easing-snappy) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-button__spinner {
+      animation: none;
+      opacity: 0.75;
+    }
+
+    .ac-button__burst {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-button {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-button--ghost,
+    .ac-button--link {
+      border-color: transparent;
+    }
+
+    .ac-button__burst {
+      display: none;
+    }
+  }
+
+  @media print {
+    .ac-button {
+      box-shadow: none;
+    }
+
+    .ac-button__burst {
+      display: none;
+    }
+  }
+
+  @keyframes ac-button-burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    18% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.14);
+    }
+  }
+
+  @keyframes ac-button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

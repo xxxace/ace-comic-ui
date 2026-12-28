@@ -1,0 +1,85 @@
+@layer ac.components {
+  .ac-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-1);
+    padding-block: var(--ac-space-2);
+    padding-inline: var(--ac-space-4);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-rating__star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 28px;
+    block-size: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ac-color-ink-muted);
+    cursor: pointer;
+    transform: scale(1);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot),
+      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-rating__star.is-filled {
+    color: var(--ac-color-primary);
+    animation: ac-rating-pop 280ms var(--ac-motion-easing-overshoot);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-rating__star:not(:disabled):hover {
+      transform: scale(1.22) rotate(-6deg);
+    }
+  }
+
+  .ac-rating__star:not(:disabled):active {
+    transform: scale(0.88);
+  }
+
+  .ac-rating__star:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 1px;
+    border-radius: var(--ac-radius-pill);
+  }
+
+  .ac-rating__star:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-rating__star {
+      transition: none;
+    }
+
+    .ac-rating__star.is-filled {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-rating {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+  }
+
+  @keyframes ac-rating-pop {
+    0% {
+      transform: scale(0.75);
+    }
+    55% {
+      transform: scale(1.26);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

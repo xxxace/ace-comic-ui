@@ -1,0 +1,130 @@
+@layer ac.components {
+  .ac-knob {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-space-2);
+    font-family: var(--ac-font-family-sans);
+    user-select: none;
+  }
+
+  .ac-knob__dial {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: var(--ac-border-width-strong) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-color-shadow);
+    cursor: grab;
+    touch-action: none;
+    overflow: hidden;
+    transform: scale(1);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot),
+      border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-knob__dial:not([aria-disabled='true']):hover {
+      transform: scale(1.04);
+    }
+  }
+
+  .ac-knob__dial.is-dragging {
+    cursor: grabbing;
+    transform: scale(0.98);
+  }
+
+  .ac-knob__dial.is-max {
+    border-color: var(--ac-color-impact);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-color-impact);
+  }
+
+  .ac-knob__dial[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Integral bottom-arc halftone tone matching the reference video rotary knob */
+  .ac-knob__dial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--ac-color-halftone) var(--ac-halftone-dot-md),
+      transparent calc(var(--ac-halftone-dot-md) + 0.4px)
+    );
+    background-size: var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
+    mask-image: radial-gradient(ellipse 88% 54% at 50% 106%, black 0%, black 42%, transparent 72%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 88% 54% at 50% 106%,
+      black 0%,
+      black 42%,
+      transparent 72%
+    );
+  }
+
+  .ac-knob__dial:focus {
+    outline: none;
+  }
+
+  .ac-knob__dial:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .ac-knob__svg {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .ac-knob__meta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--ac-space-1);
+    line-height: 1.2;
+  }
+
+  .ac-knob__label {
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    color: var(--ac-color-ink);
+  }
+
+  .ac-knob__value {
+    font-family: var(--ac-font-family-mono);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-black);
+    font-variant-numeric: tabular-nums;
+    color: var(--ac-color-primary);
+  }
+
+  .ac-knob.is-max .ac-knob__value {
+    color: var(--ac-color-impact);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-knob__dial {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-knob__dial {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+  }
+}

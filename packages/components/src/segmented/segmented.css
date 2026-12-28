@@ -1,0 +1,87 @@
+@layer ac.components {
+  .ac-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-segmented__item {
+    min-inline-size: 48px;
+    min-block-size: 32px;
+    padding-inline: var(--ac-space-4);
+    border: 0;
+    border-radius: var(--ac-radius-pill);
+    background: transparent;
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    cursor: pointer;
+    transition:
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-segmented__item:not([data-state='on']):not([data-disabled]):hover {
+      background-color: var(--ac-color-surface-muted);
+    }
+  }
+
+  .ac-segmented__item:not([data-disabled]):active {
+    transform: scale(0.94);
+  }
+
+  .ac-segmented__item[data-state='on'] {
+    background-color: var(--ac-color-ink);
+    color: var(--ac-color-ink-inverse);
+    animation: ac-segmented-pop var(--ac-motion-duration-snappy) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-segmented__item:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-segmented__item[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-segmented__item {
+      transition: none;
+    }
+
+    .ac-segmented__item[data-state='on'] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-segmented {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-segmented__item[data-state='on'] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  @keyframes ac-segmented-pop {
+    from {
+      transform: scale(0.92);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}

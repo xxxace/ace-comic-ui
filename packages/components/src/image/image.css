@@ -1,0 +1,31 @@
+@layer ac.components {
+  .ac-image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-color-surface-muted);
+  }
+
+  .ac-image.is-bordered {
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-image__img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .ac-image__fallback {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 96px;
+    color: var(--ac-color-ink-muted);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+  }
+}

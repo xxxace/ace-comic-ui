@@ -1,0 +1,65 @@
+@layer ac.components {
+  .ac-divider {
+    --ac-divider-color: var(--ac-color-border);
+    --ac-divider-width: var(--ac-border-width-default);
+    --ac-divider-style: solid;
+
+    display: flex;
+    align-items: center;
+    gap: var(--ac-space-3);
+    box-sizing: border-box;
+    inline-size: 100%;
+    color: var(--ac-color-ink-muted);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+  }
+
+  .ac-divider--dashed {
+    --ac-divider-style: dashed;
+  }
+
+  .ac-divider--thick {
+    --ac-divider-width: var(--ac-border-width-strong);
+  }
+
+  .ac-divider::before,
+  .ac-divider::after {
+    content: '';
+    flex: 1;
+    border-block-start: var(--ac-divider-width) var(--ac-divider-style) var(--ac-divider-color);
+  }
+
+  .ac-divider:not(.has-label)::after {
+    display: none;
+  }
+
+  .ac-divider--vertical {
+    display: inline-flex;
+    inline-size: auto;
+    block-size: 1.25em;
+    vertical-align: middle;
+  }
+
+  .ac-divider--vertical::before {
+    flex: none;
+    inline-size: 0;
+    block-size: 100%;
+    border-block-start: 0;
+    border-inline-start: var(--ac-divider-width) var(--ac-divider-style) var(--ac-divider-color);
+  }
+
+  .ac-divider--vertical::after {
+    display: none;
+  }
+
+  .ac-divider__label {
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .ac-divider {
+      --ac-divider-color: CanvasText;
+    }
+  }
+}

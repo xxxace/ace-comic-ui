@@ -1,0 +1,94 @@
+@layer ac.components {
+  .ac-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ac-space-1);
+    inline-size: 100%;
+    font-family: var(--ac-font-family-sans);
+  }
+
+  .ac-progress__track {
+    --ac-progress-fill: var(--ac-color-ink);
+
+    position: relative;
+    overflow: hidden;
+    block-size: 14px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+  }
+
+  .ac-progress--primary .ac-progress__track {
+    --ac-progress-fill: var(--ac-color-primary);
+  }
+
+  .ac-progress--secondary .ac-progress__track {
+    --ac-progress-fill: var(--ac-color-secondary);
+  }
+
+  .ac-progress--impact .ac-progress__track {
+    --ac-progress-fill: var(--ac-color-impact);
+  }
+
+  .ac-progress--success .ac-progress__track {
+    --ac-progress-fill: var(--ac-color-success);
+  }
+
+  .ac-progress__indicator {
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: var(--ac-progress-fill);
+    transform-origin: left center;
+    transition: transform var(--ac-motion-duration-panel) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-progress.is-striped .ac-progress__indicator {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0px 8px,
+      var(--ac-color-chalk-alpha-22) 8px 16px
+    );
+    background-size: 22.63px 22.63px;
+    animation: ac-progress-stripe 0.85s linear infinite;
+  }
+
+  .ac-progress__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    color: var(--ac-color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-progress__indicator {
+      transition: none;
+    }
+
+    .ac-progress.is-striped .ac-progress__indicator {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-progress__track {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+
+    .ac-progress__indicator {
+      background-color: Highlight;
+    }
+  }
+
+  @keyframes ac-progress-stripe {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 22.63px 0;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@layer ac.components {
+  .ac-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ac-space-2);
+    font-family: var(--ac-font-family-sans);
+  }
+
+  .ac-field__label {
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    color: var(--ac-color-ink);
+  }
+
+  .ac-field__req {
+    color: var(--ac-color-danger);
+    margin-inline-start: 2px;
+  }
+
+  .ac-field__hint {
+    margin: 0;
+    font-size: var(--ac-font-size-xs);
+    color: var(--ac-color-ink-muted);
+  }
+
+  .ac-field__error {
+    margin: 0;
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    color: var(--ac-color-danger);
+  }
+}

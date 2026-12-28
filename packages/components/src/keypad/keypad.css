@@ -1,0 +1,127 @@
+@layer ac.components {
+  .ac-keypad {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-space-4);
+    font-family: var(--ac-font-family-mono);
+  }
+
+  .ac-keypad__dots {
+    display: flex;
+    gap: var(--ac-space-3);
+  }
+
+  .ac-keypad__dot {
+    inline-size: 14px;
+    block-size: 14px;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    transition: background-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-keypad__dot.is-filled {
+    background-color: var(--ac-color-ink);
+    animation: ac-keypad-dot-pop var(--ac-motion-duration-snappy) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-keypad__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    gap: var(--ac-space-3);
+  }
+
+  .ac-keypad__key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 48px;
+    block-size: 48px;
+    padding: 0;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: inherit;
+    font-size: var(--ac-font-size-md);
+    font-weight: var(--ac-font-weight-bold);
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      background-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-keypad__key:not(:disabled):not(.ac-keypad__key--ghost):hover {
+      background-color: var(--ac-color-surface-muted);
+      transform: translate3d(-1px, -1px, 0);
+    }
+
+    .ac-keypad__key--ghost:not(:disabled):hover {
+      background-color: var(--ac-color-surface-muted);
+    }
+  }
+
+  .ac-keypad__key:active:not(:disabled) {
+    transform: translate3d(2px, 2px, 0);
+  }
+
+  .ac-keypad__key:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .ac-keypad__key:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-keypad__key--ghost {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .ac-keypad__spacer {
+    inline-size: 48px;
+    block-size: 48px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-keypad__dot,
+    .ac-keypad__key {
+      transition: none;
+    }
+
+    .ac-keypad__dot.is-filled {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-keypad__key {
+      box-shadow: none;
+      border-color: ButtonText;
+    }
+
+    .ac-keypad__dot.is-filled {
+      background-color: Highlight;
+    }
+  }
+
+  @keyframes ac-keypad-dot-pop {
+    0% {
+      transform: scale(0.6);
+    }
+    55% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}

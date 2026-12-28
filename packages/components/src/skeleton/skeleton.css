@@ -1,0 +1,54 @@
+@layer ac.components {
+  .ac-skeleton {
+    display: block;
+    inline-size: 100%;
+    block-size: 16px;
+    border: var(--ac-border-width-hairline) solid var(--ac-color-border-subtle);
+    border-radius: var(--ac-radius-field);
+    background-color: var(--ac-color-surface-muted);
+  }
+
+  .ac-skeleton--pill {
+    border-radius: var(--ac-radius-pill);
+  }
+
+  .ac-skeleton--circle {
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: var(--ac-radius-pill);
+    aspect-ratio: 1;
+  }
+
+  .ac-skeleton.is-animated {
+    background-image: linear-gradient(
+      110deg,
+      var(--ac-color-surface-muted) 25%,
+      var(--ac-color-surface) 45%,
+      var(--ac-color-surface-muted) 65%
+    );
+    background-size: 200% 100%;
+    animation: ac-skeleton-shimmer 1.35s var(--ac-motion-easing-snappy) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-skeleton.is-animated {
+      animation: none;
+      background-image: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-skeleton {
+      border-color: CanvasText;
+    }
+  }
+
+  @keyframes ac-skeleton-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}

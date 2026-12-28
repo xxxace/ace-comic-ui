@@ -1,0 +1,71 @@
+@layer ac.components {
+  .ac-sticker {
+    --ac-sticker-bg: var(--ac-color-surface);
+    --ac-sticker-color: var(--ac-color-ink);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--ac-space-2) var(--ac-space-3);
+    border: var(--ac-border-width-strong) solid var(--ac-color-surface);
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-sticker-bg);
+    color: var(--ac-sticker-color);
+    font-family: var(--ac-font-family-display);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-black);
+    box-shadow:
+      0 0 0 var(--ac-border-width-default) var(--ac-color-border),
+      calc(var(--ac-shadow-hard-offset) + 2px) calc(var(--ac-shadow-hard-offset) + 2px) 0 0
+        var(--ac-color-shadow);
+    user-select: none;
+    transition: transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-sticker--primary {
+    --ac-sticker-bg: var(--ac-color-primary);
+    --ac-sticker-color: var(--ac-color-on-primary);
+  }
+
+  .ac-sticker--secondary {
+    --ac-sticker-bg: var(--ac-color-secondary);
+    --ac-sticker-color: var(--ac-color-on-secondary);
+  }
+
+  .ac-sticker--impact {
+    --ac-sticker-bg: var(--ac-color-impact);
+    --ac-sticker-color: var(--ac-color-on-impact);
+  }
+
+  .ac-sticker--ink {
+    --ac-sticker-bg: var(--ac-color-ink);
+    --ac-sticker-color: var(--ac-color-ink-inverse);
+  }
+
+  .ac-sticker.is-draggable {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .ac-sticker.is-draggable:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 4px;
+  }
+
+  .ac-sticker.is-draggable:active {
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-sticker {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-sticker {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+  }
+}

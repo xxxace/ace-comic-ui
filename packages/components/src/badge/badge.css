@@ -1,0 +1,100 @@
+@layer ac.components {
+  .ac-badge {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .ac-badge__content {
+    --ac-badge-bg: var(--ac-color-ink);
+    --ac-badge-color: var(--ac-color-ink-inverse);
+    --ac-badge-border-color: var(--ac-color-border);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 20px;
+    block-size: 20px;
+    padding-inline: 5px;
+    border: var(--ac-border-width-default) solid var(--ac-badge-border-color);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-badge-bg);
+    color: var(--ac-badge-color);
+    font-family: var(--ac-font-family-sans);
+    font-size: 11px;
+    font-weight: var(--ac-font-weight-black);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ac-badge.is-wrapped .ac-badge__content {
+    --ac-badge-border-color: var(--ac-color-surface);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    transform: translate(35%, -35%);
+    z-index: 2;
+    box-shadow: 1.5px 1.5px 0 0 var(--ac-color-shadow);
+  }
+
+  [dir='rtl'] .ac-badge.is-wrapped .ac-badge__content {
+    transform: translate(-35%, -35%);
+  }
+
+  .ac-badge--primary .ac-badge__content {
+    --ac-badge-bg: var(--ac-color-primary);
+    --ac-badge-color: var(--ac-color-on-primary);
+  }
+
+  .ac-badge--secondary .ac-badge__content {
+    --ac-badge-bg: var(--ac-color-secondary);
+    --ac-badge-color: var(--ac-color-on-secondary);
+  }
+
+  .ac-badge--impact .ac-badge__content {
+    --ac-badge-bg: var(--ac-color-impact);
+    --ac-badge-color: var(--ac-color-on-impact);
+  }
+
+  .ac-badge--success .ac-badge__content {
+    --ac-badge-bg: var(--ac-color-success);
+    --ac-badge-color: var(--ac-color-on-success);
+  }
+
+  .ac-badge.is-dot .ac-badge__content {
+    min-inline-size: 10px;
+    inline-size: 10px;
+    block-size: 10px;
+    padding: 0;
+  }
+
+  .ac-badge__content.is-popping {
+    animation: ac-badge-pop var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-badge__content.is-popping {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-badge__content {
+      border-color: CanvasText;
+    }
+  }
+
+  @keyframes ac-badge-pop {
+    0% {
+      transform: translate(35%, -35%) scale(0.7);
+    }
+    55% {
+      transform: translate(35%, -35%) scale(1.22);
+    }
+    100% {
+      transform: translate(35%, -35%) scale(1);
+    }
+  }
+}

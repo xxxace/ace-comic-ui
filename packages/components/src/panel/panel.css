@@ -1,0 +1,153 @@
+@layer ac.components {
+  .ac-panel {
+    --ac-panel-bg: var(--ac-color-surface);
+    --ac-panel-border-color: var(--ac-color-border);
+    --ac-panel-border-width: var(--ac-border-width-default);
+    --ac-panel-radius: var(--ac-radius-panel);
+    --ac-panel-shadow-offset: var(--ac-shadow-hard-offset);
+    --ac-panel-shadow-color: var(--ac-color-shadow);
+    --ac-panel-padding: var(--ac-space-4);
+
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
+    border: var(--ac-panel-border-width) solid var(--ac-panel-border-color);
+    border-radius: var(--ac-panel-radius);
+    background-color: var(--ac-panel-bg);
+    color: var(--ac-color-ink);
+    box-shadow: var(--ac-panel-shadow-offset) var(--ac-panel-shadow-offset) 0 0
+      var(--ac-panel-shadow-color);
+  }
+
+  .ac-panel.is-borderless {
+    border-color: transparent;
+  }
+
+  /* Variants */
+  .ac-panel--muted {
+    --ac-panel-bg: var(--ac-color-surface-muted);
+  }
+
+  .ac-panel--impact {
+    --ac-panel-border-width: var(--ac-border-width-strong);
+    --ac-panel-shadow-color: var(--ac-color-shadow-accent);
+  }
+
+  .ac-panel--flat {
+    --ac-panel-shadow-offset: 0px;
+    box-shadow: none;
+  }
+
+  /* Padding */
+  .ac-panel--pad-none {
+    --ac-panel-padding: 0px;
+  }
+
+  .ac-panel--pad-sm {
+    --ac-panel-padding: var(--ac-space-3);
+  }
+
+  .ac-panel--pad-lg {
+    --ac-panel-padding: var(--ac-space-6);
+  }
+
+  /* Radius */
+  .ac-panel--radius-none {
+    --ac-panel-radius: var(--ac-radius-none);
+  }
+
+  .ac-panel--radius-sm {
+    --ac-panel-radius: var(--ac-radius-field);
+  }
+
+  .ac-panel--radius-lg {
+    --ac-panel-radius: var(--ac-radius-dialog);
+  }
+
+  /* Shadow */
+  .ac-panel--shadow-none {
+    --ac-panel-shadow-offset: 0px;
+    box-shadow: none;
+  }
+
+  .ac-panel--shadow-sm {
+    --ac-panel-shadow-offset: var(--ac-shadow-hard-sm);
+  }
+
+  .ac-panel--shadow-lg {
+    --ac-panel-shadow-offset: var(--ac-shadow-hard-lg);
+  }
+
+  .ac-panel--shadow-accent {
+    --ac-panel-shadow-color: var(--ac-color-shadow-accent);
+  }
+
+  /* Tilt */
+  .ac-panel--tilt-left {
+    transform: rotate(var(--ac-tilt-subtle));
+  }
+
+  .ac-panel--tilt-right {
+    transform: rotate(var(--ac-tilt-subtle-pos));
+  }
+
+  /* Integral cel-shaded comic screen-tone tucked tightly inside the bottom-right rim */
+  .ac-panel--halftone-corner::after,
+  .ac-panel--halftone-full::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        var(--ac-color-halftone) calc(var(--ac-halftone-dot-md) + 0.4px),
+        transparent calc(var(--ac-halftone-dot-md) + 0.7px)
+      ),
+      radial-gradient(
+        var(--ac-color-halftone) var(--ac-halftone-dot-md),
+        transparent calc(var(--ac-halftone-dot-md) + 0.35px)
+      );
+    background-size:
+      var(--ac-halftone-size-sm) var(--ac-halftone-size-sm),
+      var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
+    background-position:
+      0 0,
+      calc(var(--ac-halftone-size-sm) / 2) calc(var(--ac-halftone-size-sm) / 2);
+  }
+
+  .ac-panel--halftone-corner::after {
+    mask-image: linear-gradient(315deg, black 0%, black 12%, transparent 28%);
+    -webkit-mask-image: linear-gradient(315deg, black 0%, black 12%, transparent 28%);
+  }
+
+  .ac-panel__body {
+    position: relative;
+    z-index: 1;
+    padding: var(--ac-panel-padding);
+  }
+
+  @media (forced-colors: active) {
+    .ac-panel {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+
+    .ac-panel--halftone-corner::after,
+    .ac-panel--halftone-full::after {
+      display: none;
+    }
+  }
+
+  @media print {
+    .ac-panel {
+      box-shadow: none;
+    }
+
+    .ac-panel--halftone-corner::after,
+    .ac-panel--halftone-full::after {
+      display: none;
+    }
+  }
+}

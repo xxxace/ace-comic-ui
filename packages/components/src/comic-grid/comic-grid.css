@@ -1,0 +1,15 @@
+@layer ac.components {
+  .ac-comic-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ac-comic-grid-cols, 2), minmax(0, 1fr));
+    gap: var(--ac-comic-grid-gap, var(--ac-space-4));
+    box-sizing: border-box;
+    inline-size: 100%;
+  }
+
+  @media (max-width: 640px) {
+    .ac-comic-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,29 @@
+@layer ac.components {
+  .ac-strip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ac-space-4);
+    inline-size: 100%;
+    box-sizing: border-box;
+  }
+
+  .ac-strip--horizontal {
+    flex-direction: row;
+    padding-block-end: var(--ac-space-2);
+    padding-inline-end: var(--ac-space-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .ac-strip--gap-none {
+    gap: 0;
+  }
+
+  .ac-strip--gap-sm {
+    gap: var(--ac-space-2);
+  }
+
+  .ac-strip--gap-lg {
+    gap: var(--ac-space-6);
+  }
+}

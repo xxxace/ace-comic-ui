@@ -1,0 +1,91 @@
+@layer ac.components {
+  .ac-spinner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-space-2);
+    font-family: var(--ac-font-family-sans);
+    color: var(--ac-color-ink);
+  }
+
+  .ac-spinner__ring {
+    --ac-spinner-size: 48px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--ac-spinner-size);
+    block-size: var(--ac-spinner-size);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Integral bottom-arc halftone tone matching the reference video orbital loader */
+  .ac-spinner__ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--ac-color-halftone) var(--ac-halftone-dot-sm),
+      transparent calc(var(--ac-halftone-dot-sm) + 0.4px)
+    );
+    background-size: var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
+    mask-image: radial-gradient(ellipse 88% 58% at 55% 106%, black 0%, black 42%, transparent 74%);
+    -webkit-mask-image: radial-gradient(
+      ellipse 88% 58% at 55% 106%,
+      black 0%,
+      black 42%,
+      transparent 74%
+    );
+  }
+
+  .ac-spinner__svg {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    animation: ac-spinner-turn 0.9s linear infinite;
+  }
+
+  .ac-spinner--sm .ac-spinner__ring {
+    --ac-spinner-size: 24px;
+    box-shadow: none;
+  }
+
+  .ac-spinner--lg .ac-spinner__ring {
+    --ac-spinner-size: 68px;
+    border-width: var(--ac-border-width-strong);
+  }
+
+  .ac-spinner__label {
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    color: var(--ac-color-ink-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-spinner__svg {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-spinner__ring {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+  }
+
+  @keyframes ac-spinner-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

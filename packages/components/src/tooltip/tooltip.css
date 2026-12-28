@@ -1,0 +1,92 @@
+@layer ac.components {
+  .ac-tooltip__content {
+    --ac-tooltip-bg: var(--ac-color-ink);
+    --ac-tooltip-color: var(--ac-color-ink-inverse);
+    --ac-tooltip-border: var(--ac-color-border);
+
+    box-sizing: border-box;
+    padding-block: var(--ac-space-1);
+    padding-inline: var(--ac-space-3);
+    border: var(--ac-border-width-default) solid var(--ac-tooltip-border);
+    border-radius: var(--ac-radius-field);
+    background-color: var(--ac-tooltip-bg);
+    color: var(--ac-tooltip-color);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    line-height: var(--ac-font-line-height-snug);
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    max-inline-size: 260px;
+    user-select: none;
+    transform-origin: var(--reka-tooltip-content-transform-origin, center);
+  }
+
+  .ac-tooltip__content[data-state='delayed-open'],
+  .ac-tooltip__content[data-state='instant-open'],
+  .ac-tooltip__content[data-state='open'] {
+    animation: ac-tooltip-in var(--ac-motion-duration-snappy) var(--ac-motion-easing-overshoot) both;
+  }
+
+  .ac-tooltip__content[data-state='closed'] {
+    animation: ac-tooltip-out var(--ac-motion-duration-press) var(--ac-motion-easing-exit) both;
+  }
+
+  .ac-tooltip__content--surface {
+    --ac-tooltip-bg: var(--ac-color-surface);
+    --ac-tooltip-color: var(--ac-color-ink);
+  }
+
+  .ac-tooltip__content--primary {
+    --ac-tooltip-bg: var(--ac-color-primary);
+    --ac-tooltip-color: var(--ac-color-on-primary);
+  }
+
+  .ac-tooltip__arrow {
+    fill: var(--ac-tooltip-bg);
+    stroke: var(--ac-tooltip-border);
+    stroke-width: 1.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-tooltip__content[data-state='delayed-open'],
+    .ac-tooltip__content[data-state='instant-open'],
+    .ac-tooltip__content[data-state='open'],
+    .ac-tooltip__content[data-state='closed'] {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-tooltip__content {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+
+    .ac-tooltip__arrow {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+  }
+
+  @keyframes ac-tooltip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.88);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ac-tooltip-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+  }
+}

@@ -1,0 +1,32 @@
+@layer ac.components {
+  .ac-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ac-space-2);
+    padding: var(--ac-space-8) var(--ac-space-5);
+    border: var(--ac-border-width-default) dashed var(--ac-color-border-subtle);
+    border-radius: var(--ac-radius-dialog);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    text-align: center;
+  }
+
+  .ac-empty__title {
+    margin: 0;
+    font-size: var(--ac-font-size-md);
+    font-weight: var(--ac-font-weight-bold);
+  }
+
+  .ac-empty__description {
+    margin: 0;
+    font-size: var(--ac-font-size-sm);
+    color: var(--ac-color-ink-muted);
+  }
+
+  .ac-empty__action {
+    margin-block-start: var(--ac-space-2);
+  }
+}

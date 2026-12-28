@@ -1,0 +1,172 @@
+@layer ac.components {
+  .ac-lightbox__overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--ac-color-overlay);
+  }
+
+  .ac-lightbox__overlay[data-state='open'] {
+    animation: ac-lightbox-overlay-in var(--ac-motion-duration-snappy)
+      var(--ac-motion-easing-snappy) both;
+  }
+
+  .ac-lightbox__overlay[data-state='closed'] {
+    animation: ac-lightbox-overlay-out var(--ac-motion-duration-snappy) var(--ac-motion-easing-exit)
+      both;
+  }
+
+  .ac-lightbox__content {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ac-space-3);
+    max-inline-size: min(92vw, 960px);
+    max-block-size: 90dvh;
+    padding: var(--ac-space-4);
+    border: var(--ac-border-width-strong) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-dialog);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-sans);
+    box-shadow: var(--ac-shadow-hard-xl) var(--ac-shadow-hard-xl) 0 0 var(--ac-color-shadow);
+    transform: translate(-50%, -50%) scale(1);
+    transform-origin: center;
+  }
+
+  .ac-lightbox__content[data-state='open'] {
+    animation: ac-lightbox-in var(--ac-motion-duration-panel) var(--ac-motion-easing-overshoot)
+      both;
+  }
+
+  .ac-lightbox__content[data-state='closed'] {
+    animation: ac-lightbox-out var(--ac-motion-duration-snappy) var(--ac-motion-easing-exit) both;
+  }
+
+  .ac-lightbox__content:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-lightbox__image {
+    max-inline-size: 100%;
+    max-block-size: 74dvh;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-panel);
+    object-fit: contain;
+  }
+
+  .ac-lightbox__caption {
+    margin: 0;
+    padding-inline: var(--ac-space-10);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    text-align: center;
+  }
+
+  .ac-lightbox__close {
+    position: absolute;
+    inset-block-start: var(--ac-space-3);
+    inset-inline-end: var(--ac-space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 0;
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: inherit;
+    font-size: var(--ac-font-size-lg);
+    font-weight: var(--ac-font-weight-bold);
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy),
+      background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-lightbox__close:hover {
+      background-color: var(--ac-color-surface-muted);
+      transform: translate3d(-1px, -1px, 0);
+    }
+  }
+
+  .ac-lightbox__close:active {
+    transform: translate3d(2px, 2px, 0);
+  }
+
+  .ac-lightbox__close:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-lightbox__overlay[data-state='open'],
+    .ac-lightbox__overlay[data-state='closed'],
+    .ac-lightbox__content[data-state='open'],
+    .ac-lightbox__content[data-state='closed'] {
+      animation: none;
+    }
+
+    .ac-lightbox__close {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ac-lightbox__content,
+    .ac-lightbox__close {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+  }
+
+  @keyframes ac-lightbox-overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ac-lightbox-overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ac-lightbox-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  @keyframes ac-lightbox-out {
+    from {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+  }
+}

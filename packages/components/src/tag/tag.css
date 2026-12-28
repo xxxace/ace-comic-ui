@@ -1,0 +1,168 @@
+@layer ac.components {
+  .ac-tag {
+    --ac-tag-bg: var(--ac-color-surface);
+    --ac-tag-color: var(--ac-color-ink);
+    --ac-tag-border-color: var(--ac-color-border);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ac-space-1);
+    box-sizing: border-box;
+    block-size: 26px;
+    padding-inline: var(--ac-space-3);
+    border: var(--ac-border-width-sm) solid var(--ac-tag-border-color);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-tag-bg);
+    color: var(--ac-tag-color);
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ac-tag--sm {
+    block-size: 22px;
+    padding-inline: var(--ac-space-2);
+    font-size: 11px;
+  }
+
+  .ac-tag--rounded {
+    border-radius: var(--ac-radius-field);
+  }
+
+  .ac-tag--solid.ac-tag--primary {
+    --ac-tag-bg: var(--ac-color-primary);
+    --ac-tag-color: var(--ac-color-on-primary);
+  }
+
+  .ac-tag--solid.ac-tag--secondary {
+    --ac-tag-bg: var(--ac-color-secondary);
+    --ac-tag-color: var(--ac-color-on-secondary);
+  }
+
+  .ac-tag--solid.ac-tag--impact {
+    --ac-tag-bg: var(--ac-color-impact);
+    --ac-tag-color: var(--ac-color-on-impact);
+  }
+
+  .ac-tag--solid.ac-tag--success {
+    --ac-tag-bg: var(--ac-color-success);
+    --ac-tag-color: var(--ac-color-on-success);
+  }
+
+  .ac-tag--solid.ac-tag--warning {
+    --ac-tag-bg: var(--ac-color-warning);
+    --ac-tag-color: var(--ac-color-on-warning);
+  }
+
+  .ac-tag--solid.ac-tag--info {
+    --ac-tag-bg: var(--ac-color-info);
+    --ac-tag-color: var(--ac-color-on-info);
+  }
+
+  .ac-tag--subtle {
+    --ac-tag-bg: var(--ac-color-surface-muted);
+    --ac-tag-border-color: var(--ac-color-border-subtle);
+  }
+
+  .ac-tag--subtle.ac-tag--primary {
+    --ac-tag-bg: var(--ac-color-primary-subtle);
+  }
+
+  .ac-tag--subtle.ac-tag--secondary {
+    --ac-tag-bg: var(--ac-color-secondary-subtle);
+  }
+
+  .ac-tag--subtle.ac-tag--impact {
+    --ac-tag-bg: var(--ac-color-impact-subtle);
+  }
+
+  .ac-tag--subtle.ac-tag--success {
+    --ac-tag-color: var(--ac-color-success);
+    --ac-tag-border-color: var(--ac-color-success);
+  }
+
+  .ac-tag--subtle.ac-tag--warning {
+    --ac-tag-color: var(--ac-color-warning);
+    --ac-tag-border-color: var(--ac-color-warning);
+  }
+
+  .ac-tag--subtle.ac-tag--info {
+    --ac-tag-color: var(--ac-color-info);
+    --ac-tag-border-color: var(--ac-color-info);
+  }
+
+  .ac-tag--outline.ac-tag--primary {
+    --ac-tag-color: var(--ac-color-primary);
+    --ac-tag-border-color: var(--ac-color-primary);
+  }
+
+  .ac-tag--outline.ac-tag--secondary {
+    --ac-tag-color: var(--ac-color-info);
+    --ac-tag-border-color: var(--ac-color-secondary);
+  }
+
+  .ac-tag--outline.ac-tag--impact {
+    --ac-tag-color: var(--ac-color-impact);
+    --ac-tag-border-color: var(--ac-color-impact);
+  }
+
+  .ac-tag--outline.ac-tag--success {
+    --ac-tag-color: var(--ac-color-success);
+    --ac-tag-border-color: var(--ac-color-success);
+  }
+
+  .ac-tag--outline.ac-tag--warning {
+    --ac-tag-color: var(--ac-color-warning);
+    --ac-tag-border-color: var(--ac-color-warning);
+  }
+
+  .ac-tag--outline.ac-tag--info {
+    --ac-tag-color: var(--ac-color-info);
+    --ac-tag-border-color: var(--ac-color-info);
+  }
+
+  .ac-tag__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 18px;
+    block-size: 18px;
+    padding: 0;
+    margin-inline-end: -4px;
+    border: 0;
+    border-radius: var(--ac-radius-pill);
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    font-weight: var(--ac-font-weight-bold);
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ac-tag__close:hover {
+      background-color: var(--ac-color-ink-alpha-12);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-tag__close {
+      transition: none;
+    }
+  }
+
+  .ac-tag__close:focus-visible {
+    outline: 2px solid var(--ac-color-focus-ring);
+    outline-offset: 1px;
+    border-radius: var(--ac-radius-pill);
+  }
+
+  @media (forced-colors: active) {
+    .ac-tag {
+      border-color: CanvasText;
+    }
+  }
+}
