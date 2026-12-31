@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import MotionLab from './MotionLab.vue'
+import ReelStage from './ReelStage.vue'
 import {
   AcBadge,
   AcButton,
@@ -30,23 +31,32 @@ const dialogOpen = ref(false)
 const composedOpen = ref(false)
 const bellCount = ref(3)
 const presets = ['default', 'crimson', 'cyber', 'mono'] as const
-const activeTab = ref<'showcase' | 'lab'>(
-  typeof window !== 'undefined' &&
-    (window.location.hash === '#lab' ||
-      new URLSearchParams(window.location.search).get('tab') === 'lab')
-    ? 'lab'
+const activeTab = ref<'showcase' | 'lab' | 'reel'>(
+  typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('mode') === 'reel' ||
+      window.location.hash === '#reel'
+      ? 'reel'
+      : window.location.hash === '#lab' ||
+          new URLSearchParams(window.location.search).get('tab') === 'lab'
+        ? 'lab'
+        : 'showcase'
     : 'showcase',
 )
 
-function setTab(next: 'showcase' | 'lab') {
+function setTab(next: 'showcase' | 'lab' | 'reel') {
   activeTab.value = next
   if (typeof window !== 'undefined') {
-    window.location.hash = next === 'lab' ? '#lab' : ''
+    window.location.hash = next === 'lab' ? '#lab' : next === 'reel' ? '#reel' : ''
   }
 }
 
 function syncTabFromHash() {
-  activeTab.value = window.location.hash === '#lab' ? 'lab' : 'showcase'
+  activeTab.value =
+    window.location.hash === '#reel'
+      ? 'reel'
+      : window.location.hash === '#lab'
+        ? 'lab'
+        : 'showcase'
 }
 
 onMounted(() => {
@@ -59,7 +69,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <MotionLab v-if="activeTab === 'lab'" />
+  <ReelStage v-if="activeTab === 'reel'" />
+  <MotionLab v-else-if="activeTab === 'lab'" />
   <AcConfigProvider v-else :theme="theme" :preset="preset" class="pg-shell">
     <main class="pg-main">
       <header class="pg-header">
