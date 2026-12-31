@@ -15,7 +15,9 @@ const DIST_DIR = join(ROOT, 'apps', 'docs', '.vitepress', 'dist')
 const OUT_DIR = join(ROOT, '.github', 'assets', 'readme')
 const TMP_DIR = join(ROOT, '.qa-sheets', 'readme-assets')
 const PORT = 4191
-const BASE_URL = `http://127.0.0.1:${PORT}`
+// Must match `base` in apps/docs/.vitepress/config.mts.
+const DOCS_BASE = '/ace-comic-ui/'
+const BASE_URL = `http://127.0.0.1:${PORT}${DOCS_BASE.replace(/\/$/, '')}`
 
 const hasFfmpeg = spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0
 

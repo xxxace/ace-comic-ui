@@ -516,7 +516,7 @@ import { AcConfigProvider } from '@ace-comic/ui'
 \`\`\`
 
 ## 组件
-${components.map((c) => `- [${displayName(c, 'zh')}](${agentMdPath('zh', c.slug)})（\`${c.status}\` · \`${c.category}\`）`).join('\n')}
+${components.map((c) => `- [${displayName(c, 'zh')}](components/${c.slug}.md)（\`${c.status}\` · \`${c.category}\`）`).join('\n')}
 `,
   en: `# ace-comic-ui
 
@@ -535,7 +535,7 @@ import { AcConfigProvider } from '@ace-comic/ui'
 \`\`\`
 
 ## Components
-${components.map((c) => `- [${c.name}](${agentMdPath('en', c.slug)}) (\`${c.status}\`, \`${c.category}\`)`).join('\n')}
+${components.map((c) => `- [${c.name}](components/${c.slug}.md) (\`${c.status}\`, \`${c.category}\`)`).join('\n')}
 `,
 }
 

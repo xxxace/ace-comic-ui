@@ -170,6 +170,16 @@ for (const [label, text, pattern] of totalRowPatterns) {
   }
 }
 
+const DOCS_URL = 'https://xxxace.github.io/ace-comic-ui/'
+for (const [label, text] of [
+  ['README.md', zh],
+  ['README.en.md', en],
+] as const) {
+  if (!text.includes(DOCS_URL)) {
+    errors.push(`[${label}] missing the live docs URL ${DOCS_URL}.`)
+  }
+}
+
 if (!zh.includes('[English](./README.en.md)') && !zh.includes('href="./README.en.md"')) {
   errors.push('README.md is missing the language switch to README.en.md.')
 }

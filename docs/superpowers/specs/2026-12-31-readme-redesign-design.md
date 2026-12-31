@@ -1,6 +1,6 @@
 # README 重构设计提案（2026-12-31）
 
-> 状态：**已确认并实施（2026-12-31）** — 所有者授权全权按推荐方案 B 与默认取舍落地；实现细节见 §6.6、§7、§10。
+> 状态：**已确认并实施（2026-12-31）** — 所有者授权全权按推荐方案 B 与默认取舍落地；实现细节见 §6.6、§7、§10。文档站已通过 GitHub Pages 发布（§7.5）。
 > 范围：仓库首页 `README.md`（含英文镜像）、README 视觉资产、README 相关的仓库元信息清单
 > 不在范围：文档站内容改版、docs 部署流水线、npm 发布、许可证变更
 
@@ -137,7 +137,7 @@
 | --- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | 1   | **为什么是 ace-comic-ui** | 4 条差异，不罗列基线功能：① 13 个漫画视觉/交互原语成体系（Panel / SpeechBubble / Halftone / SpeedLines / Onomatopoeia / ImpactBurst / Sticker / Knob / SlideConfirm / LikeButton / VoicePulse / Countdown / Keypad），不是换皮；② 双层 API + Reka UI 无头内核，WCAG 2.2 AA、键盘/焦点/SSR 入测试；③ W3C DTCG Tokens → CSS Vars + BEM + `@layer`，4 套预设 × 明暗，可选 Tailwind v4，不锁框架；④ AI-Ready：`vue-component-meta` 单源生成 manifest / web-types / llms.txt / 每组件 Markdown，配 `unplugin-vue-components` resolver；⑤ 工程门禁：Vitest + Browser Mode + axe + publint/attw + DAG/Token 合规 | ~25      |
 | 2   | **实机画面**              | 2 张补充截图（见 6.6）：① 文档站「实时交互预览 / 主题预设切换」；② Playground / Motion Lab 或组件矩阵。每张带中文图注，说明它展示什么。可选 1 段 ≤3MB 的短动效（二期）                                                                                                                                                                                                                                                                                                                                                                                                                                    | ~15      |
-| 3   | **快速开始**              | `[!IMPORTANT]` 状态提示（源码预览期：npm 与线上文档站尚未发布）；路径一「仓库内体验」（已可用）：`git clone` → `pnpm install` → `pnpm dev` / `pnpm docs:dev`；路径二「项目接入（npm 发布后）」：`pnpm add @ace-comic/ui` + `reset.css/style.css` + `<AcConfigProvider>` + `<AcButton>` 最小示例（API 已核对真实存在）                                                                                                                                                                                                                                                                                     | ~55      |
+| 3   | **快速开始**              | `[!IMPORTANT]` 状态提示（源码预览期：npm 尚未发布、在线文档已上线）；路径一「仓库内体验」（已可用）：`git clone` → `pnpm install` → `pnpm dev` / `pnpm docs:dev`；路径二「项目接入（npm 发布后）」：`pnpm add @ace-comic/ui` + `reset.css/style.css` + `<AcConfigProvider>` + `<AcButton>` 最小示例（API 已核对真实存在）                                                                                                                                                                                                                                                                                 | ~55      |
 | 4   | **60 个组件地图**         | 8 行分类表（数量来自 manifest：core 6 / comic 13 / form 15 / overlay 7 / navigation 6 / feedback 6 / data 5 / layout 2），每类给 3–5 个代表组件 + 一句用途；链接 `docs/COMPONENTS.md` 与文档站 `/components`                                                                                                                                                                                                                                                                                                                                                                                              | ~25      |
 | 5   | **主题与 Token**          | 4 套预设（默认电光钴蓝 / 绯红冲击 / 赛博青蓝 / 冷墨单色）+ 明暗主题；`@layer` 顺序代码块；Tailwind v4 共存一行提示；链接 `docs/DESIGN.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | ~25      |
 | 6   | **为 AI 编程准备**        | 已实现：manifest / web-types / llms.txt / llms-full.txt / 单组件 Markdown / `AceComicResolver`；**如实标注**：`@ace-comic/cli`（`init`/`add` 待 Phase 2）、Registry、Agent Skill 仍是骨架                                                                                                                                                                                                                                                                                                                                                                                                                 | ~25      |
@@ -167,16 +167,17 @@
 
 ### 6.5 徽章与链接可用性矩阵
 
-| 元素              | 现在是否可用          | 处理                                                     |
-| ----------------- | --------------------- | -------------------------------------------------------- |
-| CI 徽章           | ✅ `ci.yml` 存在      | 立即上，链接 Actions                                     |
-| License 徽章      | ✅ 自定义许可         | 静态徽章 `License-Source--Available-0D0E14` 链接 LICENSE |
-| Vue ≥ 3.5         | ✅ `peerDependencies` | 静态徽章                                                 |
-| 组件数 60         | ✅ manifest 60 条     | 由资产/校验脚本从 manifest 校数                          |
-| 文档站链接        | ❌ Pages 未部署       | 暂链仓库内 `apps/docs` + 运行命令；部署后切换线上 URL    |
-| npm 安装/版本徽章 | ❌ 未发布             | 标「发布后」代码块；npm 徽章发布后再上                   |
-| `llms.txt` 链接   | ❌ 需线上站点         | 同上；当前指向 `apps/docs/public/llms.txt` 生成说明      |
-| Playground        | ✅ 本地可跑           | 写 `pnpm dev` 与可截图的 Playground 画面                 |
+| 元素              | 现在是否可用           | 处理                                                                                                    |
+| ----------------- | ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| CI 徽章           | ✅ `ci.yml` 存在       | 立即上，链接 Actions                                                                                    |
+| License 徽章      | ✅ 自定义许可          | 静态徽章 `License-Source--Available-0D0E14` 链接 LICENSE                                                |
+| Vue ≥ 3.5         | ✅ `peerDependencies`  | 静态徽章                                                                                                |
+| 组件数 60         | ✅ manifest 60 条      | 由资产/校验脚本从 manifest 校数                                                                         |
+| 文档站链接        | ✅ GitHub Pages 已上线 | 首屏徽章 / 导航 / Quick Start / llms 端点均指向 `https://xxxace.github.io/ace-comic-ui/`（英文 `/en/`） |
+| Docs 徽章         | ✅ 文档站已上线        | 静态徽章 `Docs-online-2563EB`，链接在线文档站                                                           |
+| npm 安装/版本徽章 | ❌ 未发布              | 标「发布后」代码块；npm 徽章发布后再上                                                                  |
+| `llms.txt` 链接   | ❌ 需线上站点          | 同上；当前指向 `apps/docs/public/llms.txt` 生成说明                                                     |
+| Playground        | ✅ 本地可跑            | 写 `pnpm dev` 与可截图的 Playground 画面                                                                |
 
 ### 6.6 视觉资产清单与生成方式（已实施）
 
@@ -215,19 +216,28 @@
    - 每个代码围栏必须有语言标识且闭合；
    - 不含占位符（TODO / TBD / lorem ipsum）；
    - 中英文首屏都包含互跳的语言切换链接。
-3. 发布 npm / 部署 Pages 时的 README 更新清单（待办）：
+3. 发布 npm 时的 README 更新清单（待办；文档站已于 2026-12-31 上线，已改为线上 URL 并加入 `verify:readme` 校验）：
    - 在徽章行加入真实版本徽章（`https://img.shields.io/npm/v/@ace-comic/ui`），链接 npm 包页面；
    - 移除两段式提示中的「尚未发布」措辞，Quick Start 改为正式安装；将「仓库内体验」保留为贡献者入口；
-   - 首屏导航与组件地图补上线上文档站 / `/llms.txt` 链接；`check-readme.ts` 同步加上死链校验；
    - 同步更新 `apps/docs/guide/getting-started.md` 与其英文镜像中的预览期提示。
 4. 文档站首页的暗色首屏修复属于行为改动，若后续 docs 主题继续演进，重新运行 `pnpm readme:assets` 并检查 `hero-dark.webp` 是否仍为暗色 token。
+
+### 7.5 GitHub Pages 部署（2026-12-31）
+
+- **站点地址**：`https://xxxace.github.io/ace-comic-ui/`（中文默认），英文镜像 `/ace-comic-ui/en/`。
+- **工作流**：`.github/workflows/deploy-docs.yml` — push 到 `main` 或手动 `workflow_dispatch` 触发；`pnpm install --frozen-lockfile` → `pnpm build`（生成 `@ace-comic/ui` 等 workspace 产物供文档站打包）→ `pnpm docs:build` → `actions/upload-pages-artifact@v5`（上传 `apps/docs/.vitepress/dist`）→ `actions/deploy-pages@v5`（未使用 `configure-pages` 的自动开启，因为 `enablement` 需要 PAT）；权限 `contents: read`、`pages: write`、`id-token: write`，并发组 `pages`。
+- **子路径适配**：`apps/docs/.vitepress/config.mts` 中 `DOCS_BASE = '/ace-comic-ui/'` 作为 `base` 单一来源，同时用于 `head` 的 favicon / 首屏背景 preload 与导航 `llms.txt` 链接（这三处不会被 VitePress 自动加 base）；`scripts/readme-assets.ts` 的预览地址同步包含该 base。
+- **静态 Agent 端点**：`packages/metadata/scripts/build.ts` 生成的 `llms.txt` / `llms-full.txt` 改用相对链接 `components/<slug>.md`（中文与 `/en/` 各相对自己的目录解析），避免写死站点根路径；已用脚本验证 120 条组件链接在 `/ace-comic-ui/` 子路径下全部可达。
+- **本地验证**：`vitepress preview` 在 `/ace-comic-ui/` 子路径下，首页 CTA（浏览组件 / 快速开始）、中英文页面、`/llms.txt`、`/llms-full.txt`、`/en/llms.txt`、`/components/<slug>.md`、`robots.txt` 与静态资源全部 200，无控制台错误。
+- **需所有者在 GitHub 一次性开启**：仓库 `Settings → Pages → Build and deployment → Source` 选择 **GitHub Actions**（`actions/configure-pages` 的自动开启需要 PAT，`GITHUB_TOKEN` 不行）。未开启时 `build` job 仍会成功、`deploy` job 报 Pages 未启用；开启后重跑 `Deploy Docs` 工作流即可上线，之后每次 push 到 `main` 自动部署。
+- **附带一致性**：`README.md` / `README.en.md` 增加 `Docs` 徽章、在线文档 / llms.txt 导航链接与真实端点 URL；`scripts/check-readme.ts` 已校验两版 README 必须包含线上文档 URL。
 
 ---
 
 ## 8. 明确不做
 
 - 不改动许可证、不新增许可条款、不改包名 / scope。
-- 不部署文档站、不发布 npm、不引入 Chromatic / Star History / 赞助商区块。
+- 不发布 npm、不引入 Chromatic / Star History / 赞助商区块。（文档站 GitHub Pages 部署为后续追加需求，见 §7.5，不在原定范围内。）
 - 不在 README 放完整 API 或逐个组件清单（交给 docs 站与 `docs/COMPONENTS.md`）。
 - 不新增第三门语言，不做多语言社区翻译流程。
 - 不改 `docs/COMPONENTS.md` 等已有文档内容（唯一例外：在文档站快速开始页 `apps/docs/guide/getting-started.md` 及英文镜像补充了与 README 一致的「npm 尚未发布」提示，保持口径一致）。

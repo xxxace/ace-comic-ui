@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
+// GitHub Pages project site: https://xxxace.github.io/ace-comic-ui/
+const DOCS_BASE = '/ace-comic-ui/'
+
 const sidebarPath = resolve(import.meta.dirname, '../../../packages/metadata/dist/sidebar.json')
 let sidebarEntries: Array<{ text: string; zhText?: string; slug: string }>
 try {
@@ -25,7 +28,7 @@ const zhThemeConfig: DefaultTheme.Config = {
   nav: [
     { text: '指南', link: '/guide/getting-started' },
     { text: '组件', link: componentItems('', true)[0]?.link ?? '/guide/getting-started' },
-    { text: 'llms.txt', link: '/llms.txt', target: '_blank' },
+    { text: 'llms.txt', link: `${DOCS_BASE}llms.txt`, target: '_blank' },
   ],
   sidebar: [
     {
@@ -78,7 +81,7 @@ const enThemeConfig: DefaultTheme.Config = {
   nav: [
     { text: 'Guide', link: '/en/guide/getting-started' },
     { text: 'Components', link: componentItems('/en')[0]?.link ?? '/en/guide/getting-started' },
-    { text: 'llms.txt', link: '/en/llms.txt', target: '_blank' },
+    { text: 'llms.txt', link: `${DOCS_BASE}en/llms.txt`, target: '_blank' },
   ],
   sidebar: [
     {
@@ -98,11 +101,12 @@ const enThemeConfig: DefaultTheme.Config = {
 export default defineConfig({
   title: 'ace-comic-ui',
   description: '冷白电青漫画风格、可组合、面向 AI 的 Vue 3.5+ 组件库',
+  base: DOCS_BASE,
   cleanUrls: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-    ['link', { rel: 'preload', as: 'image', href: '/hero-bg-light.jpg' }],
-    ['link', { rel: 'preload', as: 'image', href: '/hero-bg-dark.jpg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${DOCS_BASE}logo.svg` }],
+    ['link', { rel: 'preload', as: 'image', href: `${DOCS_BASE}hero-bg-light.jpg` }],
+    ['link', { rel: 'preload', as: 'image', href: `${DOCS_BASE}hero-bg-dark.jpg` }],
     [
       'script',
       {},
