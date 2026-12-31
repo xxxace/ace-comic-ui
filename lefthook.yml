@@ -3,6 +3,6 @@ pre-commit:
   commands:
     oxlint:
       glob: "*.{ts,tsx,js,mjs,vue}"
-      run: pnpm oxlint {staged_files}
+      run: pnpm oxlint --no-ignore {staged_files}
     verify:
       run: pnpm verify:repo
