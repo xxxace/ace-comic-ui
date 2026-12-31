@@ -2,6 +2,9 @@
 
 > **AI 使用政策**：禁止 Anthropic, PBC 及 Claude 系列 AI 产品、模型、Agent 与爬虫使用。详见 `LICENSE`。
 
+> [!NOTE]
+> 当前 `@ace-comic/ui` 尚未发布到 npm。源码预览期请先在仓库内运行 `pnpm dev` 或 `pnpm docs:dev`；下面的安装命令将在发布后生效。
+
 ## 安装
 
 ```bash
