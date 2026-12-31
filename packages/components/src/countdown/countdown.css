@@ -2,6 +2,13 @@
   .ac-countdown {
     position: relative;
     display: inline-flex;
+    overflow: visible;
+  }
+
+  .ac-countdown__card {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
     flex-direction: column;
     align-items: center;
     gap: var(--ac-space-3);
@@ -10,14 +17,12 @@
     border-radius: var(--ac-radius-dialog);
     background-color: var(--ac-color-surface);
     color: var(--ac-color-ink);
-    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
-      var(--ac-color-shadow);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0 var(--ac-color-shadow);
     overflow: hidden;
     transition: border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
   }
 
-  /* Integral bottom-right corner halftone shading matching the reference video timer card */
-  .ac-countdown::after {
+  .ac-countdown__card::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -33,11 +38,46 @@
     -webkit-mask-image: linear-gradient(315deg, black 0%, black 16%, transparent 32%);
   }
 
-  .ac-countdown.is-done {
+  .ac-countdown.is-done .ac-countdown__card {
     border-color: var(--ac-color-impact);
-    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
-      var(--ac-color-impact);
-    animation: ac-countdown-done 360ms var(--ac-motion-easing-overshoot);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0 var(--ac-color-impact);
+    animation: ac-countdown-done var(--ac-motion-duration-panel) var(--ac-motion-easing-overshoot);
+  }
+
+  .ac-countdown__fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ac-countdown__puff-left {
+    position: absolute;
+    inset-inline-start: -42px;
+    inset-block-end: -10px;
+    --ac-fx-puff-dur: calc(
+      var(--ac-motion-duration-result-burst, 933ms) * var(--ac-fx-time-scale, 1)
+    );
+    --ac-fx-puff-travel: 28px;
+  }
+
+  .ac-countdown__puff-right {
+    position: absolute;
+    inset-inline-end: -42px;
+    inset-block-end: -10px;
+    --ac-fx-puff-dur: calc(
+      var(--ac-motion-duration-result-burst, 933ms) * var(--ac-fx-time-scale, 1)
+    );
+    --ac-fx-puff-travel: 28px;
+  }
+
+  .ac-countdown__sfx {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
   }
 
   .ac-countdown__time {
@@ -97,24 +137,29 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ac-countdown,
+    .ac-countdown__card,
     .ac-countdown__btn {
       transition: none;
     }
 
-    .ac-countdown.is-done {
+    .ac-countdown.is-done .ac-countdown__card {
       animation: none;
+    }
+
+    .ac-countdown__fx {
+      display: none;
     }
   }
 
   @media (forced-colors: active) {
-    .ac-countdown,
+    .ac-countdown__card,
     .ac-countdown__btn {
       box-shadow: none;
       border-color: ButtonText;
     }
 
-    .ac-countdown::after {
+    .ac-countdown__card::after,
+    .ac-countdown__fx {
       display: none;
     }
   }

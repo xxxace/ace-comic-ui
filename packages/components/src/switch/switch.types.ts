@@ -12,5 +12,7 @@ export interface AcSwitchProps {
   label?: string
   checkedLabel?: string
   uncheckedLabel?: string
+  /** Opt-in comic SFX stamp on toggle (`true`/`'auto'` -> localized `啪!` / `SNAP!`, or custom string). */
+  sfx?: boolean | string
   pt?: Partial<Record<AcSwitchSlotKey, PtAttrs>>
 }

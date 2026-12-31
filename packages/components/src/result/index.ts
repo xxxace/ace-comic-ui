@@ -1,4 +1,4 @@
 import AcResult from './result.vue'
 
 export { AcResult }
-export type { AcResultProps, AcResultSlotKey, AcResultStatus } from './result.types'
+export type { AcResultFx, AcResultProps, AcResultSlotKey, AcResultStatus } from './result.types'

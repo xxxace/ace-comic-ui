@@ -7,5 +7,7 @@ export interface AcUploadProps {
   multiple?: boolean
   disabled?: boolean
   screentone?: boolean
+  /** Optional comic drop SFX (`false` | `'auto'` | custom glyph, default `false`). */
+  sfx?: boolean | 'auto' | string
   pt?: Partial<Record<AcUploadSlotKey, PtAttrs>>
 }

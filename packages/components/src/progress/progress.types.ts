@@ -10,5 +10,7 @@ export interface AcProgressProps {
   striped?: boolean
   label?: string
   showValue?: boolean
+  /** Opt-in comic SFX stamp when reaching 100% (`true`/`'auto'` -> localized `locale.value.sfx.full`, or custom string). */
+  sfx?: boolean | string
   pt?: Partial<Record<AcProgressSlotKey, PtAttrs>>
 }

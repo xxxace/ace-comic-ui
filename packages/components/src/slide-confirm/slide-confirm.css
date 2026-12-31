@@ -1,38 +1,53 @@
 @layer ac.components {
   .ac-slide-confirm {
     position: relative;
+    inline-size: min(320px, 100%);
+    block-size: 48px;
+    font-family: var(--ac-font-family-sans);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+    overflow: visible;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .ac-slide-confirm__shell {
+    position: relative;
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    inline-size: min(320px, 100%);
-    block-size: 48px;
+    inline-size: 100%;
+    block-size: 100%;
     padding: 4px;
     border: var(--ac-border-width-default) solid var(--ac-color-border);
     border-radius: var(--ac-radius-pill);
     background-color: var(--ac-color-surface);
     color: var(--ac-color-ink);
-    font-family: var(--ac-font-family-sans);
-    font-size: var(--ac-font-size-sm);
-    font-weight: var(--ac-font-weight-bold);
-    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
-      var(--ac-color-shadow);
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0 var(--ac-color-shadow);
     overflow: hidden;
-    user-select: none;
-    touch-action: none;
     transition:
       background-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
-      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+      color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy),
+      border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
   }
 
+  /* Zero-overshoot monotone fill (never bounces below 0 or snaps to display:none) */
   .ac-slide-confirm__fill {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
+    inset: 0;
     z-index: 0;
     background-color: var(--ac-color-primary-subtle);
     border-radius: inherit;
     pointer-events: none;
-    transition: inline-size var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot);
+    transform-origin: left center;
+    opacity: 1;
+    transition:
+      transform 180ms var(--ac-motion-easing-snappy),
+      opacity var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+  }
+
+  [dir='rtl'] .ac-slide-confirm__fill {
+    transform-origin: right center;
   }
 
   .ac-slide-confirm.is-dragging .ac-slide-confirm__fill,
@@ -40,14 +55,14 @@
     transition: none;
   }
 
-  .ac-slide-confirm.is-confirmed {
+  /* Crisp mechanical dead-stop lock (NO ac-slide-pop wobble!) */
+  .ac-slide-confirm.is-confirmed .ac-slide-confirm__shell {
     background-color: var(--ac-color-ink);
     color: var(--ac-color-ink-inverse);
-    animation: ac-slide-pop 280ms var(--ac-motion-easing-overshoot);
   }
 
   .ac-slide-confirm.is-confirmed .ac-slide-confirm__fill {
-    display: none;
+    opacity: 0;
   }
 
   .ac-slide-confirm__thumb {
@@ -65,15 +80,16 @@
     color: var(--ac-color-ink);
     cursor: grab;
     box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
-    transition: transform var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot);
+    /* Monotone zero-overshoot glide — eliminates rubber-band rebound! */
+    transition: transform 180ms var(--ac-motion-easing-snappy);
   }
 
   .ac-slide-confirm.is-confirmed .ac-slide-confirm__thumb {
-    margin-inline-start: auto;
     border-color: var(--ac-color-surface);
     background-color: var(--ac-color-secondary);
     box-shadow: none;
     cursor: default;
+    transition: transform var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
   }
 
   .ac-slide-confirm__thumb:active:not(:disabled) {
@@ -101,35 +117,57 @@
     pointer-events: none;
   }
 
+  .ac-slide-confirm__fx {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ac-slide-confirm__puff {
+    position: absolute;
+    inset-inline-end: -28px;
+    inset-block-start: -10px;
+    --ac-fx-puff-dur: calc(620ms * var(--ac-fx-time-scale, 1));
+    --ac-fx-puff-travel: 24px;
+  }
+
+  .ac-slide-confirm__sfx {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-end: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .ac-slide-confirm,
+    .ac-slide-confirm__shell,
     .ac-slide-confirm__fill,
     .ac-slide-confirm__thumb {
       transition: none;
     }
 
-    .ac-slide-confirm.is-confirmed {
-      animation: none;
+    .ac-slide-confirm__fx {
+      display: none;
     }
   }
 
   @media (forced-colors: active) {
-    .ac-slide-confirm,
+    .ac-slide-confirm__shell,
     .ac-slide-confirm__thumb {
       box-shadow: none;
       border-color: ButtonText;
     }
+
+    .ac-slide-confirm__fx {
+      display: none;
+    }
   }
 
-  @keyframes ac-slide-pop {
-    0% {
-      transform: scale(0.97);
-    }
-    55% {
-      transform: scale(1.03);
-    }
-    100% {
-      transform: scale(1);
+  @media print {
+    .ac-slide-confirm__fx {
+      display: none;
     }
   }
 }

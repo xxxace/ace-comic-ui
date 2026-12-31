@@ -17,6 +17,18 @@ export interface AcCardProps {
   title?: string
   /** Optional subtitle shorthand. */
   subtitle?: string
+  /** Enables opt-in sawtooth tear dismissal with Undo ghost slot. */
+  removable?: boolean
+  /** Controlled torn/dismissed state (renders dashed ghost slot with Undo). */
+  torn?: boolean
+  /** Collapses the ghost slot smoothly via grid-template-rows after confirmation. */
+  collapsed?: boolean
+  /** Optional comic tear SFX shown during split (`'auto'` uses locale `sfx.tear`, e.g. `咔嚓!!` / `RIP!!`). */
+  sfx?: boolean | 'auto' | string
+  /** Optional Undo button label override. */
+  undoLabel?: string
+  /** Optional removed status message override. */
+  removedLabel?: string
   /** PassThrough attrs merged safely onto internal semantic slots. */
   pt?: Partial<Record<AcCardSlotKey, PtAttrs>>
 }

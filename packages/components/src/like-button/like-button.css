@@ -4,6 +4,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--ac-space-2);
+    overflow: visible;
     min-block-size: 40px;
     padding-inline: var(--ac-space-4);
     border: var(--ac-border-width-default) solid var(--ac-color-border);
@@ -35,16 +36,78 @@
     box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-impact);
   }
 
+  .ac-like-button__icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .ac-like-button__icon {
+    position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--ac-color-ink);
   }
 
+  .ac-like-button__count {
+    position: relative;
+    z-index: 2;
+  }
+
+  .ac-like-button__fx {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    inline-size: 64px;
+    block-size: 64px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ac-like-button__sparks {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: center;
+    animation: ac-like-burst calc(560ms * var(--ac-fx-time-scale, 1)) var(--ac-motion-easing-snappy)
+      both;
+  }
+
+  .ac-like-button__sfx,
+  .ac-like-button__sfx-ghost {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    left: 50%;
+    pointer-events: none;
+    white-space: nowrap;
+    transform-origin: center;
+  }
+
+  .ac-like-button__sfx {
+    z-index: 4;
+    animation: ac-like-sfx calc(560ms * var(--ac-fx-time-scale, 1))
+      var(--ac-motion-easing-overshoot) both;
+  }
+
+  .ac-like-button__sfx-ghost {
+    z-index: 3;
+    animation: ac-like-sfx-ghost calc(560ms * var(--ac-fx-time-scale, 1)) linear both;
+  }
+
+  .ac-like-button__sfx-ghost .ac-onomatopoeia {
+    --ac-sfx-color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    --ac-sfx-accent: var(--ac-color-border-subtle);
+    --ac-sfx-shadow: transparent;
+  }
+
   .ac-like-button.is-liked .ac-like-button__icon {
     color: var(--ac-color-impact);
-    animation: ac-like-pop 340ms var(--ac-motion-easing-overshoot) both;
+    animation: ac-like-pop var(--ac-motion-duration-pop) var(--ac-motion-easing-overshoot) both;
   }
 
   .ac-like-button:disabled {
@@ -70,12 +133,91 @@
     .ac-like-button.is-liked .ac-like-button__icon {
       animation: none;
     }
+
+    .ac-like-button__fx,
+    .ac-like-button__sfx,
+    .ac-like-button__sfx-ghost {
+      display: none;
+    }
   }
 
   @media (forced-colors: active) {
     .ac-like-button {
       box-shadow: none;
       border-color: ButtonText;
+    }
+
+    .ac-like-button__fx,
+    .ac-like-button__sfx,
+    .ac-like-button__sfx-ghost {
+      display: none;
+    }
+  }
+
+  @media print {
+    .ac-like-button__fx,
+    .ac-like-button__sfx,
+    .ac-like-button__sfx-ghost {
+      display: none;
+    }
+  }
+
+  @keyframes ac-like-burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.36);
+    }
+    18% {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    56% {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.28);
+    }
+  }
+
+  @keyframes ac-like-sfx {
+    0% {
+      opacity: 0;
+      transform: translate3d(-50%, 6px, 0) scale(0.6) rotate(-6deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translate3d(-50%, -4px, 0) scale(1.12) rotate(2deg);
+    }
+    56% {
+      opacity: 1;
+      transform: translate3d(-50%, -12px, 0) scale(1) rotate(-2deg);
+    }
+    82%,
+    100% {
+      opacity: 0;
+      transform: translate3d(-50%, -18px, 0) scale(0.92) rotate(-2deg);
+    }
+  }
+
+  @keyframes ac-like-sfx-ghost {
+    0%,
+    16% {
+      opacity: 0;
+      transform: translate3d(calc(-50% - 4px), 0px, 0) scale(0.86) rotate(-4deg);
+    }
+    34% {
+      opacity: 0.55;
+      transform: translate3d(calc(-50% - 8px), -8px, 0) scale(0.96) rotate(-4deg);
+    }
+    68% {
+      opacity: 0.42;
+      transform: translate3d(calc(-50% - 12px), -16px, 0) scale(0.94) rotate(-5deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(-50% - 15px), -23px, 0) scale(0.9) rotate(-5deg);
     }
   }
 

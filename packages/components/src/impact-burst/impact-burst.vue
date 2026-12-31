@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useAttrs } from 'vue'
-import { useNamespace, useReducedMotion } from '@ace-comic/hooks'
+import { computed, useAttrs } from 'vue'
+import { useNamespace } from '@ace-comic/hooks'
 import { mergePtAttrs } from '../_internal/pt'
+import { useMotionPhase } from '../_internal/comic-fx/useMotionPhase'
+import AcFxStarburst from '../_internal/comic-fx/Starburst.vue'
+import AcFxCloudPuff from '../_internal/comic-fx/CloudPuff.vue'
+import AcFxCelDebris from '../_internal/comic-fx/CelDebris.vue'
+import AcFxImpactFrame from '../_internal/comic-fx/ImpactFrame.vue'
+import { AcOnomatopoeia } from '../onomatopoeia'
 import type { AcImpactBurstExpose, AcImpactBurstProps } from './impact-burst.types'
 
 defineOptions({
@@ -12,10 +18,18 @@ defineOptions({
 const {
   tone = 'impact',
   intensity = 'md',
+  shape = 'pill',
+  tier = 'hero',
   triggerOnClick = true,
   sfx,
+  sfxPlacement = 'top',
   puffs = true,
   shards = true,
+  flyingDashes = true,
+  slash = true,
+  droplets = true,
+  impactFrame = false,
+  seed = 7,
   disabled = false,
   pt,
 } = defineProps<AcImpactBurstProps>()
@@ -26,46 +40,69 @@ const emit = defineEmits<{
 
 const attrs = useAttrs()
 const ns = useNamespace('impact-burst')
-const reduced = useReducedMotion()
 
-const burstSeq = ref(0)
-const isBursting = ref(false)
-let clearTimer: ReturnType<typeof setTimeout> | undefined
+const motion = useMotionPhase({
+  tier: () => tier,
+  impactFrame: () => impactFrame,
+  disabled: () => disabled,
+})
 
-function clearBurstTimer() {
-  if (clearTimer !== undefined) {
-    clearTimeout(clearTimer)
-    clearTimer = undefined
-  }
+const fxDurationMs = computed(() => (tier === 'feedback' ? 560 : 1333))
+const debrisSpread = computed(() => (intensity === 'sm' ? 0.72 : intensity === 'lg' ? 1.18 : 1))
+const puffSize = computed(() => (intensity === 'sm' ? 'sm' : intensity === 'lg' ? 'lg' : 'md'))
+const sfxSize = computed(() => (tier === 'feedback' || intensity === 'sm' ? 'md' : 'lg'))
+
+function fire(opts: { userInitiated?: boolean; repeat?: boolean } = {}) {
+  if (disabled) return
+  if (opts.repeat) return
+  const ok = motion.trigger(opts)
+  if (ok) emit('burst', motion.seq.value)
 }
 
 function trigger() {
-  if (disabled) return
-  burstSeq.value += 1
-  emit('burst', burstSeq.value)
-  if (reduced.value) return
-  clearBurstTimer()
-  isBursting.value = true
-  clearTimer = setTimeout(() => {
-    isBursting.value = false
-    clearTimer = undefined
-  }, 640)
+  fire({ userInitiated: false })
 }
 
-function onRootClick() {
-  if (triggerOnClick) trigger()
+function onRootClick(event: MouseEvent) {
+  if (!triggerOnClick) return
+  fire({ userInitiated: event.isTrusted })
 }
 
-onBeforeUnmount(() => {
-  clearBurstTimer()
-})
+const NON_TRIGGER_TARGETS =
+  'button, a[href], input, textarea, select, summary, [contenteditable="true"], [role="button"], [role="textbox"], [role="slider"]'
+
+function onRootKeydown(event: KeyboardEvent) {
+  if (!triggerOnClick || event.repeat) return
+  if (event.key !== 'Enter' && event.key !== ' ') return
+  // Native interactive controls dispatch their own click; never double-fire or hijack typing.
+  const target = event.target as HTMLElement | null
+  if (target?.closest?.(NON_TRIGGER_TARGETS)) return
+  fire({ userInitiated: true, repeat: event.repeat })
+}
+
+const sfxTone = computed(() => (tone === 'impact' || tone === 'secondary' ? 'ink' : tone))
 
 const rootAttrs = computed(() =>
   mergePtAttrs(
     {
-      class: [ns.b(), ns.m(tone), ns.m(intensity), ns.is('bursting', isBursting.value)],
+      class: [
+        ns.b(),
+        ns.m(tone),
+        ns.m(intensity),
+        ns.m(`shape-${shape}`),
+        ns.m(`sfx-${sfxPlacement}`),
+        ns.is('bursting', motion.isFxVisible.value),
+      ],
       'data-tone': tone,
+      ...motion.phaseAttrs.value,
+      style: {
+        ...motion.styleVars.value,
+        '--ac-fx-burst-dur': `calc(${fxDurationMs.value}ms * var(--ac-fx-time-scale, 1))`,
+        '--ac-fx-puff-dur': `calc(${fxDurationMs.value}ms * var(--ac-fx-time-scale, 1))`,
+        '--ac-fx-debris-dur': `calc(${fxDurationMs.value}ms * var(--ac-fx-time-scale, 1))`,
+      },
       onClick: onRootClick,
+      onKeydown: onRootKeydown,
     },
     pt?.root,
     attrs,
@@ -73,82 +110,83 @@ const rootAttrs = computed(() =>
 )
 
 const stageAttrs = computed(() =>
-  mergePtAttrs({ class: ns.e('stage'), 'aria-hidden': 'true' }, pt?.stage),
+  mergePtAttrs({ class: [ns.e('stage'), 'ac-fx-stage'], 'aria-hidden': 'true' }, pt?.stage),
 )
 const sfxAttrs = computed(() =>
   mergePtAttrs({ class: ns.e('sfx'), 'aria-hidden': 'true' }, pt?.sfx),
 )
 
-const shardIndices = [1, 2, 3, 4, 5, 6] as const
-
 defineExpose<AcImpactBurstExpose>({
   trigger,
+  cancel: () => motion.cancel('settled'),
+  reset: () => motion.reset(),
 })
 </script>
 
 <template>
   <span v-bind="rootAttrs">
-    <span v-if="isBursting" :key="burstSeq" v-bind="stageAttrs">
-      <span :class="ns.e('ring')" />
-      <svg
-        :class="ns.e('rays')"
-        viewBox="0 0 320 180"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <!-- Outer comic ink spikes -->
-        <polygon
-          points="160,6 176,56 232,12 204,64 294,28 228,78 316,90 232,102 298,154 214,116 238,172 178,124 160,176 142,124 82,172 106,116 22,154 88,102 4,90 92,78 26,28 116,64 88,12 144,56"
-          fill="var(--ac-burst-ink)"
-        />
-        <!-- Mid accent starburst -->
-        <polygon
-          points="160,24 172,62 214,28 194,70 264,46 218,82 288,90 218,98 268,136 202,108 214,154 172,118 160,158 148,118 106,154 118,108 52,136 102,98 32,90 102,82 56,46 126,70 106,28 148,62"
-          fill="var(--ac-burst-primary)"
-        />
-        <!-- Inner secondary core burst -->
-        <polygon
-          points="160,44 170,70 198,48 186,76 234,64 202,86 246,90 202,94 234,116 186,104 198,132 170,110 160,136 150,110 122,132 134,104 86,116 118,94 74,90 118,86 86,64 134,76 122,48 150,70"
-          fill="var(--ac-burst-secondary)"
-        />
-      </svg>
-
-      <svg
-        v-if="puffs"
-        :class="[ns.e('puff'), ns.e('puff--left')]"
-        viewBox="0 0 64 44"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M16 36h32a10 10 0 0 0 2-19.8A13 13 0 0 0 25 11a11 11 0 0 0-9 25z"
-        />
-      </svg>
-      <svg
-        v-if="puffs"
-        :class="[ns.e('puff'), ns.e('puff--right')]"
-        viewBox="0 0 64 44"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M16 36h32a10 10 0 0 0 2-19.8A13 13 0 0 0 25 11a11 11 0 0 0-9 25z"
-        />
-      </svg>
-
-      <template v-if="shards">
-        <span
-          v-for="idx in shardIndices"
-          :key="idx"
-          :class="[ns.e('shard'), ns.e(`shard--${idx}`)]"
-        />
-      </template>
+    <!-- Plane 0: Back FX stage (4-layer Starburst, shockwaves, speedlines, flash & back debris + sparks). -->
+    <span v-if="motion.isFxVisible.value" :key="`back-${motion.seq.value}`" v-bind="stageAttrs">
+      <AcFxImpactFrame :active="motion.isImpactFlashing.value" scope="local" />
+      <AcFxStarburst :shape="shape" :tone="tone" :flying-dashes="flyingDashes" :seed="seed" />
+      <AcFxCelDebris v-if="shards" plane="back" :count="10" :seed="seed" :spread="debrisSpread" />
     </span>
 
-    <span v-if="isBursting && (sfx || $slots.sfx)" :key="`sfx-${burstSeq}`" v-bind="sfxAttrs">
-      <slot name="sfx">{{ sfx }}</slot>
+    <!-- Plane 1: Sculpted pair of morphing comic CloudPuffs (clean restraint, zero balloon clutter). -->
+    <span
+      v-if="motion.isFxVisible.value && puffs"
+      :key="`puffs-${motion.seq.value}`"
+      :class="[ns.e('puffs'), 'ac-fx-stage']"
+      aria-hidden="true"
+    >
+      <AcFxCloudPuff :class="ns.e('puff-left')" side="left" :size="puffSize" />
+      <AcFxCloudPuff :class="ns.e('puff-right')" side="right" :size="puffSize" />
     </span>
 
+    <!-- Plane 2: Persistent opaque control content (NEVER keyed, 100% readable above rays & puffs). -->
     <span :class="ns.e('content')">
       <slot />
+    </span>
+
+    <!-- Plane 1b: Subtle corner-only foreground debris grazing outer rim below content z:2. -->
+    <span
+      v-if="motion.isFxVisible.value && shards"
+      :key="`front-${motion.seq.value}`"
+      :class="[ns.e('front'), 'ac-fx-stage']"
+      aria-hidden="true"
+    >
+      <AcFxCelDebris plane="front" :count="10" :seed="seed" :spread="debrisSpread" />
+    </span>
+
+    <!-- Plane 4: Giant SFX sticker slamming over upper rim with 12-dir cutout halo & two-stage greyout. -->
+    <span
+      v-if="motion.isFxVisible.value && (sfx || $slots.sfx)"
+      :key="`sfx-${motion.seq.value}`"
+      v-bind="sfxAttrs"
+    >
+      <AcOnomatopoeia
+        v-if="$slots.sfx"
+        :tone="sfxTone"
+        :size="sfxSize"
+        :slash="slash"
+        :droplets="droplets"
+        fade-mode="two-stage"
+        :fade-duration-ms="fxDurationMs"
+        decorative
+      >
+        <slot name="sfx" />
+      </AcOnomatopoeia>
+      <AcOnomatopoeia
+        v-else
+        :text="sfx"
+        :tone="sfxTone"
+        :size="sfxSize"
+        :slash="slash"
+        :droplets="droplets"
+        fade-mode="two-stage"
+        :fade-duration-ms="fxDurationMs"
+        decorative
+      />
     </span>
   </span>
 </template>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useAttrs, useTemplateRef, watchEffect } from 'vue'
-import { useAcConfig, useLocale, useNamespace, useReducedMotion } from '@ace-comic/hooks'
+import { computed, useAttrs, useTemplateRef, watchEffect } from 'vue'
+import { useAcConfig, useLocale, useNamespace } from '@ace-comic/hooks'
 import { mergePtAttrs } from '../_internal/pt'
+import { useMicroFx } from '../_internal/comic-fx/useMicroFx'
 import type { AcButtonExpose, AcButtonProps } from './button.types'
 
 defineOptions({
@@ -30,28 +31,18 @@ const emit = defineEmits<{
 const attrs = useAttrs()
 const cfg = useAcConfig()
 const locale = useLocale()
-const reduced = useReducedMotion()
 const ns = useNamespace('button')
 const buttonRef = useTemplateRef<HTMLButtonElement>('buttonRef')
 
-const burstSeq = ref(0)
-const isBursting = ref(false)
-let burstTimer: ReturnType<typeof setTimeout> | undefined
+const microFx = useMicroFx({
+  durationMs: 480,
+  disabled: () => !burst || disabled || loading,
+})
 
 function triggerBurst() {
-  if (!burst || reduced.value) return
-  if (burstTimer !== undefined) clearTimeout(burstTimer)
-  burstSeq.value += 1
-  isBursting.value = true
-  burstTimer = setTimeout(() => {
-    isBursting.value = false
-    burstTimer = undefined
-  }, 480)
+  if (!burst) return
+  microFx.trigger()
 }
-
-onBeforeUnmount(() => {
-  if (burstTimer !== undefined) clearTimeout(burstTimer)
-})
 
 const resolvedShadow = computed(() => {
   if (shadow !== undefined) return shadow
@@ -135,7 +126,12 @@ defineExpose<AcButtonExpose>({
 
 <template>
   <button ref="buttonRef" v-bind="rootAttrs">
-    <span v-if="isBursting" :key="burstSeq" :class="ns.e('burst')" aria-hidden="true">
+    <span
+      v-if="microFx.active.value"
+      :key="microFx.seq.value"
+      :class="[ns.e('burst'), 'ac-fx-stage']"
+      aria-hidden="true"
+    >
       <svg
         :class="ns.e('burst-svg')"
         viewBox="0 0 240 120"

@@ -1,16 +1,39 @@
 @layer ac.components {
   .ac-progress {
+    --ac-progress-fill: var(--ac-color-ink);
+
     display: flex;
     flex-direction: column;
     gap: var(--ac-space-1);
     inline-size: 100%;
+    overflow: visible;
     font-family: var(--ac-font-family-sans);
   }
 
-  .ac-progress__track {
-    --ac-progress-fill: var(--ac-color-ink);
+  .ac-progress--primary {
+    --ac-progress-fill: var(--ac-color-primary);
+  }
 
+  .ac-progress--secondary {
+    --ac-progress-fill: var(--ac-color-secondary);
+  }
+
+  .ac-progress--impact {
+    --ac-progress-fill: var(--ac-color-impact);
+  }
+
+  .ac-progress--success {
+    --ac-progress-fill: var(--ac-color-success);
+  }
+
+  .ac-progress__bar {
     position: relative;
+    overflow: visible;
+  }
+
+  .ac-progress__track {
+    position: relative;
+    z-index: 1;
     overflow: hidden;
     block-size: 14px;
     border: var(--ac-border-width-default) solid var(--ac-color-border);
@@ -19,23 +42,9 @@
     box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
   }
 
-  .ac-progress--primary .ac-progress__track {
-    --ac-progress-fill: var(--ac-color-primary);
-  }
-
-  .ac-progress--secondary .ac-progress__track {
-    --ac-progress-fill: var(--ac-color-secondary);
-  }
-
-  .ac-progress--impact .ac-progress__track {
-    --ac-progress-fill: var(--ac-color-impact);
-  }
-
-  .ac-progress--success .ac-progress__track {
-    --ac-progress-fill: var(--ac-color-success);
-  }
-
   .ac-progress__indicator {
+    position: relative;
+    overflow: hidden;
     inline-size: 100%;
     block-size: 100%;
     background-color: var(--ac-progress-fill);
@@ -43,14 +52,79 @@
     transition: transform var(--ac-motion-duration-panel) var(--ac-motion-easing-snappy);
   }
 
-  .ac-progress.is-striped .ac-progress__indicator {
+  /* Compositor-only sheen translation (replaces background-position repaint) */
+  .ac-progress.is-striped .ac-progress__indicator::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -24px 0;
+    pointer-events: none;
     background-image: repeating-linear-gradient(
       -45deg,
       transparent 0px 8px,
       var(--ac-color-chalk-alpha-22) 8px 16px
     );
-    background-size: 22.63px 22.63px;
-    animation: ac-progress-stripe 0.85s linear infinite;
+    animation: ac-progress-stripe var(--ac-motion-duration-loop, 900ms) linear infinite;
+  }
+
+  .ac-progress__fx {
+    position: absolute;
+    inset-inline-end: -20px;
+    top: 50%;
+    z-index: 3;
+    inline-size: 28px;
+    block-size: 38px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  [dir='rtl'] .ac-progress__fx {
+    transform: translateY(-50%) scaleX(-1);
+  }
+
+  .ac-progress__ticks {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: left center;
+    animation: ac-progress-impact calc(620ms * var(--ac-fx-time-scale, 1))
+      var(--ac-motion-easing-snappy) both;
+  }
+
+  .ac-progress__sfx,
+  .ac-progress__sfx-ghost {
+    --ac-progress-trail-dir: -1;
+
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: calc(100% + 8px);
+    pointer-events: none;
+    white-space: nowrap;
+    transform-origin: right bottom;
+  }
+
+  [dir='rtl'] .ac-progress__sfx,
+  [dir='rtl'] .ac-progress__sfx-ghost {
+    --ac-progress-trail-dir: 1;
+    transform-origin: left bottom;
+  }
+
+  .ac-progress__sfx {
+    z-index: 4;
+    animation: ac-progress-sfx calc(620ms * var(--ac-fx-time-scale, 1))
+      var(--ac-motion-easing-overshoot) both;
+  }
+
+  .ac-progress__sfx-ghost {
+    z-index: 3;
+    animation: ac-progress-sfx-ghost calc(620ms * var(--ac-fx-time-scale, 1)) linear both;
+  }
+
+  .ac-progress__sfx-ghost .ac-onomatopoeia {
+    --ac-sfx-color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    --ac-sfx-accent: var(--ac-color-secondary);
+    --ac-sfx-shadow: transparent;
   }
 
   .ac-progress__meta {
@@ -67,8 +141,14 @@
       transition: none;
     }
 
-    .ac-progress.is-striped .ac-progress__indicator {
+    .ac-progress.is-striped .ac-progress__indicator::after {
       animation: none;
+    }
+
+    .ac-progress__fx,
+    .ac-progress__sfx,
+    .ac-progress__sfx-ghost {
+      display: none;
     }
   }
 
@@ -81,14 +161,87 @@
     .ac-progress__indicator {
       background-color: Highlight;
     }
+
+    .ac-progress__fx,
+    .ac-progress__sfx,
+    .ac-progress__sfx-ghost {
+      display: none;
+    }
+  }
+
+  @media print {
+    .ac-progress__fx,
+    .ac-progress__sfx,
+    .ac-progress__sfx-ghost {
+      display: none;
+    }
+  }
+
+  @keyframes ac-progress-impact {
+    0% {
+      opacity: 0;
+      transform: translate3d(-6px, 0, 0) scale(0.45);
+    }
+    20% {
+      opacity: 1;
+      transform: translate3d(2px, 0, 0) scale(1.08);
+    }
+    62% {
+      opacity: 1;
+      transform: translate3d(6px, 0, 0) scale(1.16);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(10px, 0, 0) scale(1.24);
+    }
+  }
+
+  @keyframes ac-progress-sfx {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.58) rotate(-5deg);
+    }
+    20% {
+      opacity: 1;
+      transform: translate3d(0, -3px, 0) scale(1.12) rotate(2deg);
+    }
+    56% {
+      opacity: 1;
+      transform: translate3d(0, -10px, 0) scale(1) rotate(-1deg);
+    }
+    82%,
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) scale(0.92) rotate(-1deg);
+    }
+  }
+
+  @keyframes ac-progress-sfx-ghost {
+    0%,
+    16% {
+      opacity: 0;
+      transform: translate3d(calc(var(--ac-progress-trail-dir) * 4px), -2px, 0) scale(0.9);
+    }
+    34% {
+      opacity: 0.58;
+      transform: translate3d(calc(var(--ac-progress-trail-dir) * 12px), -8px, 0) scale(0.96);
+    }
+    68% {
+      opacity: 0.44;
+      transform: translate3d(calc(var(--ac-progress-trail-dir) * 16px), -13px, 0) scale(0.94);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(var(--ac-progress-trail-dir) * 20px), -17px, 0) scale(0.9);
+    }
   }
 
   @keyframes ac-progress-stripe {
     from {
-      background-position: 0 0;
+      transform: translate3d(-22.63px, 0, 0);
     }
     to {
-      background-position: 22.63px 0;
+      transform: translate3d(0, 0, 0);
     }
   }
 }

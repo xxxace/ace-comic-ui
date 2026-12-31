@@ -6,6 +6,15 @@
     gap: var(--ac-space-2);
     font-family: var(--ac-font-family-sans);
     user-select: none;
+    overflow: visible;
+  }
+
+  .ac-knob__stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
   }
 
   .ac-knob__dial {
@@ -13,64 +22,29 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
-    border: var(--ac-border-width-strong) solid var(--ac-color-border);
+    inline-size: 100%;
+    block-size: 100%;
     border-radius: var(--ac-radius-pill);
-    background-color: var(--ac-color-surface);
-    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
-      var(--ac-color-shadow);
     cursor: grab;
     touch-action: none;
-    overflow: hidden;
     transform: scale(1);
-    transition:
-      transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot),
-      border-color var(--ac-motion-duration-snappy) var(--ac-motion-easing-snappy);
+    transition: transform var(--ac-motion-duration-press) var(--ac-motion-easing-overshoot);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .ac-knob__dial:not([aria-disabled='true']):hover {
-      transform: scale(1.04);
+      transform: scale(1.03);
     }
   }
 
   .ac-knob__dial.is-dragging {
     cursor: grabbing;
-    transform: scale(0.98);
-  }
-
-  .ac-knob__dial.is-max {
-    border-color: var(--ac-color-impact);
-    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
-      var(--ac-color-impact);
+    transform: scale(0.97);
   }
 
   .ac-knob__dial[aria-disabled='true'] {
     opacity: 0.55;
     cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  /* Integral bottom-arc halftone tone matching the reference video rotary knob */
-  .ac-knob__dial::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background-image: radial-gradient(
-      var(--ac-color-halftone) var(--ac-halftone-dot-md),
-      transparent calc(var(--ac-halftone-dot-md) + 0.4px)
-    );
-    background-size: var(--ac-halftone-size-sm) var(--ac-halftone-size-sm);
-    mask-image: radial-gradient(ellipse 88% 54% at 50% 106%, black 0%, black 42%, transparent 72%);
-    -webkit-mask-image: radial-gradient(
-      ellipse 88% 54% at 50% 106%,
-      black 0%,
-      black 42%,
-      transparent 72%
-    );
   }
 
   .ac-knob__dial:focus {
@@ -90,7 +64,106 @@
     pointer-events: none;
   }
 
+  .ac-knob__quiet {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    font-size: var(--ac-font-size-xs);
+    color: var(--ac-color-ink-muted);
+    letter-spacing: 0.14em;
+    opacity: 0.72;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .ac-knob__arc-sfx {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+  }
+
+  .ac-knob__arc-item {
+    position: absolute;
+    display: inline-grid;
+    place-items: center;
+    pointer-events: none;
+    transform-origin: center;
+  }
+
+  .ac-knob__arc-item.is-impact .ac-onomatopoeia--lg {
+    --ac-sfx-size: 36px;
+    --ac-sfx-halo: 3.6px;
+    --ac-sfx-off: 3px;
+    --ac-sfx-off2: 5.5px;
+  }
+
+  .ac-knob__arc-ghost {
+    position: absolute;
+    font-family: var(--ac-font-family-display);
+    font-size: var(--ac-font-size-2xl);
+    font-weight: var(--ac-font-weight-black);
+    line-height: 1;
+    color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    white-space: nowrap;
+    opacity: 0.26;
+    transform: translate3d(-4px, 3px, 0) skewX(-9deg) scale(0.95);
+    pointer-events: none;
+  }
+
+  .ac-knob__arc-item.is-impact .ac-knob__arc-ghost {
+    font-size: var(--ac-font-size-sfx);
+  }
+
+  .ac-knob__arc-sfx.is-trailing .ac-knob__arc-ghost {
+    animation: ac-knob-ghost-fade calc(var(--ac-knob-decay, 950ms) * var(--ac-fx-time-scale, 1))
+      linear both;
+  }
+
+  .ac-knob__fx {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ac-knob__puff-left {
+    position: absolute;
+    inset-inline-start: -38px;
+    inset-block-end: -22px;
+    --ac-fx-puff-travel: 24px;
+  }
+
+  .ac-knob__puff-right {
+    position: absolute;
+    inset-inline-end: -34px;
+    inset-block-end: -16px;
+    --ac-fx-puff-travel: 24px;
+  }
+
+  .ac-knob__max-sfx {
+    position: absolute;
+    inset-block-start: -36px;
+    inset-inline-start: calc(100% + 10px);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  .ac-knob__max-sfx .ac-onomatopoeia--lg {
+    --ac-sfx-size: clamp(42px, 5vw, 50px);
+    --ac-sfx-halo: 4.5px;
+    --ac-sfx-off: 3.5px;
+    --ac-sfx-off2: 6px;
+  }
+
+  /* Keep label & value strictly ABOVE smoke puffs at z:4 */
   .ac-knob__meta {
+    position: relative;
+    z-index: 4;
     display: inline-flex;
     align-items: baseline;
     gap: var(--ac-space-1);
@@ -115,16 +188,52 @@
     color: var(--ac-color-impact);
   }
 
+  @keyframes ac-knob-ghost-fade {
+    0%,
+    48% {
+      opacity: 0.26;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  [data-ac-motion='reduced'] .ac-knob__dial,
+  [data-ac-motion='none'] .ac-knob__dial {
+    transition: none;
+  }
+
+  [data-ac-motion='reduced'] .ac-knob__fx,
+  [data-ac-motion='none'] .ac-knob__fx,
+  [data-ac-motion='reduced'] .ac-knob__arc-sfx,
+  [data-ac-motion='none'] .ac-knob__arc-sfx {
+    display: none;
+  }
+
+  [data-ac-motion='reduced'] .ac-knob__arc-ghost,
+  [data-ac-motion='none'] .ac-knob__arc-ghost {
+    animation: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ac-knob__dial {
       transition: none;
     }
+
+    .ac-knob__fx,
+    .ac-knob__arc-sfx {
+      display: none;
+    }
+
+    .ac-knob__arc-ghost {
+      animation: none;
+    }
   }
 
   @media (forced-colors: active) {
-    .ac-knob__dial {
-      box-shadow: none;
-      border-color: ButtonText;
+    .ac-knob__fx,
+    .ac-knob__arc-sfx {
+      display: none;
     }
   }
 }

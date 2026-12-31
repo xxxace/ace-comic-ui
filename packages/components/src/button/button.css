@@ -171,9 +171,11 @@
     transform: none;
   }
 
-  .ac-button__content {
+  .ac-button__content,
+  .ac-button__leading,
+  .ac-button__trailing {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: var(--ac-space-1);
@@ -181,19 +183,20 @@
 
   .ac-button__spinner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     inline-size: 1em;
     block-size: 1em;
     border: 2px solid currentColor;
     border-inline-end-color: transparent;
     border-radius: var(--ac-radius-pill);
-    animation: ac-button-spin 0.7s linear infinite;
+    animation: ac-button-spin var(--ac-motion-duration-loop, 900ms) linear infinite;
   }
 
+  /* Fix old z-index occlusion bug: burst stays strictly BEHIND button text (z:2) */
   .ac-button__burst {
     position: absolute;
-    inset: -22px -28px;
-    z-index: 2;
+    inset: -20px -26px;
+    z-index: 0;
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -203,7 +206,9 @@
   .ac-button__burst-svg {
     inline-size: 100%;
     block-size: 100%;
-    animation: ac-button-burst 440ms var(--ac-motion-easing-snappy) forwards;
+    animation: ac-button-burst
+      calc(var(--ac-motion-duration-impact, 440ms) * var(--ac-fx-time-scale, 1))
+      var(--ac-motion-easing-snappy) forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
