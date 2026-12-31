@@ -3,18 +3,35 @@ import {
   AcBadge,
   AcButton,
   AcCard,
+  AcCountdown,
   AcDivider,
+  AcImpactBurst,
   AcKnob,
   AcLikeButton,
   AcPanel,
   AcProgress,
+  AcResult,
   AcSegmented,
+  AcSlideConfirm,
   AcSpeechBubble,
+  AcSpinner,
   AcSwitch,
   AcTag,
+  AcVoicePulse,
+  type AcImpactBurstExpose,
 } from '@ace-comic/ui'
 import { useRouter, withBase } from 'vitepress'
-import { computed, onMounted, ref, watch } from 'vue'
+import {
+  computed,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+  type InjectionKey,
+  type Ref,
+} from 'vue'
 
 interface PresetOption {
   label: string
@@ -36,6 +53,8 @@ interface ShowcaseItem {
   tone: 'default' | 'primary' | 'secondary' | 'impact'
 }
 
+const AC_DOCS_PRESET_KEY = Symbol.for('ac-docs-preset') as InjectionKey<Ref<string>>
+
 const router = useRouter()
 
 const presetOptions: PresetOption[] = [
@@ -45,10 +64,22 @@ const presetOptions: PresetOption[] = [
   { label: '单色', value: 'mono' },
 ]
 
-const preset = ref<string>('default')
+const injectedPreset = inject(AC_DOCS_PRESET_KEY, null)
+const preset = injectedPreset ?? ref<string>('default')
 const pulseEnabled = ref<boolean>(true)
 const liked = ref<boolean>(false)
-const energyLevel = ref<number>(75)
+const energyLevel = ref<number>(35)
+
+// Start burst navigation state
+const startBurstRef = useTemplateRef<AcImpactBurstExpose>('startBurstRef')
+let navTimer: ReturnType<typeof setTimeout> | undefined
+
+// Living playground state
+const comboCount = ref<number>(0)
+const demoDone = ref<boolean>(false)
+const demoTorn = ref<boolean>(false)
+const demoConfirmed = ref<boolean>(false)
+const demoMicActive = ref<boolean>(true)
 
 const heroBgStyle = computed(() => ({
   '--ac-home-hero-light': `url("${withBase('/hero-bg-light.jpg')}")`,
@@ -95,18 +126,90 @@ const features: FeatureItem[] = [
 ]
 
 const flagshipComponents: ShowcaseItem[] = [
-  { slug: 'button', name: 'AcButton', category: 'core', desc: '硬阴影胶囊按钮与点击星爆', tone: 'primary' },
-  { slug: 'dialog', name: 'AcDialog', category: 'overlay', desc: '焦点锁定的漫画分镜对话框', tone: 'default' },
-  { slug: 'drawer', name: 'AcDrawer', category: 'overlay', desc: '四向滑出的侧边抽屉面板', tone: 'default' },
-  { slug: 'select', name: 'AcSelect', category: 'form', desc: '完整键盘支持的高对比选择器', tone: 'secondary' },
-  { slug: 'slider', name: 'AcSlider', category: 'form', desc: '利落粗描边数值滑动条', tone: 'secondary' },
-  { slug: 'knob', name: 'AcKnob', category: 'comic', desc: '底部半弧网点旋转刻度盘', tone: 'impact' },
-  { slug: 'progress', name: 'AcProgress', category: 'feedback', desc: '条纹蓄能槽与无障碍进度条', tone: 'primary' },
-  { slug: 'impact-burst', name: 'AcImpactBurst', category: 'comic', desc: '轻量纯 SVG 爆裂放射线框', tone: 'impact' },
-  { slug: 'onomatopoeia', name: 'AcOnomatopoeia', category: 'comic', desc: '可配置字效与描边倾斜标签', tone: 'impact' },
-  { slug: 'speech-bubble', name: 'AcSpeechBubble', category: 'comic', desc: '支持 RTL 镜像的对白气泡', tone: 'primary' },
-  { slug: 'table', name: 'AcTable', category: 'data', desc: '清晰网格分割的数据表格', tone: 'default' },
-  { slug: 'toast', name: 'AcToast', category: 'feedback', desc: '排队式非阻塞状态通知', tone: 'secondary' },
+  {
+    slug: 'button',
+    name: 'AcButton',
+    category: 'core',
+    desc: '硬阴影胶囊按钮与点击星爆',
+    tone: 'primary',
+  },
+  {
+    slug: 'dialog',
+    name: 'AcDialog',
+    category: 'overlay',
+    desc: '焦点锁定的漫画分镜对话框',
+    tone: 'default',
+  },
+  {
+    slug: 'drawer',
+    name: 'AcDrawer',
+    category: 'overlay',
+    desc: '四向滑出的侧边抽屉面板',
+    tone: 'default',
+  },
+  {
+    slug: 'select',
+    name: 'AcSelect',
+    category: 'form',
+    desc: '完整键盘支持的高对比选择器',
+    tone: 'secondary',
+  },
+  {
+    slug: 'slider',
+    name: 'AcSlider',
+    category: 'form',
+    desc: '利落粗描边数值滑动条',
+    tone: 'secondary',
+  },
+  {
+    slug: 'knob',
+    name: 'AcKnob',
+    category: 'comic',
+    desc: '底部半弧网点旋转刻度盘',
+    tone: 'impact',
+  },
+  {
+    slug: 'progress',
+    name: 'AcProgress',
+    category: 'feedback',
+    desc: '条纹蓄能槽与无障碍进度条',
+    tone: 'primary',
+  },
+  {
+    slug: 'impact-burst',
+    name: 'AcImpactBurst',
+    category: 'comic',
+    desc: '轻量纯 SVG 爆裂放射线框',
+    tone: 'impact',
+  },
+  {
+    slug: 'onomatopoeia',
+    name: 'AcOnomatopoeia',
+    category: 'comic',
+    desc: '可配置字效与描边倾斜标签',
+    tone: 'impact',
+  },
+  {
+    slug: 'speech-bubble',
+    name: 'AcSpeechBubble',
+    category: 'comic',
+    desc: '支持 RTL 镜像的对白气泡',
+    tone: 'primary',
+  },
+  {
+    slug: 'table',
+    name: 'AcTable',
+    category: 'data',
+    desc: '清晰网格分割的数据表格',
+    tone: 'default',
+  },
+  {
+    slug: 'toast',
+    name: 'AcToast',
+    category: 'feedback',
+    desc: '排队式非阻塞状态通知',
+    tone: 'secondary',
+  },
 ]
 
 function applyPreset(value: string) {
@@ -122,26 +225,59 @@ function goTo(path: string) {
   router.go(withBase(path))
 }
 
+function isReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true
+  if (typeof document !== 'undefined') {
+    const motion = document.documentElement.dataset.acMotion
+    if (motion === 'reduced' || motion === 'none') return true
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function startWithBurst() {
+  if (navTimer !== undefined) return
+  if (typeof window === 'undefined' || isReducedMotion()) {
+    goTo('/guide/getting-started')
+    return
+  }
+  navTimer = setTimeout(() => {
+    navTimer = undefined
+    goTo('/guide/getting-started')
+  }, 480)
+}
+
 function openLlms() {
   if (typeof window === 'undefined') return
   window.open(withBase('/llms.txt'), '_blank', 'noopener,noreferrer')
 }
 
 onMounted(() => {
+  if (injectedPreset !== null) return
   const existing = document.documentElement.dataset.acPreset
   if (existing && presetOptions.some((item) => item.value === existing)) {
     preset.value = existing
   }
 })
 
+onBeforeUnmount(() => {
+  if (navTimer !== undefined) {
+    clearTimeout(navTimer)
+    navTimer = undefined
+    startBurstRef.value?.cancel()
+  }
+})
+
 watch(preset, (value) => {
-  applyPreset(value)
+  if (injectedPreset === null) {
+    applyPreset(value)
+  }
 })
 </script>
 
 <template>
   <div class="ac-home" :style="heroBgStyle">
     <section class="ac-home__hero" aria-label="ace-comic-ui 介绍">
+      <div class="ac-home__hero-art" aria-hidden="true" />
       <div class="ac-home__hero-scrim" aria-hidden="true" />
       <div class="ac-home__container ac-home__hero-grid">
         <div class="ac-home__hero-copy">
@@ -164,10 +300,12 @@ watch(preset, (value) => {
           </p>
 
           <div class="ac-home__actions">
-            <AcButton variant="primary" size="lg" :burst="true" @click="goTo('/guide/getting-started')">
-              快速开始
-            </AcButton>
-            <AcBadge :value="60" tone="primary">
+            <AcImpactBurst ref="startBurstRef" tone="impact" sfx="出发!!" impact-frame>
+              <AcButton variant="primary" size="lg" data-ac-fx="hero" @click="startWithBurst">
+                快速开始
+              </AcButton>
+            </AcImpactBurst>
+            <AcBadge :value="60" tone="impact">
               <AcButton size="lg" @click="goTo('/components/button')">浏览组件</AcButton>
             </AcBadge>
             <AcButton variant="ghost" size="lg" @click="openLlms">llms.txt ↗</AcButton>
@@ -185,7 +323,7 @@ watch(preset, (value) => {
           <AcPanel halftone="corner" padding="lg" radius="lg" shadow="lg" class="ac-home__preview">
             <div class="ac-home__preview-head">
               <div class="ac-home__preview-title">
-                <AcBadge dot tone="primary" />
+                <AcBadge dot tone="impact" />
                 <span>实时交互预览</span>
               </div>
               <AcTag size="sm" shape="rounded" variant="outline" tone="secondary">LIVE</AcTag>
@@ -204,8 +342,14 @@ watch(preset, (value) => {
                 label="能量脉冲"
                 checked-label="开"
                 unchecked-label="关"
+                sfx="auto"
               />
-              <AcLikeButton v-model="liked" :count="128" aria-label="点赞 ace-comic-ui" />
+              <AcLikeButton
+                v-model="liked"
+                :count="128"
+                aria-label="点赞 ace-comic-ui"
+                sfx="auto"
+              />
             </div>
 
             <div class="ac-home__meters-row">
@@ -216,9 +360,10 @@ watch(preset, (value) => {
                   :striped="pulseEnabled"
                   label="蓄能进度"
                   show-value
+                  sfx="auto"
                 />
               </div>
-              <AcKnob v-model="energyLevel" :size="68" :step="5" label="功率" />
+              <AcKnob v-model="energyLevel" :size="76" :step="5" label="功率" sfx="auto" />
             </div>
 
             <div class="ac-home__bubble-wrap">
@@ -237,6 +382,168 @@ watch(preset, (value) => {
     </section>
 
     <div class="ac-home__container ac-home__body">
+      <section
+        class="ac-home__section ac-home__playground"
+        aria-labelledby="ac-home-playground-heading"
+      >
+        <AcDivider label="打破第四面墙 · 实时漫画游乐场" />
+        <div class="ac-home__section-head">
+          <div>
+            <h2 id="ac-home-playground-heading" class="ac-home__section-title">
+              不用翻文档，现在就动手玩
+            </h2>
+            <p class="ac-home__section-desc">
+              点击连发星爆、切换蓄力完成态、撕裂卡片并撤销、拖拽滑块、等待 5
+              秒倒计时引爆或切换语音脉冲。
+            </p>
+          </div>
+          <AcTag size="sm" shape="rounded" tone="impact" variant="subtle">6 个实时原语</AcTag>
+        </div>
+
+        <div class="ac-home__play-grid">
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">无限连发必杀</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="impact">AcImpactBurst</AcTag>
+            </div>
+            <div class="ac-home__play-stage">
+              <AcImpactBurst tone="impact" sfx="咚!!" impact-frame @burst="comboCount += 1">
+                <AcButton variant="impact" size="lg" data-ac-fx="hero">必杀确认</AcButton>
+              </AcImpactBurst>
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">支持连续点击 · 含 1 帧反色闪光</span>
+              <span class="ac-home__play-stat">连击 {{ comboCount }}</span>
+            </div>
+          </div>
+
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">加载 → 完成爆发</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="secondary">AcResult</AcTag>
+            </div>
+            <div class="ac-home__play-stage ac-home__play-stage--morph">
+              <Transition name="ac-morph-load">
+                <AcResult
+                  v-if="demoDone"
+                  key="done"
+                  status="success"
+                  title="任务完成"
+                  description="星爆、碎片与字效已就绪"
+                  fx="hero"
+                  sfx="完成!!"
+                  class="ac-home__play-result"
+                />
+                <AcSpinner v-else key="loading" size="lg" orbit-text="转" label="蓄力加载中…" />
+              </Transition>
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">一键切换加载环与结果爆裂</span>
+              <AcButton
+                size="sm"
+                :variant="demoDone ? 'default' : 'primary'"
+                data-ac-fx="off"
+                @click="demoDone = !demoDone"
+              >
+                {{ demoDone ? '重新加载' : '触发完成' }}
+              </AcButton>
+            </div>
+          </div>
+
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">锯齿撕裂与撤销</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="impact">AcCard</AcTag>
+            </div>
+            <div class="ac-home__play-stage ac-home__play-stage--stretch">
+              <AcCard
+                removable
+                :torn="demoTorn"
+                sfx="咔嚓!!"
+                title="夏日相册"
+                subtitle="海边合宿纪念页"
+                screentone="corner"
+                @undo="demoTorn = false"
+              >
+                <p class="ac-home__feature-text">
+                  点击撕毁触发闪电裂纹分裂，幽灵占位随时撤销复原。
+                </p>
+                <template #footer>
+                  <AcButton variant="impact" size="sm" data-ac-fx="off" @click="demoTorn = true">
+                    撕毁
+                  </AcButton>
+                </template>
+              </AcCard>
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">零 CLS 虚线占位槽</span>
+              <span class="ac-home__play-stat">{{ demoTorn ? '已撕毁' : '完整' }}</span>
+            </div>
+          </div>
+
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">滑动触发确认</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="primary">
+                AcSlideConfirm
+              </AcTag>
+            </div>
+            <div class="ac-home__play-stage ac-home__play-stage--stretch">
+              <AcSlideConfirm
+                v-model="demoConfirmed"
+                label="滑动触发确认"
+                confirmed-label="已确认!!"
+                sfx="auto"
+              />
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">向右拖拽或聚焦按回车</span>
+              <AcButton
+                size="sm"
+                variant="ghost"
+                :disabled="!demoConfirmed"
+                @click="demoConfirmed = false"
+              >
+                重置
+              </AcButton>
+            </div>
+          </div>
+
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">5 秒引爆倒计时</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="impact">AcCountdown</AcTag>
+            </div>
+            <div class="ac-home__play-stage">
+              <AcCountdown :initial-seconds="5" />
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">归零触发双云团与嘀嘀嘀字效</span>
+              <span class="ac-home__play-stat">5s</span>
+            </div>
+          </div>
+
+          <div class="ac-home__play-cell">
+            <div class="ac-home__play-head">
+              <h3 class="ac-home__play-title">实时语音脉冲</h3>
+              <AcTag size="sm" shape="rounded" variant="outline" tone="secondary">
+                AcVoicePulse
+              </AcTag>
+            </div>
+            <div class="ac-home__play-stage">
+              <AcVoicePulse
+                v-model="demoMicActive"
+                :label="demoMicActive ? '脉冲监听中…（点击静音）' : '点击开启语音脉冲'"
+              />
+            </div>
+            <div class="ac-home__play-foot">
+              <span class="ac-home__play-hint">双波纹合成层扩散动画</span>
+              <span class="ac-home__play-stat">{{ demoMicActive ? 'ON' : 'OFF' }}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="ac-home__section" aria-labelledby="ac-home-features-heading">
         <AcDivider label="核心架构" />
         <h2 id="ac-home-features-heading" class="ac-home__sr-only">核心架构</h2>
@@ -292,12 +599,7 @@ watch(preset, (value) => {
         <AcDivider variant="dashed" />
         <div class="ac-home__footer-inner">
           <div class="ac-home__footer-brand">
-            <img
-              :src="withBase('/logo.svg')"
-              alt="ace-comic-ui"
-              width="24"
-              height="24"
-            />
+            <img :src="withBase('/logo.svg')" alt="ace-comic-ui" width="24" height="24" />
             <span>ace-comic-ui · Vue 3.5+ Comic Design System</span>
           </div>
           <div class="ac-home__footer-links">
@@ -334,18 +636,36 @@ watch(preset, (value) => {
 
 .ac-home__hero {
   position: relative;
+  z-index: 2;
+  overflow: visible;
   padding-block: clamp(52px, 7vw, 96px);
   border-block-end: var(--ac-border-width-default) solid var(--ac-color-border);
   background-color: var(--ac-color-canvas);
+}
+
+.ac-home__hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-image: var(--ac-home-hero-bg);
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
 }
 
+.ac-home__hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .ac-home__hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background: linear-gradient(
     90deg,
@@ -421,6 +741,7 @@ watch(preset, (value) => {
   align-items: center;
   gap: var(--ac-space-4);
   padding-block-start: var(--ac-space-1);
+  overflow: visible;
 }
 
 .ac-home__meta-tags {
@@ -433,16 +754,19 @@ watch(preset, (value) => {
   min-inline-size: 0;
   display: flex;
   justify-content: flex-end;
+  overflow: visible;
 }
 
 .ac-home__preview {
-  inline-size: min(460px, 100%);
+  inline-size: min(496px, 100%);
+  overflow: visible;
 }
 
 .ac-home__preview :deep(.ac-panel__body) {
   display: flex;
   flex-direction: column;
   gap: var(--ac-space-4);
+  overflow: visible;
 }
 
 .ac-home__preview-head {
@@ -478,6 +802,7 @@ watch(preset, (value) => {
   max-inline-size: 100%;
   overflow-x: auto;
   padding-block-end: 4px;
+  padding-inline-end: 4px;
 }
 
 .ac-home__controls-row {
@@ -486,12 +811,16 @@ watch(preset, (value) => {
   align-items: center;
   justify-content: space-between;
   gap: var(--ac-space-3);
+  overflow: visible;
 }
 
 .ac-home__meters-row {
   display: flex;
   align-items: center;
-  gap: var(--ac-space-5);
+  gap: var(--ac-space-12, 3rem);
+  padding-inline-end: var(--ac-space-12, 3rem);
+  padding-block-start: var(--ac-space-4);
+  overflow: visible;
 }
 
 .ac-home__progress-wrap {
@@ -530,6 +859,141 @@ watch(preset, (value) => {
   font-size: var(--ac-font-size-xl);
   font-weight: var(--ac-font-weight-black);
   color: var(--ac-color-ink);
+}
+
+.ac-home__section-desc {
+  margin: var(--ac-space-1) 0 0;
+  font-size: var(--ac-font-size-sm);
+  line-height: var(--ac-font-line-height-normal);
+  color: var(--ac-color-ink-muted);
+}
+
+.ac-home__playground {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.ac-home__play-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ac-space-6);
+  overflow: visible;
+}
+
+.ac-home__play-cell {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ac-space-4);
+  min-inline-size: 0;
+  min-block-size: 248px;
+  padding: var(--ac-space-5);
+  box-sizing: border-box;
+  overflow: visible;
+  border: var(--ac-border-width-default) solid var(--ac-color-border);
+  border-radius: var(--ac-radius-panel);
+  background-color: var(--ac-color-surface);
+  box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+}
+
+.ac-home__play-cell:hover,
+.ac-home__play-cell:focus-within {
+  z-index: 5;
+}
+
+.ac-home__play-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  flex-wrap: wrap;
+}
+
+.ac-home__play-title {
+  margin: 0;
+  font-size: var(--ac-font-size-md);
+  font-weight: var(--ac-font-weight-black);
+  color: var(--ac-color-ink);
+}
+
+.ac-home__play-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ac-space-3);
+  padding-block: var(--ac-space-3);
+  overflow: visible;
+}
+
+.ac-home__play-stage--morph {
+  position: relative;
+  min-block-size: 208px;
+}
+
+.ac-morph-load-enter-active {
+  transition:
+    opacity 220ms var(--ac-motion-easing-snappy),
+    transform 220ms var(--ac-motion-easing-overshoot);
+}
+
+.ac-morph-load-leave-active {
+  position: absolute;
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ac-morph-load-enter-from {
+  opacity: 0;
+  transform: scale(0.84);
+}
+
+.ac-morph-load-leave-to {
+  opacity: 0;
+  transform: rotate(90deg) scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-morph-load-enter-active,
+  .ac-morph-load-leave-active {
+    transition: none;
+  }
+}
+
+.ac-home__play-stage--stretch {
+  align-items: stretch;
+}
+
+.ac-home__play-result {
+  padding: var(--ac-space-2);
+}
+
+.ac-home__play-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ac-space-2);
+  padding-block-start: var(--ac-space-3);
+  border-block-start: var(--ac-border-width-hairline) solid var(--ac-color-border-subtle);
+}
+
+.ac-home__play-hint {
+  font-size: var(--ac-font-size-xs);
+  color: var(--ac-color-ink-muted);
+}
+
+.ac-home__play-stat {
+  font-family: var(--ac-font-family-mono);
+  font-size: var(--ac-font-size-xs);
+  font-weight: var(--ac-font-weight-black);
+  font-variant-numeric: tabular-nums;
+  color: var(--ac-color-primary);
+  white-space: nowrap;
 }
 
 .ac-home__sr-only {
@@ -648,6 +1112,12 @@ watch(preset, (value) => {
   text-underline-offset: 3px;
 }
 
+@media (max-width: 1024px) {
+  .ac-home__play-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .ac-home__hero-grid {
     grid-template-columns: 1fr;
@@ -670,6 +1140,12 @@ watch(preset, (value) => {
   }
 }
 
+@media (max-width: 680px) {
+  .ac-home__play-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 480px) {
   .ac-home__preview :deep(.ac-panel__body) {
     padding: var(--ac-space-4);
@@ -683,6 +1159,12 @@ watch(preset, (value) => {
   .ac-home__meters-row {
     flex-direction: column;
     align-items: stretch;
+    padding-inline-end: 0;
+    gap: var(--ac-space-6);
+  }
+
+  .ac-home__meters-row :deep(.ac-knob) {
+    align-self: center;
   }
 
   .ac-home__actions {
@@ -695,5 +1177,22 @@ watch(preset, (value) => {
 [data-theme='dark'] .ac-home,
 html.dark .ac-home {
   --ac-home-hero-bg: var(--ac-home-hero-dark);
+}
+
+[data-ac-preset='mono'] .ac-home__hero-art {
+  filter: grayscale(1) contrast(1.06);
+}
+
+[data-ac-preset='crimson'] .ac-home__hero-art {
+  filter: grayscale(0.9) contrast(1.08);
+}
+
+[data-ac-preset='crimson'] .ac-home__hero-art::after {
+  opacity: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, var(--ac-color-crimson-500) 24%, transparent) 100%
+  );
 }
 </style>

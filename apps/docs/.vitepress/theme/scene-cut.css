@@ -1,0 +1,809 @@
+/* Freeze color/bg transitions while View Transitions captures crisp old/new snapshots */
+:root[data-ac-theme-switching] *,
+:root[data-ac-theme-switching] *::before,
+:root[data-ac-theme-switching] *::after {
+  transition-duration: 0ms;
+}
+
+/* Luminous diagonal blade gap between old and new real page snapshots (zero black mask!) */
+::view-transition {
+  background-color: var(--ac-color-cyan-400);
+}
+
+:root[data-ac-theme-dir='to-light']::view-transition {
+  background-color: var(--ac-color-cobalt-600);
+}
+
+:root[data-ac-preset='crimson']::view-transition {
+  background-color: var(--ac-color-crimson-500);
+}
+
+:root[data-ac-preset='mono']::view-transition {
+  background-color: var(--ac-color-ink);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@layer ac.components {
+  /* =========================================================================
+     <AcSceneCut> — Anime Panel Diagonal Reveal, Preset Cut-Ins & Mood Seals
+     Compositor-only (transform / opacity / clip-path); zero raw hex, zero yellow.
+     Mounted as sibling of AcComicStage so `calm` seal still plays once.
+     ========================================================================= */
+
+  .ac-scene-cut {
+    --ac-scene-cut-z: 1250;
+    position: fixed;
+    inset: 0;
+    z-index: var(--ac-scene-cut-z);
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  /* Shared twin-layer charcoal-fading comic SFX stack (zero color transition repaint) */
+  .ac-scene-cut__sfx-stack {
+    display: inline-grid;
+    align-items: center;
+    justify-items: center;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .ac-scene-cut__sfx-live,
+  .ac-scene-cut__sfx-ghost {
+    --ac-sc-h: 3.2px;
+    --ac-sc-halo: var(--ac-color-surface);
+    --ac-sc-accent: var(--ac-color-secondary);
+    grid-area: 1 / 1;
+    font-family: var(--ac-font-family-display);
+    font-weight: var(--ac-font-weight-black);
+    letter-spacing: 0.02em;
+    text-shadow:
+      calc(var(--ac-sc-h) * -1) 0 0 var(--ac-sc-halo),
+      var(--ac-sc-h) 0 0 var(--ac-sc-halo),
+      0 calc(var(--ac-sc-h) * -1) 0 var(--ac-sc-halo),
+      0 var(--ac-sc-h) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.866) calc(var(--ac-sc-h) * -0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.866) calc(var(--ac-sc-h) * -0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.866) calc(var(--ac-sc-h) * 0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.866) calc(var(--ac-sc-h) * 0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.5) calc(var(--ac-sc-h) * -0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.5) calc(var(--ac-sc-h) * -0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.5) calc(var(--ac-sc-h) * 0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.5) calc(var(--ac-sc-h) * 0.866) 0 var(--ac-sc-halo),
+      3.5px 3.5px 0 var(--ac-sc-accent);
+  }
+
+  .ac-scene-cut__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: var(--ac-border-width-hairline) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: var(--ac-font-family-mono);
+    font-size: 11px;
+    font-weight: var(--ac-font-weight-bold);
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  /* ---- 1. Theme Cut Stamp + Thin Fallback Blade (NO opaque slab, NO 148px dot skirt!) ---- */
+  .ac-scene-cut__wipe {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ac-scene-cut__ribbon {
+    position: fixed;
+    inset-block: -10dvh;
+    inset-inline-start: 0;
+    inline-size: 28px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--ac-color-ink) 20% 48%,
+      var(--ac-color-secondary) 48% 72%,
+      var(--ac-color-primary) 72% 84%,
+      transparent 84%
+    );
+    will-change: transform, opacity;
+  }
+
+  .ac-scene-cut__wipe--to-dark .ac-scene-cut__ribbon {
+    animation: ac-sc-ribbon-ltr 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ac-scene-cut__wipe--to-light .ac-scene-cut__ribbon {
+    animation: ac-sc-ribbon-rtl 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ac-scene-cut__theme-stamp {
+    position: fixed;
+    inset-block-start: calc(var(--vp-nav-height, 64px) + 18px);
+    inset-inline-end: clamp(16px, 3vw, 36px);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 18px 10px 14px;
+    border-inline-end: 5px solid var(--ac-color-secondary);
+    border-block-start: 2.5px solid var(--ac-color-ink);
+    transform: rotate(-4deg) skewX(-7deg);
+    animation: ac-sc-stamp-pop 760ms linear both;
+  }
+
+  .ac-scene-cut__wipe--to-dark .ac-scene-cut__theme-stamp {
+    --ac-sc-t-fill: var(--ac-color-neutral-50);
+    --ac-sc-t-halo: var(--ac-color-neutral-950);
+    --ac-sc-t-accent: var(--ac-color-cyan-400);
+    border-inline-end-color: var(--ac-color-cyan-400);
+    border-block-start-color: var(--ac-color-neutral-50);
+  }
+
+  .ac-scene-cut__wipe--to-light .ac-scene-cut__theme-stamp {
+    --ac-sc-t-fill: var(--ac-color-neutral-950);
+    --ac-sc-t-halo: var(--ac-color-neutral-50);
+    --ac-sc-t-accent: var(--ac-color-cobalt-600);
+    border-inline-end-color: var(--ac-color-cobalt-600);
+    border-block-start-color: var(--ac-color-neutral-950);
+  }
+
+  .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-live,
+  .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-ghost {
+    --ac-sc-h: 5.6px;
+    --ac-sc-halo: var(--ac-sc-t-halo);
+    --ac-sc-accent: var(--ac-sc-t-accent);
+    font-size: 72px;
+    text-shadow:
+      calc(var(--ac-sc-h) * -1) 0 0 var(--ac-sc-halo),
+      var(--ac-sc-h) 0 0 var(--ac-sc-halo),
+      0 calc(var(--ac-sc-h) * -1) 0 var(--ac-sc-halo),
+      0 var(--ac-sc-h) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.866) calc(var(--ac-sc-h) * -0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.866) calc(var(--ac-sc-h) * -0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.866) calc(var(--ac-sc-h) * 0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.866) calc(var(--ac-sc-h) * 0.5) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.5) calc(var(--ac-sc-h) * -0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.5) calc(var(--ac-sc-h) * -0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * -0.5) calc(var(--ac-sc-h) * 0.866) 0 var(--ac-sc-halo),
+      calc(var(--ac-sc-h) * 0.5) calc(var(--ac-sc-h) * 0.866) 0 var(--ac-sc-halo),
+      5px 5px 0 var(--ac-sc-accent),
+      7.5px 7.5px 0 var(--ac-color-shadow);
+  }
+
+  .ac-scene-cut__theme-stamp .ac-scene-cut__badge {
+    padding: 4px 14px;
+    border: var(--ac-border-width-default) solid var(--ac-sc-t-fill);
+    font-size: 15px;
+    font-weight: var(--ac-font-weight-black);
+    letter-spacing: 0.05em;
+    box-shadow: 2.5px 2.5px 0 0 var(--ac-sc-t-accent);
+  }
+
+  .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-live {
+    color: var(--ac-sc-t-fill);
+    animation: ac-sc-twin-live 760ms linear both;
+  }
+
+  .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-ghost {
+    color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    animation: ac-sc-twin-ghost 760ms linear both;
+  }
+
+  .ac-scene-cut__wipe--to-dark .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-ghost {
+    color: var(--ac-color-neutral-400);
+  }
+
+  .ac-scene-cut__wipe.is-latin .ac-scene-cut__sfx-live,
+  .ac-scene-cut__wipe.is-latin .ac-scene-cut__sfx-ghost {
+    font-size: 56px;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---- 2. Preset Personality Cut-In (crisp solid band, static subtle texture — zero ghosting) ---- */
+  .ac-scene-cut__preset {
+    --ac-sc-p-main: var(--ac-color-primary);
+    --ac-sc-p-sub: var(--ac-color-secondary);
+    --ac-sc-p-ink: var(--ac-color-ink);
+    --ac-sc-p-bg: var(--ac-color-surface);
+    --ac-sc-skew: -6deg;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ac-scene-cut__preset--crimson {
+    --ac-sc-skew: -9deg;
+  }
+
+  .ac-scene-cut__preset--cyber {
+    --ac-sc-skew: -3deg;
+  }
+
+  .ac-scene-cut__preset--mono {
+    --ac-sc-skew: -4deg;
+    --ac-sc-p-main: var(--ac-color-ink);
+    --ac-sc-p-sub: var(--ac-color-ink-muted);
+  }
+
+  .ac-scene-cut__cutin-bar {
+    position: fixed;
+    inset-block-start: var(--vp-nav-height, 64px);
+    inset-inline: 0;
+    block-size: 54px;
+    display: flex;
+    align-items: center;
+    padding-inline: clamp(16px, 4vw, 48px);
+    overflow: hidden;
+    background-color: var(--ac-sc-p-bg);
+    border-block-end: 3px solid var(--ac-sc-p-ink);
+    box-shadow: 0 3px 0 0 var(--ac-sc-p-main);
+    will-change: transform, opacity;
+    animation: ac-sc-cutin-bar 950ms linear both;
+  }
+
+  /* Static delicate editorial pattern (zero drifting double-dot clash with hero bg) */
+  .ac-scene-cut__cutin-tex {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+  }
+
+  .ac-scene-cut__preset--default .ac-scene-cut__cutin-tex {
+    background-image: linear-gradient(90deg, var(--ac-sc-p-sub) 0%, transparent 42%);
+    opacity: 0.14;
+  }
+
+  .ac-scene-cut__preset--crimson .ac-scene-cut__cutin-tex {
+    background-image: repeating-linear-gradient(
+      0deg,
+      var(--ac-sc-p-main) 0 2px,
+      transparent 2px 9px
+    );
+    opacity: 0.14;
+  }
+
+  .ac-scene-cut__preset--cyber .ac-scene-cut__cutin-tex {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--ac-sc-p-sub) 22%, transparent) 100%
+    );
+    opacity: 0.65;
+  }
+
+  .ac-scene-cut__preset--mono .ac-scene-cut__cutin-tex {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--ac-sc-p-ink) 0 1px,
+      transparent 1px 8px
+    );
+    opacity: 0.14;
+  }
+
+  .ac-scene-cut__cutin-sash {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 16px;
+    background-color: var(--ac-sc-p-bg);
+    border: 2px solid var(--ac-sc-p-ink);
+    box-shadow: 3px 3px 0 0 var(--ac-sc-p-main);
+    transform: skewX(var(--ac-sc-skew));
+  }
+
+  .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-live,
+  .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-ghost {
+    --ac-sc-halo: var(--ac-sc-p-bg);
+    --ac-sc-accent: var(--ac-sc-p-sub);
+    --ac-sc-h: 2.4px;
+    font-size: 28px;
+  }
+
+  .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-live {
+    color: var(--ac-sc-p-main);
+    animation: ac-sc-twin-live 950ms linear both;
+  }
+
+  .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-ghost {
+    color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    animation: ac-sc-twin-ghost 950ms linear both;
+  }
+
+  .ac-scene-cut__cutin-runner {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 160px;
+    block-size: 3px;
+    background-color: var(--ac-sc-p-sub);
+    animation: ac-sc-runner 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .ac-scene-cut__rail-bottom {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 6px;
+    background: linear-gradient(90deg, var(--ac-sc-p-main), var(--ac-sc-p-sub));
+    transform-origin: left center;
+    animation: ac-sc-rail 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ---- 3. Mood Seal Stamp (`calm` / `balanced` / `comic`) ---- */
+  .ac-scene-cut__mood {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ac-scene-cut__seal {
+    position: fixed;
+    inset-block-end: 28px;
+    inset-inline-end: 24px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 10px 18px;
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    border-radius: var(--ac-radius-panel);
+  }
+
+  /* Calm: quiet ink-brush seal, zero shadow, zero wipe */
+  .ac-scene-cut__mood--calm .ac-scene-cut__seal {
+    border: 1.5px solid var(--ac-color-border-subtle);
+    animation: ac-sc-seal-calm 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .ac-scene-cut__mood--calm .ac-scene-cut__sfx-live {
+    --ac-sc-h: 0px;
+    text-shadow: none;
+    font-size: 24px;
+    color: var(--ac-color-ink-muted);
+  }
+
+  /* Balanced: crisp cobalt stamp */
+  .ac-scene-cut__mood--balanced .ac-scene-cut__seal {
+    border: 2px solid var(--ac-color-primary);
+    box-shadow: 2px 2px 0 0 var(--ac-color-shadow);
+    animation: ac-sc-seal-balanced 700ms linear both;
+  }
+
+  .ac-scene-cut__mood--balanced .ac-scene-cut__sfx-live,
+  .ac-scene-cut__mood--balanced .ac-scene-cut__sfx-ghost {
+    --ac-sc-h: 2.6px;
+    --ac-sc-halo: var(--ac-color-surface);
+    --ac-sc-accent: var(--ac-color-secondary);
+    font-size: 30px;
+  }
+
+  .ac-scene-cut__mood--balanced .ac-scene-cut__sfx-live {
+    color: var(--ac-color-primary);
+    animation: ac-sc-twin-live 700ms linear both;
+  }
+
+  .ac-scene-cut__mood--balanced .ac-scene-cut__sfx-ghost {
+    color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    animation: ac-sc-twin-ghost 700ms linear both;
+  }
+
+  /* Comic: 4 hollow viewport corner brackets (center 100% transparent!) + bold skewed stamp */
+  .ac-scene-cut__corner {
+    position: fixed;
+    inline-size: 46px;
+    block-size: 46px;
+    pointer-events: none;
+    border-color: var(--ac-color-ink);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .ac-scene-cut__corner::after {
+    content: '';
+    position: absolute;
+    inline-size: 16px;
+    block-size: 16px;
+    border-color: var(--ac-color-secondary);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .ac-scene-cut__corner--tl {
+    inset-block-start: calc(var(--vp-nav-height, 64px) + 12px);
+    inset-inline-start: 14px;
+    border-block-start-width: 4px;
+    border-inline-start-width: 4px;
+    animation: ac-sc-corner-tl 950ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .ac-scene-cut__corner--tl::after {
+    inset-block-start: 5px;
+    inset-inline-start: 5px;
+    border-block-start-width: 2px;
+    border-inline-start-width: 2px;
+  }
+
+  .ac-scene-cut__corner--tr {
+    inset-block-start: calc(var(--vp-nav-height, 64px) + 12px);
+    inset-inline-end: 14px;
+    border-block-start-width: 4px;
+    border-inline-end-width: 4px;
+    animation: ac-sc-corner-tr 950ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .ac-scene-cut__corner--tr::after {
+    inset-block-start: 5px;
+    inset-inline-end: 5px;
+    border-block-start-width: 2px;
+    border-inline-end-width: 2px;
+  }
+
+  .ac-scene-cut__corner--bl {
+    inset-block-end: 14px;
+    inset-inline-start: 14px;
+    border-block-end-width: 4px;
+    border-inline-start-width: 4px;
+    animation: ac-sc-corner-bl 950ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .ac-scene-cut__corner--bl::after {
+    inset-block-end: 5px;
+    inset-inline-start: 5px;
+    border-block-end-width: 2px;
+    border-inline-start-width: 2px;
+  }
+
+  .ac-scene-cut__corner--br {
+    inset-block-end: 14px;
+    inset-inline-end: 14px;
+    border-block-end-width: 4px;
+    border-inline-end-width: 4px;
+    animation: ac-sc-corner-br 950ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .ac-scene-cut__corner--br::after {
+    inset-block-end: 5px;
+    inset-inline-end: 5px;
+    border-block-end-width: 2px;
+    border-inline-end-width: 2px;
+  }
+
+  .ac-scene-cut__mood--comic .ac-scene-cut__seal {
+    inset-block-end: 34px;
+    inset-inline-end: 28px;
+    border: 2.5px solid var(--ac-color-border);
+    box-shadow: 3px 3px 0 0 var(--ac-color-impact);
+    transform: rotate(-4deg) skewX(-6deg);
+    animation: ac-sc-seal-comic 950ms linear both;
+  }
+
+  .ac-scene-cut__mood--comic .ac-scene-cut__sfx-live,
+  .ac-scene-cut__mood--comic .ac-scene-cut__sfx-ghost {
+    --ac-sc-h: 3.4px;
+    --ac-sc-halo: var(--ac-color-surface);
+    --ac-sc-accent: var(--ac-color-secondary);
+    font-size: 38px;
+  }
+
+  .ac-scene-cut__mood--comic .ac-scene-cut__sfx-live {
+    color: var(--ac-color-impact);
+    animation: ac-sc-twin-live 950ms linear both;
+  }
+
+  .ac-scene-cut__mood--comic .ac-scene-cut__sfx-ghost {
+    color: var(--ac-color-fx-sfx-fade, var(--ac-color-ink-muted));
+    animation: ac-sc-twin-ghost 950ms linear both;
+  }
+
+  /* ---- Keyframes ---- */
+  @keyframes ac-sc-ribbon-ltr {
+    0% {
+      opacity: 0;
+      transform: translate3d(-12vw, 0, 0) skewX(-14deg);
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(114vw, 0, 0) skewX(-14deg);
+    }
+  }
+
+  @keyframes ac-sc-ribbon-rtl {
+    0% {
+      opacity: 0;
+      transform: translate3d(114vw, 0, 0) skewX(-14deg);
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-12vw, 0, 0) skewX(-14deg);
+    }
+  }
+
+  @keyframes ac-sc-stamp-pop {
+    0% {
+      opacity: 0;
+      transform: translate3d(16px, -4px, 0) scale(0.76) rotate(-6deg) skewX(-7deg);
+    }
+    14% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1.06) rotate(-4deg) skewX(-7deg);
+    }
+    24%,
+    74% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(-4deg) skewX(-7deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-6px, -6px, 0) scale(0.95) rotate(-4deg) skewX(-7deg);
+    }
+  }
+
+  @keyframes ac-sc-twin-live {
+    0%,
+    58% {
+      opacity: 1;
+    }
+    72%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ac-sc-twin-ghost {
+    0%,
+    56% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0);
+    }
+    70% {
+      opacity: 0.85;
+      transform: translate3d(-3px, -2px, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-6px, -4px, 0);
+    }
+  }
+
+  @keyframes ac-sc-cutin-bar {
+    0% {
+      opacity: 0;
+      transform: translate3d(-100%, 0, 0);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    15% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: linear;
+    }
+    78% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(100%, 0, 0);
+    }
+  }
+
+  @keyframes ac-sc-runner {
+    0% {
+      transform: translate3d(-180px, 0, 0);
+    }
+    100% {
+      transform: translate3d(110vw, 0, 0);
+    }
+  }
+
+  @keyframes ac-sc-rail {
+    0% {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    16% {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    76% {
+      opacity: 1;
+      transform: scaleX(1);
+      transform-origin: right center;
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: right center;
+    }
+  }
+
+  @keyframes ac-sc-seal-calm {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+    24%,
+    68% {
+      opacity: 0.92;
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+
+  @keyframes ac-sc-seal-balanced {
+    0% {
+      opacity: 0;
+      transform: scale(0.84) translate3d(0, 6px, 0);
+    }
+    18% {
+      opacity: 1;
+      transform: scale(1.04) translate3d(0, 0, 0);
+    }
+    28%,
+    74% {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.95) translate3d(0, -4px, 0);
+    }
+  }
+
+  @keyframes ac-sc-seal-comic {
+    0% {
+      opacity: 0;
+      transform: scale(0.76) rotate(-6deg) skewX(-6deg);
+    }
+    14% {
+      opacity: 1;
+      transform: scale(1.08) translate3d(-1.5px, 0, 0) rotate(-4deg) skewX(-6deg);
+    }
+    22% {
+      transform: scale(1) translate3d(1.5px, 0, 0) rotate(-4deg) skewX(-6deg);
+    }
+    30%,
+    76% {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0) rotate(-4deg) skewX(-6deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.94) translate3d(0, -8px, 0) rotate(-4deg) skewX(-6deg);
+    }
+  }
+
+  @keyframes ac-sc-corner-tl {
+    0% {
+      opacity: 0;
+      transform: translate3d(-16px, -16px, 0);
+    }
+    16%,
+    64% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-10px, -10px, 0);
+    }
+  }
+
+  @keyframes ac-sc-corner-tr {
+    0% {
+      opacity: 0;
+      transform: translate3d(16px, -16px, 0);
+    }
+    16%,
+    64% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(10px, -10px, 0);
+    }
+  }
+
+  @keyframes ac-sc-corner-bl {
+    0% {
+      opacity: 0;
+      transform: translate3d(-16px, 16px, 0);
+    }
+    16%,
+    64% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-10px, 10px, 0);
+    }
+  }
+
+  @keyframes ac-sc-corner-br {
+    0% {
+      opacity: 0;
+      transform: translate3d(16px, 16px, 0);
+    }
+    16%,
+    64% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(10px, 10px, 0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ac-scene-cut__cutin-bar {
+      block-size: 44px;
+      padding-inline: 12px;
+    }
+    .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-live,
+    .ac-scene-cut__cutin-sash .ac-scene-cut__sfx-ghost {
+      font-size: 22px;
+    }
+    .ac-scene-cut__corner {
+      inline-size: 32px;
+      block-size: 32px;
+    }
+    .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-live,
+    .ac-scene-cut__theme-stamp .ac-scene-cut__sfx-ghost {
+      font-size: 48px;
+    }
+    .ac-scene-cut__wipe.is-latin .ac-scene-cut__sfx-live,
+    .ac-scene-cut__wipe.is-latin .ac-scene-cut__sfx-ghost {
+      font-size: 38px;
+    }
+    .ac-scene-cut__theme-stamp .ac-scene-cut__badge {
+      font-size: 12px;
+      padding: 3px 10px;
+    }
+    .ac-scene-cut__mood--comic .ac-scene-cut__sfx-live,
+    .ac-scene-cut__mood--comic .ac-scene-cut__sfx-ghost {
+      font-size: 30px;
+    }
+  }
+
+  [data-ac-motion='reduced'] .ac-scene-cut,
+  [data-ac-motion='none'] .ac-scene-cut {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active), print {
+    .ac-scene-cut {
+      display: none;
+    }
+  }
+}

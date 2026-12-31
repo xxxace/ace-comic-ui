@@ -19,7 +19,16 @@ export default defineConfig({
   description: 'Vue 3.5+ comic/ACG-styled, composable, AI-ready UI component library',
   lang: 'zh-CN',
   cleanUrls: true,
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'preload', as: 'image', href: '/hero-bg-light.jpg' }],
+    ['link', { rel: 'preload', as: 'image', href: '/hero-bg-dark.jpg' }],
+    [
+      'script',
+      {},
+      "try{var m=localStorage.getItem('ac-docs-mood');document.documentElement.dataset.acMood=(m==='calm'||m==='balanced'||m==='comic')?m:'comic'}catch(e){document.documentElement.dataset.acMood='comic'}",
+    ],
+  ],
   // Public raw Markdown files (/components/*.md, /llms.txt) are static assets for AI agents.
   ignoreDeadLinks: [/^\/components\/.+\.md$/, /^\/llms(-full)?\.txt$/],
   vite: {
