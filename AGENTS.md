@@ -23,7 +23,7 @@ See `docs/ARCHITECTURE.md` for full architecture, `docs/DESIGN.md` for visual to
 - `packages/icons` — Lightweight `<AcIcon>` adapter + comic SVG symbols
 - `packages/components` — All `Ac*` components (read `packages/components/AGENTS.md` before editing!)
 - `packages/resolver` — `unplugin-vue-components` & `unplugin-auto-import` resolvers
-- `packages/ui` — Public aggregator package (`@ace-comic/ui`)
+- `packages/ui` — Public single npm package (`ace-comic-ui`)
 - `packages/metadata` — Metadata extraction & `llms.txt` / JSON Schema generator
 - `packages/registry` — Self-contained source registry schema & rewritten templates
 - `packages/cli` — Consumer CLI (`init` / `add` / `doctor`)

@@ -182,7 +182,7 @@ importers:
 
   apps/docs:
     dependencies:
-      '@ace-comic/ui':
+      ace-comic-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       vue:
@@ -195,7 +195,7 @@ importers:
 
   apps/playground:
     dependencies:
-      '@ace-comic/ui':
+      ace-comic-ui:
         specifier: workspace:*
         version: link:../../packages/ui
       vue:
@@ -365,6 +365,16 @@ importers:
 
   packages/ui:
     dependencies:
+      '@floating-ui/vue':
+        specifier: 'catalog:'
+        version: 2.0.2(vue@3.5.48(typescript@5.9.3))
+      '@vueuse/core':
+        specifier: 'catalog:'
+        version: 15.1.0(vue@3.5.48(typescript@5.9.3))
+      reka-ui:
+        specifier: 'catalog:'
+        version: 2.13.1(vue@3.5.48(typescript@5.9.3))
+    devDependencies:
       '@ace-comic/components':
         specifier: workspace:*
         version: link:../components
@@ -383,7 +393,6 @@ importers:
       '@ace-comic/tokens':
         specifier: workspace:*
         version: link:../tokens
-    devDependencies:
       tsdown:
         specifier: 'catalog:'
         version: 0.23.13(@arethetypeswrong/core@0.18.5)(@vue/language-core@3.4.5)(publint@0.3.25)(tsx@4.23.16)(typescript@5.9.3)(vue-tsc@3.4.5(typescript@5.9.3))

@@ -78,7 +78,7 @@ flowchart TB
   end
 
   subgraph Distribution["分发与暴露层"]
-    NPM["@ace-comic/ui (npm ESM/CJS + .d.ts + CSS)"]
+    NPM["ace-comic-ui (npm ESM + .d.ts + CSS)"]
     Resolver["@ace-comic/resolver (unplugin 自动按需)"]
     CLI["@ace-comic/cli (Registry 复制单组件源码)"]
     MCP["@ace-comic/mcp (Official MCP Server)"]
@@ -252,7 +252,7 @@ flowchart BT
   Icons["@ace-comic/icons"]
   Components["@ace-comic/components"]
   Resolver["@ace-comic/resolver"]
-  UI["@ace-comic/ui"]
+  UI["ace-comic-ui"]
   Metadata["@ace-comic/metadata"]
   Registry["@ace-comic/registry"]
   CLI["@ace-comic/cli"]
@@ -276,7 +276,7 @@ flowchart BT
 
 - **硬约束**：使用 ESLint 边界规则 / `dependency-cruiser` 严禁循环依赖与逆向依赖（例如 `components` 绝不能依赖 `ui` / `cli` / `mcp`；`@ace-comic/mcp` 运行时零 Vue DOM 依赖）。
 - **`reka-ui` 依赖模式权衡**：
-  - 将 `reka-ui` 声明为 `@ace-comic/components` 的 `dependencies`（锁定兼容性良好的次版本范围），用户安装 `@ace-comic/ui` 时开箱即用，无需手动补装 peerDep；
+  - 将 `reka-ui` 声明为 `@ace-comic/components` 的 `dependencies`（锁定兼容性良好的次版本范围），用户安装 `ace-comic-ui` 时开箱即用，无需手动补装 peerDep；
   - 针对**同时安装 Nuxt UI / shadcn-vue 的消费端**，CI 中增设“与 Nuxt UI / Reka UI 并存消费测试”，防止出现双版本焦点管理/层栈冲突；若生态大版本分化严重，再评估切换 `peerDependencies`（并记录 ADR）。
 - **Registry 源码自包含改造（避免拷贝后报错）**：`packages/registry` **不是**直接把 `packages/components/src/*.vue` 原样扔给用户，而是通过构建脚本产出符合统一 Schema（`name`, `status`, `dependencies`, `registryDependencies`, `cssVars`, `files[]`）的自包含条目，自动把 `@ace-comic/hooks` / `@ace-comic/motion` / `../_internal/*` 等工作区内部路径重写为目标项目本地别名（如 `@/components/comic/...`）或 npm 依赖，并在 CI 中于**全新空白 Vite 项目**执行 `cli add` 验证编译通过！
 
@@ -331,7 +331,7 @@ ace-comic-ui/
 │   │       │   ├── button.test.ts  # Vitest（逻辑 + Browser Mode 交互 & axe a11y）
 │   │       │   └── button.stories.ts # （按需）Storybook / 隔离用例（直接挂载 demos/）
 │   │       └── index.ts
-│   ├── ui/                         # @ace-comic/ui — 聚合发布主入口（重导出 + 全量 install + Volar + CSS + Resolver 快捷出口）
+│   ├── ui/                         # ace-comic-ui — 单包发布主入口（重导出 + 全量 install + Volar + CSS + Resolver；见 ADR-0010）
 │   ├── resolver/                   # @ace-comic/resolver — unplugin-vue-components / auto-import Resolver
 │   ├── metadata/                   # @ace-comic/metadata — vue-component-meta 提取管道（输出 manifest/schema/web-types/llms）
 │   ├── registry/                   # 源码分发清单与模板（供 @ace-comic/cli 拉取/拷贝）
@@ -420,7 +420,7 @@ ace-comic-ui/
 
 ### 7.1 构建管道（确定性 4 步）
 1. **Tokens Build**：`@ace-comic/tokens` 运行 Style Dictionary v4，产出 CSS Vars、Tailwind v4 `@theme`、JSON 与 TS 类型。
-2. **Library JS + CSS + DTS Build**：`@ace-comic/components` 与 `@ace-comic/ui` 使用 `tsdown`（Rolldown + `unplugin-vue` + `vue-tsc` DTS 模式）构建全量入口与**组件级子入口**（如 `./button` -> JS/DTS，`./button/style.css` -> LightningCSS 编译压缩的独立样式 + 全量 `style.css`）。
+2. **Library JS + CSS + DTS Build**：`@ace-comic/components` 与 `ace-comic-ui` 使用 `tsdown`（Rolldown + `unplugin-vue` + `vue-tsc` DTS 模式）构建全量入口与**组件级子入口**（如 `./button` -> JS/DTS，`./button/style.css` -> LightningCSS 编译压缩的独立样式 + 全量 `style.css`）。
    - 同时由 `@ace-comic/resolver` 输出 **`unplugin-vue-components` Resolver**（自动引入组件 + 对应 `style.css`）与 **`unplugin-auto-import` Resolver**（自动引入函数式工具如 `useAcToast`）。
    - 默认优先 **ESM-first**；仅在确有旧环境需求时输出 CJS，并通过 `attw`（`node16` & `bundler` profile）验证类型解析无误。
 3. **Metadata & AI Artifacts Build**：`@ace-comic/metadata` 调用 `vue-component-meta` 扫描源码并合并 `SPEC.md` 精选叙述块与 `demos/*.vue` 示例源，一次性生成 `component-manifest.json`、JSON Schema、`web-types.json`、`volar.d.ts`、`llms.txt`、`llms-full.txt` 与组件级 Markdown，同步更新 `@ace-comic/mcp` 索引。
@@ -503,13 +503,13 @@ flowchart LR
   - `validate_usage(vueCode)`：使用 **`@vue/compiler-sfc` / `@vue/compiler-dom` 官方 AST 解析器**（绝不用脆弱正则，也绝不 `eval` 执行代码！）静态校验用户/Agent 生成的 Vue 模板——检测**幻觉 prop、废弃 API、非法静态 enum 值、缺失 `aria-label`、硬编码破坏主题色值**，对动态绑定（如 `:variant="foo"`）标注 `info` 而非误报 `error`，直接返回修复建议！
   - `get_registry_install_command(names[])`：返回 npm 按需导入片段或 CLI 源码拷贝命令。
 - **MCP 安全边界**：
-  - **stdio 模式**：仅允许读取当前工作区 `package.json` 以识别 `@ace-comic/ui` 版本号，禁止越界读取宿主目录或写盘。
+  - **stdio 模式**：仅允许读取当前工作区 `package.json` 以识别 `ace-comic-ui` 版本号，禁止越界读取宿主目录或写盘。
   - **Streamable HTTP 模式**：纯只读、严格 Origin/CORS 校验、请求体大小限制与限流，无任意代码执行入口。
 - **Resources（应用注入只读上下文）**：
   - `ace-comic://manifest`、`ace-comic://tokens/semantic`、`ace-comic://guides/quickstart`、`ace-comic://guides/theming`、`ace-comic://guides/anti-patterns`、`ace-comic://components/{name}`。
 - **Prompts（预置协作提示模板）**：
   - `scaffold-comic-page`、`migrate-version`、`theme-customize`。
-- **版本锚定**：MCP 启动时默认读取当前工作区 `package.json` 中的 `@ace-comic/ui` 版本（若存在），确保提供的 API 与用户实际安装版本匹配，避免跨大版本幻觉！
+- **版本锚定**：MCP 启动时默认读取当前工作区 `package.json` 中的 `ace-comic-ui` 版本（若存在），确保提供的 API 与用户实际安装版本匹配，避免跨大版本幻觉！
 
 #### 8.2.3 消费端 Skill / Rules 包（`@ace-comic/agent-skills`）
 用户通过 `npx @ace-comic/cli init` 或 `mcp-init` 可选择把精简的 `ace-comic-ui` Skill / Rules 写入自己的项目（含：首选导入方式、双层 API 使用准则、Token 覆盖规则、漫画排版节奏、常见反例），让**即使用户没开 MCP** 也能获得极高的生成准确率。

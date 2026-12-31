@@ -10,15 +10,7 @@ export default defineConfig({
   clean: true,
   dts: true,
   deps: {
-    neverBundle: [
-      'vue',
-      '@ace-comic/components',
-      '@ace-comic/hooks',
-      '@ace-comic/icons',
-      '@ace-comic/motion',
-      '@ace-comic/resolver',
-      '@ace-comic/tokens',
-      '@ace-comic/tokens/types',
-    ],
+    neverBundle: ['vue', '@floating-ui/vue', '@vueuse/core', 'reka-ui'],
+    alwaysBundle: [/^@ace-comic\//],
   },
 })

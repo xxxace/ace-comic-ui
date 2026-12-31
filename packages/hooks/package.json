@@ -1,6 +1,7 @@
 {
   "name": "@ace-comic/hooks",
-  "version": "0.0.1",
+  "private": true,
+  "version": "0.1.0",
   "description": "Shared Vue 3.5+ composables for ace-comic-ui (namespace, controllable state, form field, config, locale, reduced motion, z-index).",
   "keywords": ["vue", "vue3", "composables", "hooks", "comic", "acg", "ace-comic-ui"],
   "author": "xxxace",
@@ -17,9 +18,6 @@
   "engines": {
     "node": ">=22.0.0"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "type": "module",
   "sideEffects": false,
   "module": "./dist/index.js",
@@ -34,7 +32,6 @@
   "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "tsdown",
-    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {

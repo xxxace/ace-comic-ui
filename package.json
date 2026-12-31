@@ -12,7 +12,7 @@
     "docs:dev": "pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/docs dev",
     "docs:build": "pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/docs build",
     "build:tokens": "pnpm --filter @ace-comic/tokens build",
-    "build": "pnpm --filter @ace-comic/tokens build && pnpm --filter @ace-comic/hooks build && pnpm --filter @ace-comic/motion build && pnpm --filter @ace-comic/icons build && pnpm --filter @ace-comic/resolver build && pnpm --filter @ace-comic/components build && pnpm --filter @ace-comic/ui build && pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/registry build && pnpm --filter @ace-comic/cli build",
+    "build": "pnpm --filter @ace-comic/tokens build && pnpm --filter @ace-comic/hooks build && pnpm --filter @ace-comic/motion build && pnpm --filter @ace-comic/icons build && pnpm --filter @ace-comic/resolver build && pnpm --filter @ace-comic/components build && pnpm --filter ace-comic-ui build && pnpm --filter @ace-comic/metadata build && pnpm --filter @ace-comic/registry build && pnpm --filter @ace-comic/cli build",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "oxlint && eslint .",
     "format": "prettier --write .",

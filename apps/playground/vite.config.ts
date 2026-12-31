@@ -51,7 +51,7 @@ export default defineConfig(({ command }) => {
               name: 'ace-comic-dev-style',
               apply: 'serve' as const,
               resolveId(id: string) {
-                if (id === '@ace-comic/ui/style.css' || id === VIRTUAL_STYLE_ID) {
+                if (id === 'ace-comic-ui/style.css' || id === VIRTUAL_STYLE_ID) {
                   return RESOLVED_VIRTUAL_STYLE_ID
                 }
               },
@@ -70,14 +70,14 @@ export default defineConfig(({ command }) => {
           // Order matters: subpath entries before bare package aliases.
           alias: [
             {
-              find: /^@ace-comic\/ui\/reset\.css$/,
+              find: /^ace-comic-ui\/reset\.css$/,
               replacement: join(pkg('tokens'), 'src/reset.css'),
             },
             {
-              find: /^@ace-comic\/ui\/tokens\.css$/,
+              find: /^ace-comic-ui\/tokens\.css$/,
               replacement: join(pkg('tokens'), 'dist/tokens.css'),
             },
-            { find: /^@ace-comic\/ui$/, replacement: join(pkg('ui'), 'src/index.ts') },
+            { find: /^ace-comic-ui$/, replacement: join(pkg('ui'), 'src/index.ts') },
             {
               find: /^@ace-comic\/components$/,
               replacement: join(pkg('components'), 'src/index.ts'),
@@ -92,7 +92,7 @@ export default defineConfig(({ command }) => {
     optimizeDeps: isDev
       ? {
           exclude: [
-            '@ace-comic/ui',
+            'ace-comic-ui',
             '@ace-comic/components',
             '@ace-comic/hooks',
             '@ace-comic/motion',

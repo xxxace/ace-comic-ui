@@ -20,7 +20,7 @@ const ALLOWED_DEPS: Record<string, string[]> = {
     '@ace-comic/icons',
   ],
   '@ace-comic/resolver': [],
-  '@ace-comic/ui': [
+  'ace-comic-ui': [
     '@ace-comic/tokens',
     '@ace-comic/hooks',
     '@ace-comic/motion',

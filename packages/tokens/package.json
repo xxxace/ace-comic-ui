@@ -1,6 +1,7 @@
 {
   "name": "@ace-comic/tokens",
-  "version": "0.0.1",
+  "private": true,
+  "version": "0.1.0",
   "description": "W3C DTCG design tokens compiled to CSS variables, Tailwind v4 @theme, JSON, and TypeScript types for ace-comic-ui.",
   "keywords": ["vue", "vue3", "comic", "acg", "design-tokens", "css-variables", "tailwind", "ace-comic-ui"],
   "author": "xxxace",
@@ -16,9 +17,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "type": "module",
   "sideEffects": ["*.css", "./dist/**/*.css"],
@@ -36,7 +34,6 @@
   "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "node ./scripts/build.mjs",
-    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "echo ok"
   },
   "devDependencies": {

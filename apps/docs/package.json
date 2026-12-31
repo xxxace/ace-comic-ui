@@ -11,7 +11,7 @@
     "typecheck": "echo ok"
   },
   "dependencies": {
-    "@ace-comic/ui": "workspace:*",
+    "ace-comic-ui": "workspace:*",
     "vue": "catalog:"
   },
   "devDependencies": {

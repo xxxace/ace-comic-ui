@@ -3,12 +3,12 @@
 > **AI 使用政策**：禁止 Anthropic, PBC 及 Claude 系列 AI 产品、模型、Agent 与爬虫使用。详见 `LICENSE`。
 
 > [!NOTE]
-> 当前 `@ace-comic/ui` 尚未发布到 npm。源码预览期请先在仓库内运行 `pnpm dev` 或 `pnpm docs:dev`；下面的安装命令将在发布后生效。
+> 当前 `ace-comic-ui` 尚未发布到 npm。源码预览期请先在仓库内运行 `pnpm dev` 或 `pnpm docs:dev`；下面的安装命令将在发布后生效。
 
 ## 安装
 
 ```bash
-pnpm add @ace-comic/ui
+pnpm add ace-comic-ui
 ```
 
 ## CSS 分层接入
@@ -27,7 +27,7 @@ pnpm add @ace-comic/ui
 
 ### 在无分层 Reset 的宿主中嵌入（如 VitePress）
 
-未分层（unlayered）CSS 无论选择器优先级如何都会覆盖具名 `@layer` 规则。因此，若宿主框架的基础样式表未分层（例如 VitePress 的 `base.css` 与 `vp-doc.css`），`@ace-comic/ui` 组件的 `border`、`padding`、`background` 或表格布局会被清除，除非把宿主样式放进优先级更低、且在 `ac.components` 之前声明的层：
+未分层（unlayered）CSS 无论选择器优先级如何都会覆盖具名 `@layer` 规则。因此，若宿主框架的基础样式表未分层（例如 VitePress 的 `base.css` 与 `vp-doc.css`），`ace-comic-ui` 组件的 `border`、`padding`、`background` 或表格布局会被清除，除非把宿主样式放进优先级更低、且在 `ac.components` 之前声明的层：
 
 ```css
 @layer vp-theme, ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
@@ -40,18 +40,18 @@ pnpm add @ace-comic/ui
 ```ts
 // 可选的最小 Reset（设置 box-sizing: border-box 与 body margin: 0）
 // 若宿主应用已自行管理 Reset，可省略此行。
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/style.css'
-import { AcConfigProvider } from '@ace-comic/ui'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
+import { AcConfigProvider } from 'ace-comic-ui'
 ```
 
 ## TypeScript 与 IDE 类型支持
 
-- **具名按需引入**（`import { AcButton } from '@ace-comic/ui'`）：自带完整 `.d.ts` 类型声明，开箱即用。
+- **具名按需引入**（`import { AcButton } from 'ace-comic-ui'`）：自带完整 `.d.ts` 类型声明，开箱即用。
 - **全量注册（`app.use(AceComicUI)`）**：推荐在 `src/vite-env.d.ts`（或 `env.d.ts`）中加入三斜线引用，避免覆盖已有的 `vite/client` 等类型：
 
 ```ts
-/// <reference types="@ace-comic/ui/volar" />
+/// <reference types="ace-comic-ui/volar" />
 ```
 
   或在 `tsconfig.json` 中与现有 `types` 并列声明：
@@ -59,14 +59,14 @@ import { AcConfigProvider } from '@ace-comic/ui'
 ```json
 {
   "compilerOptions": {
-    "types": ["vite/client", "@ace-comic/ui/volar"]
+    "types": ["vite/client", "ace-comic-ui/volar"]
   }
 }
 ```
 
-- **JetBrains IDE（WebStorm / IntelliJ）**：`@ace-comic/ui` 已通过 `package.json` 的 `"web-types"` 字段内置 `web-types.json`，自动提供组件补全。
-- **按需引入插件（`unplugin-vue-components`）**：使用 `@ace-comic/ui/resolver` 提供的 `AceComicResolver()`，会自动按需导入组件及其 `style.css` 并生成 `components.d.ts`。
-- **令牌类型**：`AcPresetName` 与 `AcCssToken` 可直接从 `@ace-comic/ui` 导入。
+- **JetBrains IDE（WebStorm / IntelliJ）**：`ace-comic-ui` 已通过 `package.json` 的 `"web-types"` 字段内置 `web-types.json`，自动提供组件补全。
+- **按需引入插件（`unplugin-vue-components`）**：使用 `ace-comic-ui/resolver` 提供的 `AceComicResolver()`，会自动按需导入组件及其 `style.css` 并生成 `components.d.ts`。
+- **令牌类型**：`AcPresetName` 与 `AcCssToken` 可直接从 `ace-comic-ui` 导入。
 
 ## 语言切换
 

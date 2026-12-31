@@ -180,7 +180,7 @@ _(另：视频转场中的 `完成!!` 圆满结果态映射至 `AcDialog` / `AcR
 
 ## 四、执行批次建议（高效复用路径）
 
-1. **Batch 0（基础设施 + 护栏补齐，立即执行）**：`mergePtAttrs`、`_internal/portal.ts`、`_internal/reka.ts` 扩展、`useReducedMotion`/`useZIndex`/`useLocale`、`packages/motion` 同步、`packages/ui` 按需 `./<slug>/style.css` 对齐 `resolver`、`metadata` 示例 `'../index'` → `'@ace-comic/ui'`、`check-repo.ts` 导出一致性门禁、`gen-component.ts` 升级。
+1. **Batch 0（基础设施 + 护栏补齐，立即执行）**：`mergePtAttrs`、`_internal/portal.ts`、`_internal/reka.ts` 扩展、`useReducedMotion`/`useZIndex`/`useLocale`、`packages/motion` 同步、`packages/ui` 按需 `./<slug>/style.css` 对齐 `resolver`、`metadata` 示例 `'../index'` → `'ace-comic-ui'`、`check-repo.ts` 导出一致性门禁、`gen-component.ts` 升级。
 2. **Batch 1（垂直切片 4 件套，立即执行）**：**`AcButton` → `AcPanel` → `AcSpeechBubble` → `AcDialog`**（在 `AcDialog` 接入 Playwright Browser Mode + `axe-core`）。
 3. **Batch 2（P1 剩余视觉与基础）**：`AcBadge` / `AcTag` / `AcDivider` / `AcCard` / `AcHalftone` / `AcSpeedLines` / `AcOnomatopoeia`。
 4. **Batch 3（P1 剩余表单与浮层）**：`AcInput` / `AcSwitch` / `AcCheckbox` / `AcRadioGroup` → `AcTooltip` / `AcPopover` / `AcToast`。

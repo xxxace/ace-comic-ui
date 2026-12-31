@@ -76,35 +76,35 @@ pnpm docs:dev   # VitePress 文档站（中文默认，/en/ 英文镜像）
 ### 发布后：接入你的项目
 
 > [!NOTE]
-> `@ace-comic/ui` 尚未发布到 npm，以下代码在发布后生效；当前请先使用上面的仓库内体验。
+> `ace-comic-ui` 尚未发布到 npm，以下代码在发布后生效；当前请先使用上面的仓库内体验。
 
 ```bash
-pnpm add @ace-comic/ui
-# 或 npm install @ace-comic/ui / yarn add @ace-comic/ui
+pnpm add ace-comic-ui
+# 或 npm install ace-comic-ui / yarn add ace-comic-ui
 ```
 
 全量注册：
 
 ```ts
 import { createApp } from 'vue'
-import AceComicUI from '@ace-comic/ui'
+import AceComicUI from 'ace-comic-ui'
 import App from './App.vue'
 
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/style.css'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
 
 createApp(App).use(AceComicUI).mount('#app')
 ```
 
-按需引入（也可只引单个组件的样式，如 `@ace-comic/ui/button/style.css`）：
+按需引入（也可只引单个组件的样式，如 `ace-comic-ui/button/style.css`）：
 
 ```vue
 <script setup lang="ts">
-import { AcButton, AcConfigProvider } from '@ace-comic/ui'
+import { AcButton, AcConfigProvider } from 'ace-comic-ui'
 
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/button/style.css'
-import '@ace-comic/ui/config-provider/style.css'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/button/style.css'
+import 'ace-comic-ui/config-provider/style.css'
 </script>
 
 <template>
@@ -137,7 +137,7 @@ import '@ace-comic/ui/config-provider/style.css'
 - **具名级联层**：组件样式全部位于 `@layer` 内，宿主声明一次层顺序即可；与 Tailwind v4 共用时不需要 `!important` 覆盖：
 
 ```css
-/* 仅使用 @ace-comic/ui */
+/* 仅使用 ace-comic-ui */
 @layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
 
 /* 与 Tailwind v4 并存 */
@@ -185,7 +185,7 @@ Vue SFC 类型 ──vue-component-meta──▶ component-manifest.json / web-t
 | `packages/icons`        | `<AcIcon>` 适配器与漫画 SVG 符号                                                   |
 | `packages/components`   | 60 个 `Ac*` 组件源码，每个组件含 `SPEC.md` / `SPEC.en.md`、`demos/` 与测试         |
 | `packages/resolver`     | `unplugin-vue-components` 解析器 `AceComicResolver`                                |
-| `packages/ui`           | `@ace-comic/ui` 聚合入口：全量安装插件、Volar 类型与样式导出                       |
+| `packages/ui`           | `ace-comic-ui` 单包发布入口：全量安装插件、Volar 类型与样式导出                    |
 | `packages/metadata`     | `vue-component-meta` 元数据提取，生成 manifest / web-types / 文档 / `llms.txt`     |
 | `packages/registry`     | 自包含源码 Registry（Phase 0 骨架，源码分发在 Phase 2）                            |
 | `packages/cli`          | 消费端 CLI（当前仅 `doctor`，`init` / `add` 在 Phase 2）                           |

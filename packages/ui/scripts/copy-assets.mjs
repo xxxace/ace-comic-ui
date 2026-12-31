@@ -12,7 +12,7 @@ copyFileSync(join(tokensDist, 'tokens.css'), join(distDir, 'tokens.css'))
 copyFileSync(join(tokensDist, 'reset.css'), join(distDir, 'reset.css'))
 copyFileSync(join(tokensDist, 'tokens.tailwind.css'), join(distDir, 'tailwind.css'))
 
-// Copy per-component CSS assets to `@ace-comic/ui/<slug>/style.css` (aligns with @ace-comic/resolver).
+// Copy per-component CSS assets to `ace-comic-ui/<slug>/style.css` (aligns with @ace-comic/resolver).
 let componentStyleCount = 0
 for (const entry of readdirSync(componentsDist)) {
   const full = join(componentsDist, entry)
@@ -33,5 +33,5 @@ const merged = [
 writeFileSync(join(distDir, 'style.css'), `${merged}\n`)
 
 console.log(
-  `✅ Aggregated @ace-comic/ui CSS assets (tokens.css, style.css, tailwind.css, ${componentStyleCount} component style entry/entries).`,
+  `✅ Aggregated ace-comic-ui CSS assets (tokens.css, style.css, tailwind.css, ${componentStyleCount} component style entry/entries).`,
 )

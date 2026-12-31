@@ -1,6 +1,6 @@
 {
-  "name": "@ace-comic/ui",
-  "version": "0.0.1",
+  "name": "ace-comic-ui",
+  "version": "0.1.0",
   "description": "Comic/ACG-styled, composable, AI-ready Vue 3.5+ UI component library with pure CSS layer tokens, Volar types, and JetBrains web-types.",
   "keywords": [
     "vue",
@@ -133,17 +133,20 @@
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ace-comic/components": "workspace:*",
-    "@ace-comic/hooks": "workspace:*",
-    "@ace-comic/icons": "workspace:*",
-    "@ace-comic/motion": "workspace:*",
-    "@ace-comic/resolver": "workspace:*",
-    "@ace-comic/tokens": "workspace:*"
+    "@floating-ui/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "reka-ui": "catalog:"
   },
   "peerDependencies": {
     "vue": ">=3.5.0"
   },
   "devDependencies": {
+    "@ace-comic/components": "workspace:*",
+    "@ace-comic/hooks": "workspace:*",
+    "@ace-comic/icons": "workspace:*",
+    "@ace-comic/motion": "workspace:*",
+    "@ace-comic/resolver": "workspace:*",
+    "@ace-comic/tokens": "workspace:*",
     "vue": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",

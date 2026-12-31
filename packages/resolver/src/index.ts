@@ -99,7 +99,7 @@ const KNOWN_COMPONENTS: Record<string, string> = {
 }
 
 /**
- * unplugin-vue-components compatible resolver for @ace-comic/ui.
+ * unplugin-vue-components compatible resolver for ace-comic-ui.
  */
 export function AceComicResolver(options: AceComicResolverOptions = {}) {
   const { importStyle = true } = options
@@ -110,8 +110,8 @@ export function AceComicResolver(options: AceComicResolverOptions = {}) {
       if (!slug) return undefined
       return {
         name,
-        from: '@ace-comic/ui',
-        sideEffects: importStyle ? `@ace-comic/ui/${slug}/style.css` : undefined,
+        from: 'ace-comic-ui',
+        sideEffects: importStyle ? `ace-comic-ui/${slug}/style.css` : undefined,
       }
     },
   }

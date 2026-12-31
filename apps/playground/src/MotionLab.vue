@@ -31,7 +31,7 @@ import {
   AcUpload,
   AcVoicePulse,
   type AcImpactBurstExpose,
-} from '@ace-comic/ui'
+} from 'ace-comic-ui'
 
 interface MotionLabClock {
   frozenMs: Ref<number | null>

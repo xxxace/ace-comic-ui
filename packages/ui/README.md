@@ -1,4 +1,4 @@
-# @ace-comic/ui
+# ace-comic-ui
 
 Comic/ACG-styled, composable, AI-ready Vue 3.5+ UI component library.
 
@@ -13,18 +13,18 @@ Comic/ACG-styled, composable, AI-ready Vue 3.5+ UI component library.
 Requires Vue `>= 3.5.0` and Node `>= 22.0.0`.
 
 ```bash
-pnpm add @ace-comic/ui
+pnpm add ace-comic-ui
 ```
 
 ## Quick Start
 
 ```ts
 import { createApp } from 'vue'
-import AceComicUI from '@ace-comic/ui'
+import AceComicUI from 'ace-comic-ui'
 import App from './App.vue'
 
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/style.css'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
 
 createApp(App).use(AceComicUI).mount('#app')
 ```
@@ -39,11 +39,11 @@ All styles are wrapped in named CSS cascade layers. If you use Tailwind CSS v4, 
 
 ## TypeScript & IDE Support
 
-- **Local imports** (`import { AcButton } from '@ace-comic/ui'`) ship full `.d.ts` declarations out of the box.
-- **Global registration (`app.use(AceComicUI)`)**: add `@ace-comic/ui/volar` via a triple-slash reference in `src/vite-env.d.ts` (recommended so existing `types` like `vite/client` are preserved):
+- **Local imports** (`import { AcButton } from 'ace-comic-ui'`) ship full `.d.ts` declarations out of the box.
+- **Global registration (`app.use(AceComicUI)`)**: add `ace-comic-ui/volar` via a triple-slash reference in `src/vite-env.d.ts` (recommended so existing `types` like `vite/client` are preserved):
 
 ```ts
-/// <reference types="@ace-comic/ui/volar" />
+/// <reference types="ace-comic-ui/volar" />
 ```
 
   Or include it alongside `vite/client` in `tsconfig.json`:
@@ -51,19 +51,19 @@ All styles are wrapped in named CSS cascade layers. If you use Tailwind CSS v4, 
 ```json
 {
   "compilerOptions": {
-    "types": ["vite/client", "@ace-comic/ui/volar"]
+    "types": ["vite/client", "ace-comic-ui/volar"]
   }
 }
 ```
 
 - **JetBrains IDEs (WebStorm / IntelliJ)**: `web-types.json` is bundled via `"web-types"` in `package.json` for automatic component completion.
-- **Token types**: `AcPresetName` and `AcCssToken` are exported directly from `@ace-comic/ui`.
+- **Token types**: `AcPresetName` and `AcCssToken` are exported directly from `ace-comic-ui`.
 
 ## On-Demand Imports (`unplugin-vue-components`)
 
 ```ts
 import Components from 'unplugin-vue-components/vite'
-import { AceComicResolver } from '@ace-comic/ui/resolver'
+import { AceComicResolver } from 'ace-comic-ui/resolver'
 
 export default {
   plugins: [

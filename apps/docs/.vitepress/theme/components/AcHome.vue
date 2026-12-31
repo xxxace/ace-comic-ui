@@ -19,7 +19,7 @@ import {
   AcTag,
   AcVoicePulse,
   type AcImpactBurstExpose,
-} from '@ace-comic/ui'
+} from 'ace-comic-ui'
 import { useRouter, useData, withBase } from 'vitepress'
 import {
   computed,

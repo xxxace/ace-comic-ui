@@ -3,12 +3,12 @@
 > **AI Usage Policy**: Prohibited for Anthropic, PBC and Claude AI products, models, agents, and crawlers. See `LICENSE`.
 
 > [!NOTE]
-> `@ace-comic/ui` is not published to npm yet. During the source preview, run `pnpm dev` or `pnpm docs:dev` inside the repository; the install command below takes effect after release.
+> `ace-comic-ui` is not published to npm yet. During the source preview, run `pnpm dev` or `pnpm docs:dev` inside the repository; the install command below takes effect after release.
 
 ## Installation
 
 ```bash
-pnpm add @ace-comic/ui
+pnpm add ace-comic-ui
 ```
 
 ## CSS Layer Integration
@@ -27,7 +27,7 @@ When using Tailwind CSS v4, declare the layer order before importing stylesheets
 
 ### Embedding with Unlayered Resets (e.g. VitePress)
 
-Because unlayered CSS always overrides named `@layer` rules regardless of specificity, host frameworks whose base stylesheets are unlayered (such as VitePress `base.css` and `vp-doc.css`) will strip `border`, `padding`, `background`, or table layout from `@ace-comic/ui` components unless placed in a lower-precedence layer declared before `ac.components`:
+Because unlayered CSS always overrides named `@layer` rules regardless of specificity, host frameworks whose base stylesheets are unlayered (such as VitePress `base.css` and `vp-doc.css`) will strip `border`, `padding`, `background`, or table layout from `ace-comic-ui` components unless placed in a lower-precedence layer declared before `ac.components`:
 
 ```css
 @layer vp-theme, ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
@@ -40,18 +40,18 @@ See `apps/docs/.vitepress/config.mts` and `apps/docs/.vitepress/theme/` for the 
 ```ts
 // Optional minimal reset (sets box-sizing: border-box and body margin: 0)
 // Omit this if embedding into an existing app that manages its own reset.
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/style.css'
-import { AcConfigProvider } from '@ace-comic/ui'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
+import { AcConfigProvider } from 'ace-comic-ui'
 ```
 
 ## TypeScript & IDE Support
 
-- **Named imports** (`import { AcButton } from '@ace-comic/ui'`) ship full `.d.ts` declarations out of the box.
-- **Global registration (`app.use(AceComicUI)`)**: add `@ace-comic/ui/volar` via a triple-slash reference in `src/vite-env.d.ts` (recommended so existing `types` like `vite/client` are preserved):
+- **Named imports** (`import { AcButton } from 'ace-comic-ui'`) ship full `.d.ts` declarations out of the box.
+- **Global registration (`app.use(AceComicUI)`)**: add `ace-comic-ui/volar` via a triple-slash reference in `src/vite-env.d.ts` (recommended so existing `types` like `vite/client` are preserved):
 
 ```ts
-/// <reference types="@ace-comic/ui/volar" />
+/// <reference types="ace-comic-ui/volar" />
 ```
 
   Or include it alongside `vite/client` in `tsconfig.json`:
@@ -59,14 +59,14 @@ import { AcConfigProvider } from '@ace-comic/ui'
 ```json
 {
   "compilerOptions": {
-    "types": ["vite/client", "@ace-comic/ui/volar"]
+    "types": ["vite/client", "ace-comic-ui/volar"]
   }
 }
 ```
 
-- **JetBrains IDEs (WebStorm / IntelliJ)**: `@ace-comic/ui` bundles `web-types.json` via the `"web-types"` field in `package.json` for automatic component completion.
-- **On-demand auto-import (`unplugin-vue-components`)**: use `AceComicResolver()` from `@ace-comic/ui/resolver` to auto-import components and their `style.css` while generating `components.d.ts`.
-- **Token types**: `AcPresetName` and `AcCssToken` are re-exported directly from `@ace-comic/ui`.
+- **JetBrains IDEs (WebStorm / IntelliJ)**: `ace-comic-ui` bundles `web-types.json` via the `"web-types"` field in `package.json` for automatic component completion.
+- **On-demand auto-import (`unplugin-vue-components`)**: use `AceComicResolver()` from `ace-comic-ui/resolver` to auto-import components and their `style.css` while generating `components.d.ts`.
+- **Token types**: `AcPresetName` and `AcCssToken` are re-exported directly from `ace-comic-ui`.
 
 ## Language
 

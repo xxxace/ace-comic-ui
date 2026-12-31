@@ -22,7 +22,7 @@ import {
   AcSpeechBubble,
   AcSpeedLines,
   AcTag,
-} from '@ace-comic/ui'
+} from 'ace-comic-ui'
 
 const theme = ref<'light' | 'dark'>('light')
 const preset = ref<'default' | 'crimson' | 'cyber' | 'mono'>('default')

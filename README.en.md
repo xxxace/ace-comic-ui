@@ -76,35 +76,35 @@ pnpm docs:dev   # VitePress docs site (Chinese default, English mirror at /en/)
 ### Use it in your project (after release)
 
 > [!NOTE]
-> `@ace-comic/ui` is not on npm yet; the snippets below take effect after release. For now, use the repo workflow above.
+> `ace-comic-ui` is not on npm yet; the snippets below take effect after release. For now, use the repo workflow above.
 
 ```bash
-pnpm add @ace-comic/ui
-# or npm install @ace-comic/ui / yarn add @ace-comic/ui
+pnpm add ace-comic-ui
+# or npm install ace-comic-ui / yarn add ace-comic-ui
 ```
 
 Register all components:
 
 ```ts
 import { createApp } from 'vue'
-import AceComicUI from '@ace-comic/ui'
+import AceComicUI from 'ace-comic-ui'
 import App from './App.vue'
 
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/style.css'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
 
 createApp(App).use(AceComicUI).mount('#app')
 ```
 
-Import on demand (you can also import a single component's stylesheet, e.g. `@ace-comic/ui/button/style.css`):
+Import on demand (you can also import a single component's stylesheet, e.g. `ace-comic-ui/button/style.css`):
 
 ```vue
 <script setup lang="ts">
-import { AcButton, AcConfigProvider } from '@ace-comic/ui'
+import { AcButton, AcConfigProvider } from 'ace-comic-ui'
 
-import '@ace-comic/ui/reset.css'
-import '@ace-comic/ui/button/style.css'
-import '@ace-comic/ui/config-provider/style.css'
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/button/style.css'
+import 'ace-comic-ui/config-provider/style.css'
 </script>
 
 <template>
@@ -137,7 +137,7 @@ See [`docs/COMPONENTS.md`](./docs/COMPONENTS.md) for cluster planning, reference
 - **Named cascade layers:** every component style lives in `@layer`; declare the order once in the host app, with no `!important` overrides when coexisting with Tailwind v4:
 
 ```css
-/* @ace-comic/ui only */
+/* ace-comic-ui only */
 @layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
 
 /* Coexisting with Tailwind v4 */
@@ -184,7 +184,7 @@ Running `pnpm docs:build` locally emits the same static endpoints.
 | `packages/icons`        | `<AcIcon>` adapter and comic SVG symbols                                                   |
 | `packages/components`   | Source of all 60 `Ac*` components; each ships `SPEC.md` / `SPEC.en.md`, `demos/` and tests |
 | `packages/resolver`     | `unplugin-vue-components` resolver `AceComicResolver`                                      |
-| `packages/ui`           | Aggregator `@ace-comic/ui`: full-install plugin, Volar types and style exports             |
+| `packages/ui`           | Single npm package `ace-comic-ui`: full-install plugin, Volar types and style exports      |
 | `packages/metadata`     | `vue-component-meta` extraction producing manifest / web-types / docs / `llms.txt`         |
 | `packages/registry`     | Self-contained source registry (Phase 0 skeleton; source distribution lands in Phase 2)    |
 | `packages/cli`          | Consumer CLI (currently `doctor` only; `init` / `add` land in Phase 2)                     |

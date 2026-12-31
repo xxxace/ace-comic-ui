@@ -119,7 +119,7 @@ const T = {
       category: '分类',
       import: '引入',
       style: '样式',
-      styleSuffix: '（或使用 `@ace-comic/ui/style.css` 引入全量样式）',
+      styleSuffix: '（或使用 `ace-comic-ui/style.css` 引入全量样式）',
       apiHeading: 'API 参考（由 vue-component-meta 自动提取）',
       props: '属性',
       events: '事件',
@@ -152,7 +152,7 @@ const T = {
       category: 'Category',
       import: 'Import',
       style: 'Style',
-      styleSuffix: '(or `@ace-comic/ui/style.css`)',
+      styleSuffix: '(or `ace-comic-ui/style.css`)',
       apiHeading: 'API Reference (auto-extracted via vue-component-meta)',
       props: 'Props',
       events: 'Events',
@@ -195,7 +195,7 @@ const entries = readdirSync(componentsSrc)
 const rewriteDemoImports = (code: string): string => {
   const replaced = code.replaceAll(
     /from\s+(['"])(?:\.\.\/index(?:\.ts)?|\.\.\/\.\.\/[a-z0-9-]+(?:\/index(?:\.ts)?)?)\1/g,
-    "from '@ace-comic/ui'",
+    "from 'ace-comic-ui'",
   )
   return replaced
 }
@@ -279,8 +279,8 @@ for (const slug of entries) {
     slug,
     status,
     category,
-    importPath: '@ace-comic/ui',
-    stylePath: `@ace-comic/ui/${slug}/style.css`,
+    importPath: 'ace-comic-ui',
+    stylePath: `ace-comic-ui/${slug}/style.css`,
     specMarkdown: { zh: specZh, en: specEn },
     zhName: zhComponentNames[slug] ?? '',
     props,
@@ -443,7 +443,7 @@ for (const c of components) {
 // 2. Emit component-manifest.json (machine schema stays source-backed / English)
 const manifest = {
   schemaVersion: 1,
-  name: '@ace-comic/ui',
+  name: 'ace-comic-ui',
   phase: 'phase-1-mvp',
   license: 'SEE LICENSE IN LICENSE',
   aiPolicy:
@@ -471,7 +471,7 @@ const uiPkgVersion = existsSync(uiPkgPath)
 const webTypes = {
   $schema: 'https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json',
   framework: 'vue',
-  name: '@ace-comic/ui',
+  name: 'ace-comic-ui',
   version: uiPkgVersion,
   contributions: {
     html: {
@@ -514,13 +514,13 @@ const llmsTxtByLang: Record<Lang, string> = {
 
 ## 安装
 \`\`\`bash
-pnpm add @ace-comic/ui
+pnpm add ace-comic-ui
 \`\`\`
 
 ## 快速开始
 \`\`\`ts
-import '@ace-comic/ui/style.css'
-import { AcConfigProvider } from '@ace-comic/ui'
+import 'ace-comic-ui/style.css'
+import { AcConfigProvider } from 'ace-comic-ui'
 \`\`\`
 
 ## 组件
@@ -533,13 +533,13 @@ ${components.map((c) => `- [${displayName(c, 'zh')}](components/${c.slug}.md)（
 
 ## Install
 \`\`\`bash
-pnpm add @ace-comic/ui
+pnpm add ace-comic-ui
 \`\`\`
 
 ## Quickstart
 \`\`\`ts
-import '@ace-comic/ui/style.css'
-import { AcConfigProvider } from '@ace-comic/ui'
+import 'ace-comic-ui/style.css'
+import { AcConfigProvider } from 'ace-comic-ui'
 \`\`\`
 
 ## Components

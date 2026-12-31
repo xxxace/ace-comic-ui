@@ -1,6 +1,6 @@
 import './layers.css'
-import '@ace-comic/ui/style.css'
-import { AcConfigProvider } from '@ace-comic/ui'
+import 'ace-comic-ui/style.css'
+import { AcConfigProvider } from 'ace-comic-ui'
 import DefaultTheme from 'vitepress/theme'
 import { useData } from 'vitepress'
 import {
