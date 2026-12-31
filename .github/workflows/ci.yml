@@ -23,5 +23,6 @@ jobs:
       - run: pnpm verify:repo
       - run: pnpm build
       - run: pnpm typecheck
+      - run: pnpm verify:readme
       - run: pnpm lint
       - run: pnpm test
