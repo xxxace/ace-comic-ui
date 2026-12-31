@@ -63,6 +63,22 @@ const AcDocsLayout = defineComponent({
     })
 
     onMounted(() => {
+      // The appearance inline script may mark <html> dark before hydration. Vue
+      // keeps prerendered attributes when hydrating, so sync the flag and force
+      // one reactive flip when the initial mode is dark to repaint tokens/switch.
+      const initialDark = document.documentElement.classList.contains('dark')
+      if (initialDark !== isDark.value) {
+        isDark.value = initialDark
+      } else if (initialDark) {
+        internalThemeFlip = true
+        isDark.value = false
+        nextTick(() => {
+          isDark.value = true
+          nextTick(() => {
+            internalThemeFlip = false
+          })
+        })
+      }
       try {
         const saved = window.localStorage.getItem(STORAGE_KEY)
         if (saved === 'calm' || saved === 'balanced' || saved === 'comic') {
