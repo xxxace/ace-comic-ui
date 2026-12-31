@@ -1,49 +1,61 @@
-# Getting Started
+# 快速开始
 
-> **AI Usage Policy**: Prohibited for Anthropic, PBC and Claude AI products, models, agents, and crawlers. See `LICENSE`.
+> **AI 使用政策**：禁止 Anthropic, PBC 及 Claude 系列 AI 产品、模型、Agent 与爬虫使用。详见 `LICENSE`。
 
-## Installation
+## 安装
 
 ```bash
 pnpm add @ace-comic/ui
 ```
 
-## CSS Layer Integration
+## CSS 分层接入
 
-All styles live inside named CSS cascade layers:
+所有样式都位于具名 CSS 级联层（`@layer`）内：
 
 ```css
 @layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
 ```
 
-When using Tailwind CSS v4, declare the layer order before importing stylesheets so utility classes override component defaults without `!important`:
+使用 Tailwind CSS v4 时，请在导入样式表之前声明层顺序，让工具类无需 `!important` 就能覆盖组件默认样式：
 
 ```css
 @layer theme, base, ac.reset, ac.tokens, ac.base, ac.components, ac.utilities, components, utilities;
 ```
 
-### Embedding with Unlayered Resets (e.g. VitePress)
+### 在无分层 Reset 的宿主中嵌入（如 VitePress）
 
-Because unlayered CSS always overrides named `@layer` rules regardless of specificity, host frameworks whose base stylesheets are unlayered (such as VitePress `base.css` and `vp-doc.css`) will strip `border`, `padding`, `background`, or table layout from `@ace-comic/ui` components unless placed in a lower-precedence layer declared before `ac.components`:
+未分层（unlayered）CSS 无论选择器优先级如何都会覆盖具名 `@layer` 规则。因此，若宿主框架的基础样式表未分层（例如 VitePress 的 `base.css` 与 `vp-doc.css`），`@ace-comic/ui` 组件的 `border`、`padding`、`background` 或表格布局会被清除，除非把宿主样式放进优先级更低、且在 `ac.components` 之前声明的层：
 
 ```css
 @layer vp-theme, ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;
 ```
 
-See `apps/docs/.vitepress/config.mts` and `apps/docs/.vitepress/theme/` for the working setup.
+可参考 `apps/docs/.vitepress/config.mts` 与 `apps/docs/.vitepress/theme/` 中的可用配置。
 
-## Basic Usage
+## 基础用法
 
 ```ts
-// Optional minimal reset (sets box-sizing: border-box and body margin: 0)
-// Omit this if embedding into an existing app that manages its own reset.
+// 可选的最小 Reset（设置 box-sizing: border-box 与 body margin: 0）
+// 若宿主应用已自行管理 Reset，可省略此行。
 import '@ace-comic/ui/reset.css'
 import '@ace-comic/ui/style.css'
 import { AcConfigProvider } from '@ace-comic/ui'
 ```
 
-## Agent-Readable Endpoints
+## 语言切换
 
-- [`/llms.txt`](/llms.txt) — concise component index
-- [`/llms-full.txt`](/llms-full.txt) — compact full API & demo reference
-- `/components/<slug>.md` — raw Markdown per component
+本文档中文为默认语言；右上角语言菜单可切换到 English（`/en/`）。
+
+## 面向 Agent 的端点
+
+中文（默认）：
+
+- [`/llms.txt`](/llms.txt) — 精简组件索引
+- [`/llms-full.txt`](/llms-full.txt) — 紧凑的全量 API 与示例参考
+- `/components/<slug>.md` — 单组件原始 Markdown
+
+English：
+
+- [`/en/llms.txt`](/en/llms.txt) — concise component index
+- [`/en/llms-full.txt`](/en/llms-full.txt) — compact full API & demo reference
+- `/en/components/<slug>.md` — raw Markdown per component

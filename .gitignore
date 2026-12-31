@@ -20,3 +20,7 @@ apps/docs/components/
 apps/docs/public/components/
 apps/docs/public/llms.txt
 apps/docs/public/llms-full.txt
+
+# Generated bilingual docs (English mirror; zh default lives in apps/docs/components)
+apps/docs/en/components/
+apps/docs/public/en/
