@@ -1,0 +1,11 @@
+# ADR-0007: 状态机驱动的多阶段漫画动效、角色性格体系、61 组件原型与低负担 QA
+
+- **状态**：已采纳（2026-12-31，v3.0 审查定稿）
+- **背景**：基于原参考视频（`1280×720 / 30fps / 421 帧`）逐帧校准并经 4 路专项审查（动效系统、美术与角色 UX、61 组件盘点、批量 QA）确认：现有组件仅用布尔开关和同步淡出，且存在暗黑模式极性反转、`build-css.mjs` 跳过 `_internal/`、`button.css` 爆裂层遮挡文案、`impact-burst.css` `clip-path` 裁边框、0/60 CSS 匹配 `data-ac-motion`、`reducedMotionBlock` 硬编码旧令牌、9 个 `.vue` 硬编码中文文案等真实缺陷。
+- **决策**：
+  1. **7 态可中断生命周期（5 核心阶段 + 2 终态）**：统一收敛至 `idle → active → impact → hold → dissipate → (settled | dismissed)`（暴露 `data-motion-phase` 与细分 `subStage`），以单调 `performance.now()` 时钟驱动（禁串联抖动 `setTimeout`），兼容 `<KeepAlive>`、`visibilitychange` 对齐及快速连点重入重置；`:key="seq"` 仅挂于瞬态 FX 舞台节点，严禁挂载持久容器。
+  2. **DAG 零变更落位与共享零滤镜原语**：纯 TS 时序常量、缓动与 `WeakMap<Document, number[]>` 闪帧冷却守卫保留于 `@ace-comic/motion`（并与 `tokens.json` 自动校验同步）；Vue 组合函数（`useMotionPhase` / `useEnergyTier` / `useMicroFx`）及共享原语（`CloudPuff`、`CelDebris`、`Starburst`、`ImpactFrame`、`KineticSFX`、`HalftoneVessel`、`TearSplit`）统一落位 `packages/components/src/_internal/comic-fx/`，同步更新 `build-css.mjs`（全量 `style.css` + 按依赖并入单组件 `dist/<slug>/style.css`）及 `apps/playground/vite.config.ts` 确保 dev/build 双端样式完整（Phase 2 `registry` 亦需包含 `_internal/comic-fx/`）。
+  3. **FX 极性令牌与预设性格系统**：新增 `--ac-color-fx-*` 语义极性令牌（亮/暗双模式定义；3 套预设沿用 `build.mjs` 既有 `darkOverrides` 架构），补齐 `inkAlpha.22`、保留 `chalkAlpha.64` 并新增真粉白 `chalkLightAlpha`，动态生成全量减动效归零规则与 `[data-ac-motion="reduced"|"none"]` 全局开关；通过 5 级情绪能量预算（`quiet / snappy / accent / hero / overdrive`）与 `--ac-fx-*` 钩子实现 4 套预设角色性格差异化（零分叉组件），并扩展 `AcLocaleMessages.sfx` 字典（`sfx` 默认 `undefined` 静默）。
+  4. **WCAG 2.3.1 闪帧与合成层硬约束**：实测爆裂区（`57,600px²`）超过 `10°` 视野 25%，`ImpactFrame` 默认 **`false`（opt-in）**，仅限 `userInitiated && !repeat` 触发并受 `WeakMap<Document>` 全局冷却（默认 `1000ms`、下限 `500ms`），新增 `<AcConfigProvider :impact-flash="false">` 独立开关。SFX 退灰改用双层 `opacity` 交叉（禁对多层 `text-shadow` 过渡 `color`），禁止 `box-shadow`/`block-size`/`inline-size`/`background-position` 动画，强制 4 层 Z 轴规范与可选 `AcFxLayer` Portal。
+  5. **全量 61 组件原型收敛与 3 节点低负担验收**：将全部 61 个组件（60 目录 + `AcIcon`）归入 **A0–A5 六大动效原型**分波次升级；依据 ADR-0006（零 Storybook/Histoire、零新增 npm 依赖）在 `apps/playground` 增加 `#lab` **Motion Lab**（支持慢动作与 `0–1400ms` 精确冻帧）及 Playwright Chromium 自动拼图脚本 `.qa-sheets/`，全库仅需 **3 次人工拍板（4 张双主题网格图，约 2.5–3 分钟）**。
+- **后果**：后续优化全部以 `docs/MOTION-AND-STATES.md` v3.0 为唯一契约；不引入第三方重型动效引擎或音频资源，不将第三方视频/截图提交进 git。
