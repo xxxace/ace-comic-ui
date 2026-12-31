@@ -61,6 +61,8 @@ All styles are wrapped in named CSS cascade layers. If you use Tailwind CSS v4, 
 
 ## On-Demand Imports (`unplugin-vue-components`)
 
+Import `ace-comic-ui/tokens.css` (and optional `ace-comic-ui/reset.css`) once in your entry file, since per-component stylesheets do not bundle design tokens.
+
 ```ts
 import Components from 'unplugin-vue-components/vite'
 import { AceComicResolver } from 'ace-comic-ui/resolver'

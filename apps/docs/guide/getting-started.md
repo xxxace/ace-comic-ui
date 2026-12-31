@@ -4,9 +4,67 @@
 
 ## 安装
 
+需要 Vue `>= 3.5.0`、Node.js `>= 22.0.0`。
+
 ```bash
 pnpm add ace-comic-ui
+# 或 npm install ace-comic-ui / yarn add ace-comic-ui
 ```
+
+## 基础用法
+
+### 全量注册
+
+```ts
+import { createApp } from 'vue'
+import AceComicUI from 'ace-comic-ui'
+import App from './App.vue'
+
+// 可选的最小 Reset（设置 box-sizing: border-box 与 body margin: 0）
+// 若宿主应用已自行管理 Reset，可省略此行。
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
+
+createApp(App).use(AceComicUI).mount('#app')
+```
+
+### 按需引入
+
+> 单组件样式表（`ace-comic-ui/<slug>/style.css`）不包含设计令牌变量，使用前请在入口引入一次 `ace-comic-ui/tokens.css`。
+
+```ts
+// main.ts
+import 'ace-comic-ui/reset.css' // 可选
+import 'ace-comic-ui/tokens.css'
+```
+
+```vue
+<script setup lang="ts">
+import { AcButton, AcConfigProvider } from 'ace-comic-ui'
+import 'ace-comic-ui/config-provider/style.css'
+import 'ace-comic-ui/button/style.css'
+</script>
+
+<template>
+  <AcConfigProvider theme="light" preset="default">
+    <AcButton variant="primary">必杀确认</AcButton>
+  </AcConfigProvider>
+</template>
+```
+
+### 自动按需引入（`unplugin-vue-components`）
+
+```ts
+// vite.config.ts
+import Components from 'unplugin-vue-components/vite'
+import { AceComicResolver } from 'ace-comic-ui/resolver'
+
+export default {
+  plugins: [Components({ resolvers: [AceComicResolver()] })],
+}
+```
+
+并在入口文件引入一次 `ace-comic-ui/tokens.css`（及可选的 `ace-comic-ui/reset.css`）。
 
 ## CSS 分层接入
 
@@ -31,16 +89,6 @@ pnpm add ace-comic-ui
 ```
 
 可参考 `apps/docs/.vitepress/config.mts` 与 `apps/docs/.vitepress/theme/` 中的可用配置。
-
-## 基础用法
-
-```ts
-// 可选的最小 Reset（设置 box-sizing: border-box 与 body margin: 0）
-// 若宿主应用已自行管理 Reset，可省略此行。
-import 'ace-comic-ui/reset.css'
-import 'ace-comic-ui/style.css'
-import { AcConfigProvider } from 'ace-comic-ui'
-```
 
 ## TypeScript 与 IDE 类型支持
 

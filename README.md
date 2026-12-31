@@ -69,7 +69,7 @@ pnpm add ace-comic-ui
 # 或 npm install ace-comic-ui / yarn add ace-comic-ui
 ```
 
-全量注册：
+全量注册（如需全局组件 TS 类型提示，在 `src/vite-env.d.ts` 中加入 `/// <reference types="ace-comic-ui/volar" />`）：
 
 ```ts
 import { createApp } from 'vue'
@@ -82,13 +82,14 @@ import 'ace-comic-ui/style.css'
 createApp(App).use(AceComicUI).mount('#app')
 ```
 
-按需引入（也可只引单个组件的样式，如 `ace-comic-ui/button/style.css`）：
+按需引入（单组件样式不含设计令牌，需先引入一次 `ace-comic-ui/tokens.css`；`reset.css` 可选）：
 
 ```vue
 <script setup lang="ts">
 import { AcButton, AcConfigProvider } from 'ace-comic-ui'
 
 import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/tokens.css'
 import 'ace-comic-ui/button/style.css'
 import 'ace-comic-ui/config-provider/style.css'
 </script>
@@ -99,6 +100,8 @@ import 'ace-comic-ui/config-provider/style.css'
   </AcConfigProvider>
 </template>
 ```
+
+> 配合 `unplugin-vue-components` 自动按需引入时，使用 `ace-comic-ui/resolver` 导出的 `AceComicResolver()`，同样只需在入口文件引入一次 `ace-comic-ui/tokens.css`（详见[快速开始](https://xxxace.github.io/ace-comic-ui/guide/getting-started)）。
 
 ### 仓库内体验
 

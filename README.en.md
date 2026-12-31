@@ -69,7 +69,7 @@ pnpm add ace-comic-ui
 # or npm install ace-comic-ui / yarn add ace-comic-ui
 ```
 
-Register all components:
+Register all components (for global TS template types, add `/// <reference types="ace-comic-ui/volar" />` to `src/vite-env.d.ts`):
 
 ```ts
 import { createApp } from 'vue'
@@ -82,13 +82,14 @@ import 'ace-comic-ui/style.css'
 createApp(App).use(AceComicUI).mount('#app')
 ```
 
-Import on demand (you can also import a single component's stylesheet, e.g. `ace-comic-ui/button/style.css`):
+Import on demand (per-component CSS excludes design tokens, so import `ace-comic-ui/tokens.css` once; `reset.css` is optional):
 
 ```vue
 <script setup lang="ts">
 import { AcButton, AcConfigProvider } from 'ace-comic-ui'
 
 import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/tokens.css'
 import 'ace-comic-ui/button/style.css'
 import 'ace-comic-ui/config-provider/style.css'
 </script>
@@ -99,6 +100,8 @@ import 'ace-comic-ui/config-provider/style.css'
   </AcConfigProvider>
 </template>
 ```
+
+> When using `unplugin-vue-components` with `AceComicResolver()` from `ace-comic-ui/resolver`, import `ace-comic-ui/tokens.css` once in your entry file as well (see [Getting Started](https://xxxace.github.io/ace-comic-ui/en/guide/getting-started)).
 
 ### Run it from the repo
 
@@ -162,8 +165,10 @@ Vue SFC types ──vue-component-meta──▶ component-manifest.json / web-ty
 | `components/<slug>.md`      | Raw Markdown endpoint per component; Chinese by default, English under `/en/`                |
 | `AceComicResolver`          | On-demand imports for `unplugin-vue-components` with automatic per-component style injection |
 
-The docs site is live; these endpoints are ready to use:/n/n- <https://xxxace.github.io/ace-comic-ui/en/llms.txt>
+The docs site is live; these endpoints are ready to use:
 
+- <https://xxxace.github.io/ace-comic-ui/en/llms.txt>
+- <https://xxxace.github.io/ace-comic-ui/en/llms-full.txt>
 - <https://xxxace.github.io/ace-comic-ui/llms.txt>
 - <https://xxxace.github.io/ace-comic-ui/llms-full.txt>
 - `https://xxxace.github.io/ace-comic-ui/en/components/<slug>.md` (Chinese: `/components/<slug>.md`)

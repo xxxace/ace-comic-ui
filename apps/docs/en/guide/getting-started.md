@@ -4,9 +4,67 @@
 
 ## Installation
 
+Requires Vue `>= 3.5.0` and Node.js `>= 22.0.0`.
+
 ```bash
 pnpm add ace-comic-ui
+# or npm install ace-comic-ui / yarn add ace-comic-ui
 ```
+
+## Basic Usage
+
+### Full Registration
+
+```ts
+import { createApp } from 'vue'
+import AceComicUI from 'ace-comic-ui'
+import App from './App.vue'
+
+// Optional minimal reset (sets box-sizing: border-box and body margin: 0)
+// Omit this if embedding into an existing app that manages its own reset.
+import 'ace-comic-ui/reset.css'
+import 'ace-comic-ui/style.css'
+
+createApp(App).use(AceComicUI).mount('#app')
+```
+
+### On-Demand Imports
+
+> Per-component stylesheets (`ace-comic-ui/<slug>/style.css`) do not bundle design tokens, so import `ace-comic-ui/tokens.css` once in your entry file.
+
+```ts
+// main.ts
+import 'ace-comic-ui/reset.css' // optional
+import 'ace-comic-ui/tokens.css'
+```
+
+```vue
+<script setup lang="ts">
+import { AcButton, AcConfigProvider } from 'ace-comic-ui'
+import 'ace-comic-ui/config-provider/style.css'
+import 'ace-comic-ui/button/style.css'
+</script>
+
+<template>
+  <AcConfigProvider theme="light" preset="default">
+    <AcButton variant="primary">必杀确认</AcButton>
+  </AcConfigProvider>
+</template>
+```
+
+### Auto On-Demand Imports (`unplugin-vue-components`)
+
+```ts
+// vite.config.ts
+import Components from 'unplugin-vue-components/vite'
+import { AceComicResolver } from 'ace-comic-ui/resolver'
+
+export default {
+  plugins: [Components({ resolvers: [AceComicResolver()] })],
+}
+```
+
+Import `ace-comic-ui/tokens.css` (and optional `ace-comic-ui/reset.css`) once in your entry file.
 
 ## CSS Layer Integration
 
@@ -31,16 +89,6 @@ Because unlayered CSS always overrides named `@layer` rules regardless of specif
 ```
 
 See `apps/docs/.vitepress/config.mts` and `apps/docs/.vitepress/theme/` for the working setup.
-
-## Basic Usage
-
-```ts
-// Optional minimal reset (sets box-sizing: border-box and body margin: 0)
-// Omit this if embedding into an existing app that manages its own reset.
-import 'ace-comic-ui/reset.css'
-import 'ace-comic-ui/style.css'
-import { AcConfigProvider } from 'ace-comic-ui'
-```
 
 ## TypeScript & IDE Support
 
