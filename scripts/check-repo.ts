@@ -216,6 +216,60 @@ for (const [key, entry] of Object.entries(baseTokens.ac.motion.duration)) {
   }
 }
 
+// 6. Docs i18n parity: zh is the default language (SPEC.md), English mirrors live in SPEC.en.md
+const cjkRe = /[\u4e00-\u9fff]/
+for (const slug of componentSlugs) {
+  const dir = join(componentsSrc, slug)
+  const zhPath = join(dir, 'SPEC.md')
+  const enPath = join(dir, 'SPEC.en.md')
+  if (!existsSync(zhPath)) {
+    errors.push(`[docs-i18n] ${slug}: missing SPEC.md (zh default).`)
+  } else if (!cjkRe.test(readFileSync(zhPath, 'utf8'))) {
+    errors.push(`[docs-i18n] ${slug}: SPEC.md contains no Chinese text.`)
+  }
+  if (!existsSync(enPath)) {
+    errors.push(`[docs-i18n] ${slug}: missing SPEC.en.md (English mirror).`)
+  }
+}
+
+const zhComponentsPath = join(PACKAGES_DIR, 'metadata', 'i18n', 'zh-components.json')
+if (!existsSync(zhComponentsPath)) {
+  errors.push('[docs-i18n] packages/metadata/i18n/zh-components.json is missing.')
+} else {
+  const zhNames = JSON.parse(readFileSync(zhComponentsPath, 'utf8')) as Record<string, string>
+  for (const slug of componentSlugs) {
+    if (!zhNames[slug] || !cjkRe.test(zhNames[slug])) {
+      errors.push(`[docs-i18n] zh-components.json missing Chinese display name for ${slug}.`)
+    }
+  }
+}
+
+const zhApiPath = join(PACKAGES_DIR, 'metadata', 'i18n', 'zh-api.json')
+const manifestPath = join(PACKAGES_DIR, 'metadata', 'dist', 'component-manifest.json')
+if (!existsSync(zhApiPath)) {
+  errors.push('[docs-i18n] packages/metadata/i18n/zh-api.json is missing.')
+} else if (existsSync(manifestPath)) {
+  const zhApi = JSON.parse(readFileSync(zhApiPath, 'utf8')) as Record<string, string>
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+    components: Array<{
+      name: string
+      props: Array<{ name: string; description: string }>
+      exposed: Array<{ name: string; description: string }>
+    }>
+  }
+  const missing = new Set<string>()
+  for (const c of manifest.components) {
+    for (const item of [...c.props, ...c.exposed]) {
+      if (item.description && !zhApi[item.description]) missing.add(`${c.name}.${item.name}`)
+    }
+  }
+  if (missing.size > 0) {
+    errors.push(
+      `[docs-i18n] zh-api.json missing ${missing.size} description(s): ${[...missing].toSorted().join(', ')}`,
+    )
+  }
+}
+
 if (errors.length > 0) {
   console.error('\n❌ Repository architecture check failed:\n')
   for (const err of errors) console.error(`  - ${err}`)

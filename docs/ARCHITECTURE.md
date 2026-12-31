@@ -319,7 +319,8 @@ ace-comic-ui/
 │   │   └── src/
 │   │       ├── _internal/          # 内部共享（不对外导出：Reka 适配工具、pt 合并、ARIA 助手）
 │   │       ├── button/
-│   │       │   ├── SPEC.md         # 组件规格书（人 & AI 写码前对齐：API、状态、a11y、反例）
+│   │       │   ├── SPEC.md         # 组件规格书·中文默认（人 & AI 写码前对齐：API、状态、a11y、反例）
+│   │       │   ├── SPEC.en.md      # 组件规格书·英文镜像
 │   │       │   ├── index.ts        # 导出组件、props/emits 类型与 install 插件
 │   │       │   ├── button.vue      # <script setup lang="ts"> 主实现
 │   │       │   ├── button.types.ts # 独立 Props / Emits / Slots / PT / Expose 类型契约
@@ -438,6 +439,7 @@ ace-comic-ui/
 
 ### 7.3 文档站与隔离开发
 - **主文档站（VitePress）**：支持在 Markdown 中直接渲染 live Vue Demo、代码折叠与一键复制、主题/漫画预设实时切换、由 `component-manifest.json` 自动生成 API 表格，并原生输出 `/llms.txt`、`/llms-full.txt` 与每个组件的纯文本 `/components/<name>.md`。
+- **文档语言（中文默认）**：使用 VitePress 原生 `locales`：根路径 `/` 为简体中文（`SPEC.md`、界面文案、API 表头均中文），英文镜像位于 `/en/`（`SPEC.en.md`、`/en/components/<name>`、`/en/llms*.txt`）；API 描述中文译文由 `packages/metadata/i18n/zh-api.json` 提供，缺译回退英文并告警；`pnpm verify:repo` 校验双语文档完备性（见 ADR-0009）。
 - **隔离调试与组件验证**：直接使用 `apps/playground/`（Vite 秒开 + 多组件组合 + Worst-case 压测切换）配合 Vitest（`@vue/test-utils` + `happy-dom` → 交互/视觉阶段叠加 Browser Mode Playwright + `axe-core`）。暂不引入 Storybook 或 Histoire（见 ADR-0006），仅当团队明确需要 Chromatic 类设计 QA 审阅平台时再评估。
 
 ---

@@ -4,7 +4,8 @@ Read root `AGENTS.md` first. These rules apply to all code inside `packages/comp
 
 ## Component Structure (required per component `<name>/`)
 
-- `SPEC.md` — Pre-implementation contract (status, API intent, when to use / avoid, a11y keyboard map)
+- `SPEC.md` — Pre-implementation contract in Simplified Chinese (default docs language): status, API intent, when to use / avoid, a11y keyboard map
+- `SPEC.en.md` — English mirror of `SPEC.md` (kept in sync; docs site serves it under `/en/`)
 - `index.ts` — Flat named exports (`AcXxx`, props/emits/pt types)
 - `<name>.vue` — `<script setup lang="ts">` implementation (section order: `<script>` -> `<template>` -> `<style>`)
 - `<name>.types.ts` — Explicit Props / Emits / Slots / PT / Expose types

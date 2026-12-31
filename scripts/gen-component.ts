@@ -22,8 +22,30 @@ if (existsSync(dir)) {
 
 mkdirSync(join(dir, 'demos'), { recursive: true })
 
+// Default spec is Simplified Chinese (docs default language); SPEC.en.md mirrors it in English.
 writeFileSync(
   join(dir, 'SPEC.md'),
+  `# ${componentName}
+
+- **Status**: alpha
+- **Category**: (填写：core | comic | form | overlay | navigation | layout)
+
+## 何时使用
+- TODO
+
+## 何时不要使用
+- TODO
+
+## 键盘与无障碍
+- TODO
+
+## 设计令牌
+- \`--ac-${rawName}-*\`
+`,
+)
+
+writeFileSync(
+  join(dir, 'SPEC.en.md'),
   `# ${componentName}
 
 - **Status**: alpha
@@ -50,7 +72,7 @@ writeFileSync(
 export type ${componentName}SlotKey = 'root'
 
 export interface ${componentName}Props {
-  /** Additional class/style/attrs passed to internal semantic slots. */
+  /** PassThrough attrs merged safely onto internal semantic slots. */
   pt?: Partial<Record<${componentName}SlotKey, PtAttrs>>
 }
 `,

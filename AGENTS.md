@@ -29,7 +29,7 @@ See `docs/ARCHITECTURE.md` for full architecture, `docs/DESIGN.md` for visual to
 - `packages/cli` — Consumer CLI (`init` / `add` / `doctor`)
 - `packages/agent-skills` — Consumer-facing Agent skills & rules bundle
 - `apps/playground` — Local Vite sandbox
-- `apps/docs` — Docs site & static `robots.txt` / `llms.txt`
+- `apps/docs` — Docs site (zh-CN default at `/`, English mirror at `/en/`) & static `robots.txt` / `llms.txt`
 
 ## Global Guardrails
 
