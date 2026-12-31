@@ -13,6 +13,7 @@
 <p align="center">简体中文 · <a href="./README.en.md">English</a></p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/ace-comic-ui"><img src="https://img.shields.io/npm/v/ace-comic-ui?color=2563EB&logo=npm" alt="npm 版本" /></a>
   <a href="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml"><img src="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI 状态" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Source--Available-0D0E14" alt="License: Source-Available" /></a>
   <a href="https://xxxace.github.io/ace-comic-ui/"><img src="https://img.shields.io/badge/Docs-online-2563EB" alt="在线文档" /></a>
@@ -31,8 +32,8 @@
 
 <p align="center"><sub>使用限制：禁止 Anthropic / Claude 系列 AI 访问、抓取或使用，详见 <a href="./LICENSE">LICENSE</a>。</sub></p>
 
-> [!IMPORTANT]
-> **当前为源码预览期（v0.0.1）。** npm 包尚未发布，在线文档已上线（<https://xxxace.github.io/ace-comic-ui/>）；下面的「仓库内体验」现在即可运行，「项目接入」代码将在发布后生效。60 个组件均已实现，且各自配有 `SPEC.md` / `SPEC.en.md` 与测试；当前状态为 `beta`（`AcConfigProvider` 为 `alpha`），公开 API 仍可能调整。
+> [!TIP]
+> **已发布 `v0.1.0`**：现在可以直接通过 `pnpm add ace-comic-ui` 安装使用，在线文档：<https://xxxace.github.io/ace-comic-ui/>。60 个组件均已实现，且各自配有 `SPEC.md` / `SPEC.en.md` 与测试；当前状态为 `beta`（`AcConfigProvider` 为 `alpha`），`0.x` 期间公开 API 仍可能小幅调整。
 
 ## 为什么是 ace-comic-ui
 
@@ -61,22 +62,7 @@
 
 在线文档：<https://xxxace.github.io/ace-comic-ui/>（英文镜像：<https://xxxace.github.io/ace-comic-ui/en/>）。
 
-### 现在就能跑：仓库内体验
-
-```bash
-git clone https://github.com/xxxace/ace-comic-ui.git
-cd ace-comic-ui
-pnpm install
-pnpm dev        # Playground（含 Motion Lab）
-pnpm docs:dev   # VitePress 文档站（中文默认，/en/ 英文镜像）
-```
-
-`pnpm docs:dev` 会先构建元数据包再启动文档站，按终端提示打开本地地址即可。
-
-### 发布后：接入你的项目
-
-> [!NOTE]
-> `ace-comic-ui` 尚未发布到 npm，以下代码在发布后生效；当前请先使用上面的仓库内体验。
+### 接入你的项目
 
 ```bash
 pnpm add ace-comic-ui
@@ -113,6 +99,18 @@ import 'ace-comic-ui/config-provider/style.css'
   </AcConfigProvider>
 </template>
 ```
+
+### 仓库内体验
+
+```bash
+git clone https://github.com/xxxace/ace-comic-ui.git
+cd ace-comic-ui
+pnpm install
+pnpm dev        # Playground（含 Motion Lab）
+pnpm docs:dev   # VitePress 文档站（中文默认，/en/ 英文镜像）
+```
+
+`pnpm docs:dev` 会先构建元数据包再启动文档站，按终端提示打开本地地址即可。
 
 ## 组件地图
 

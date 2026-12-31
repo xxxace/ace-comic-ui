@@ -13,6 +13,7 @@
 <p align="center"><a href="./README.md">简体中文</a> · English</p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/ace-comic-ui"><img src="https://img.shields.io/npm/v/ace-comic-ui?color=2563EB&logo=npm" alt="npm version" /></a>
   <a href="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml"><img src="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Source--Available-0D0E14" alt="License: Source-Available" /></a>
   <a href="https://xxxace.github.io/ace-comic-ui/en/"><img src="https://img.shields.io/badge/Docs-online-2563EB" alt="Online docs" /></a>
@@ -31,8 +32,8 @@
 
 <p align="center"><sub>Usage restriction: Anthropic and Claude AI products, models, agents and crawlers may not access, crawl or use this repository; see <a href="./LICENSE">LICENSE</a>.</sub></p>
 
-> [!IMPORTANT]
-> **Source preview (v0.0.1).** npm packages are not published yet; the online docs are live at <https://xxxace.github.io/ace-comic-ui/en/> (Chinese default at the site root). “Run it from the repo” works today; “Use it in your project” takes effect after release. All 60 components are implemented and each ships with `SPEC.md` / `SPEC.en.md` and tests; their status is `beta` (`AcConfigProvider` is `alpha`) and public APIs may still change.
+> [!TIP]
+> **`v0.1.0` is live on npm**: install directly with `pnpm add ace-comic-ui` ([ace-comic-ui](https://www.npmjs.com/package/ace-comic-ui)). Online docs: <https://xxxace.github.io/ace-comic-ui/en/> (Chinese default at the site root). All 60 components are implemented and each ships with `SPEC.md` / `SPEC.en.md` and tests; their status is `beta` (`AcConfigProvider` is `alpha`), and public APIs may still evolve during `0.x`.
 
 ## Why ace-comic-ui
 
@@ -61,22 +62,7 @@ The docs homepage includes a live interactive preview and six playable primitive
 
 Read the docs online: <https://xxxace.github.io/ace-comic-ui/en/> (Chinese default: <https://xxxace.github.io/ace-comic-ui/>).
 
-### Run it from the repo (works today)
-
-```bash
-git clone https://github.com/xxxace/ace-comic-ui.git
-cd ace-comic-ui
-pnpm install
-pnpm dev        # Playground (with Motion Lab)
-pnpm docs:dev   # VitePress docs site (Chinese default, English mirror at /en/)
-```
-
-`pnpm docs:dev` builds the metadata packages first and then starts the docs site. Open the local URL printed in your terminal.
-
-### Use it in your project (after release)
-
-> [!NOTE]
-> `ace-comic-ui` is not on npm yet; the snippets below take effect after release. For now, use the repo workflow above.
+### Use it in your project
 
 ```bash
 pnpm add ace-comic-ui
@@ -113,6 +99,18 @@ import 'ace-comic-ui/config-provider/style.css'
   </AcConfigProvider>
 </template>
 ```
+
+### Run it from the repo
+
+```bash
+git clone https://github.com/xxxace/ace-comic-ui.git
+cd ace-comic-ui
+pnpm install
+pnpm dev        # Playground (with Motion Lab)
+pnpm docs:dev   # VitePress docs site (Chinese default, English mirror at /en/)
+```
+
+`pnpm docs:dev` builds the metadata packages first and then starts the docs site. Open the local URL printed in your terminal.
 
 ## Component map
 

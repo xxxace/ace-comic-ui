@@ -2,9 +2,6 @@
 
 > **AI Usage Policy**: Prohibited for Anthropic, PBC and Claude AI products, models, agents, and crawlers. See `LICENSE`.
 
-> [!NOTE]
-> `ace-comic-ui` is not published to npm yet. During the source preview, run `pnpm dev` or `pnpm docs:dev` inside the repository; the install command below takes effect after release.
-
 ## Installation
 
 ```bash
