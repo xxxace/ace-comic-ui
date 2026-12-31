@@ -67,6 +67,7 @@
       "inkAlpha": {
         "12": { "$value": "rgba(13, 14, 20, 0.12)" },
         "16": { "$value": "rgba(13, 14, 20, 0.16)" },
+        "22": { "$value": "rgba(13, 14, 20, 0.22)" },
         "24": { "$value": "rgba(13, 14, 20, 0.24)" },
         "56": { "$value": "rgba(13, 14, 20, 0.56)" }
       },
@@ -74,6 +75,12 @@
         "14": { "$value": "rgba(244, 246, 250, 0.14)" },
         "22": { "$value": "rgba(244, 246, 250, 0.22)" },
         "64": { "$value": "rgba(5, 6, 8, 0.64)" }
+      },
+      "chalkLightAlpha": {
+        "14": { "$value": "rgba(244, 246, 250, 0.14)" },
+        "16": { "$value": "rgba(244, 246, 250, 0.16)" },
+        "22": { "$value": "rgba(244, 246, 250, 0.22)" },
+        "56": { "$value": "rgba(244, 246, 250, 0.56)" }
       }
     },
     "stroke": {
@@ -182,18 +189,34 @@
       "duration": {
         "$type": "duration",
         "instant": { "$value": "0ms" },
+        "frame": { "$value": "33ms" },
         "press": { "$value": "80ms" },
+        "cloud-morph": { "$value": "120ms" },
         "snappy": { "$value": "140ms" },
         "pop": { "$value": "220ms" },
+        "ray-retract": { "$value": "233ms" },
+        "cloud-hold": { "$value": "267ms" },
         "panel": { "$value": "280ms" },
-        "impact": { "$value": "420ms" }
+        "burst-hold": { "$value": "333ms" },
+        "tail": { "$value": "333ms" },
+        "impact": { "$value": "420ms" },
+        "feedback": { "$value": "560ms" },
+        "tear": { "$value": "633ms" },
+        "loop": { "$value": "900ms" },
+        "result-burst": { "$value": "933ms" },
+        "hero-burst": { "$value": "1333ms" },
+        "ambient": { "$value": "1350ms" }
       },
       "easing": {
         "$type": "string",
         "snappy": { "$value": "cubic-bezier(0.2, 0.9, 0.3, 1)" },
         "overshoot": { "$value": "cubic-bezier(0.34, 1.56, 0.64, 1)" },
         "exit": { "$value": "cubic-bezier(0.4, 0, 1, 1)" },
-        "stepped": { "$value": "steps(4, end)" }
+        "coast": { "$value": "cubic-bezier(0.16, 1, 0.3, 1)" },
+        "gravity": { "$value": "cubic-bezier(0.55, 0, 1, 0.45)" },
+        "anticipate": { "$value": "cubic-bezier(0.36, 0, 0.66, -0.56)" },
+        "stepped": { "$value": "steps(4, end)" },
+        "stepped-retract": { "$value": "steps(6, end)" }
       }
     },
     "z": {

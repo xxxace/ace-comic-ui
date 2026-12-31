@@ -119,6 +119,14 @@ for (const file of walkFiles(componentsSrc)) {
       `[${rel}] animating box-shadow via transition is forbidden (animate transform/opacity instead).`,
     )
   }
+  for (const kfMatch of stripped.matchAll(/@keyframes\s+[^{]+\{([\s\S]*?\})\s*\}/g)) {
+    if (/\bbox-shadow\s*:/.test(kfMatch[1] ?? '')) {
+      errors.push(`[${rel}] animating box-shadow inside @keyframes is forbidden.`)
+    }
+  }
+  if (/(feTurbulence|feDisplacementMap|feGaussianBlur|backdrop-filter)/.test(stripped)) {
+    errors.push(`[${rel}] heavy SVG/CSS filters are forbidden in component styles (ADR-0007).`)
+  }
   const hexMatch = stripped.match(/#[0-9a-fA-F]{3,8}\b/g)
   if (hexMatch) {
     errors.push(
@@ -155,10 +163,7 @@ const componentsPkg = JSON.parse(
 ) as PkgJson
 const uiPkg = JSON.parse(readFileSync(join(PACKAGES_DIR, 'ui', 'package.json'), 'utf8')) as PkgJson
 const componentsIndex = readFileSync(join(componentsSrc, 'index.ts'), 'utf8')
-const componentsTsdown = readFileSync(
-  join(PACKAGES_DIR, 'components', 'tsdown.config.ts'),
-  'utf8',
-)
+const componentsTsdown = readFileSync(join(PACKAGES_DIR, 'components', 'tsdown.config.ts'), 'utf8')
 const uiIndex = readFileSync(join(PACKAGES_DIR, 'ui', 'src', 'index.ts'), 'utf8')
 const uiVolar = readFileSync(join(PACKAGES_DIR, 'ui', 'volar.d.ts'), 'utf8')
 const resolverSrc = readFileSync(join(PACKAGES_DIR, 'resolver', 'src', 'index.ts'), 'utf8')
@@ -192,6 +197,22 @@ for (const slug of componentSlugs) {
   }
   if (!resolverSrc.includes(`${name}: '${slug}'`)) {
     errors.push(`[parity] packages/resolver/src/index.ts missing mapping ${name}: '${slug}'.`)
+  }
+}
+
+// 5. Verify @ace-comic/motion durations stay synced with base.tokens.json
+const baseTokens = JSON.parse(
+  readFileSync(join(PACKAGES_DIR, 'tokens', 'src', 'primitive', 'base.tokens.json'), 'utf8'),
+) as { ac: { motion: { duration: Record<string, { $value?: string } | string> } } }
+const motionSrc = readFileSync(join(PACKAGES_DIR, 'motion', 'src', 'index.ts'), 'utf8')
+for (const [key, entry] of Object.entries(baseTokens.ac.motion.duration)) {
+  if (key === '$type' || typeof entry === 'string' || !entry.$value) continue
+  const ms = Number.parseInt(entry.$value, 10)
+  const quoted = key.includes('-') ? `'${key}': ${ms}` : `${key}: ${ms}`
+  if (!motionSrc.includes(quoted)) {
+    errors.push(
+      `[motion-sync] packages/motion/src/index.ts missing or out-of-sync duration token: ${quoted}.`,
+    )
   }
 }
 

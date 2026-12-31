@@ -86,22 +86,170 @@ export function useFormField(): FormFieldContext | undefined {
 
 export type AcThemeMode = 'light' | 'dark'
 export type AcMotionPreference = 'full' | 'reduced' | 'none'
+export type AcMood = 'calm' | 'balanced' | 'comic'
 export type AcDirection = 'ltr' | 'rtl'
 export type AcLocaleCode = 'zh-CN' | 'en-US'
+
+export interface AcSfxLocaleMessages {
+  impact: string
+  tear: string
+  complete: string
+  quiet: string
+  rumble: string
+  lock: string
+  alarm: string
+  drop: string
+  full: string
+  overdrive: string
+  whoosh: string
+  zip: string
+  chime: string
+  ring: string
+  tick: string
+  snap: string
+  swish: string
+  ping: string
+  pop: string
+  click: string
+  sparkle: string
+  spin: string
+  clack: string
+  flip: string
+  scrollSlow: string
+  scrollFast: string
+}
 
 export interface AcLocaleMessages {
   dialogClose: string
   buttonLoading: string
+  commandTitle: string
+  confirm: string
+  cancel: string
+  undo: string
+  removed: string
+  emptyTitle: string
+  searchPlaceholder: string
+  noResults: string
+  selectPlaceholder: string
+  dragToConfirm: string
+  confirmed: string
+  uploadHint: string
+  clear: string
+  listening: string
+  countdownDone: string
+  countdownStart: string
+  countdownPause: string
+  countdownReset: string
+  countdownPlusTen: string
+  sfx: AcSfxLocaleMessages
+}
+
+export type AcLocaleMessageOverrides = Omit<Partial<AcLocaleMessages>, 'sfx'> & {
+  sfx?: Partial<AcSfxLocaleMessages>
 }
 
 export const AC_DEFAULT_LOCALES: Record<AcLocaleCode, AcLocaleMessages> = {
   'zh-CN': {
     dialogClose: '关闭',
     buttonLoading: '加载中',
+    commandTitle: '快捷命令',
+    confirm: '确认',
+    cancel: '取消',
+    undo: '撤销',
+    removed: '已移除',
+    emptyTitle: '暂无内容',
+    searchPlaceholder: '搜索命令或操作…',
+    noResults: '未找到匹配项',
+    selectPlaceholder: '请选择',
+    dragToConfirm: '向右滑动确认',
+    confirmed: '已确认',
+    uploadHint: '拖拽文件至此或点击上传',
+    clear: '清空',
+    listening: '聆听中…',
+    countdownDone: '时间到',
+    countdownStart: '开始',
+    countdownPause: '暂停',
+    countdownReset: '重置',
+    countdownPlusTen: '+10秒',
+    sfx: {
+      impact: '咚!!',
+      tear: '咔嚓!!',
+      complete: '完成!!',
+      quiet: '静 ... ...',
+      rumble: '轰',
+      lock: '咔锵!!',
+      alarm: '嘀嘀嘀!!',
+      drop: '咚砸!!',
+      full: '满格!!',
+      overdrive: '爆表!!',
+      whoosh: '呼──!!',
+      zip: '唰──!',
+      chime: '叮咚!!',
+      ring: '叮铃',
+      tick: '嗒!',
+      snap: '啪嗒!',
+      swish: '咻──!',
+      ping: '喂喂!!',
+      pop: '咚!',
+      click: '啪!',
+      sparkle: '闪耀!',
+      spin: '转──',
+      clack: '咔!',
+      flip: '刷!',
+      scrollSlow: '唰──',
+      scrollFast: '咻轰!!',
+    },
   },
   'en-US': {
     dialogClose: 'Close',
     buttonLoading: 'Loading',
+    commandTitle: 'Command Palette',
+    confirm: 'Confirm',
+    cancel: 'Cancel',
+    undo: 'Undo',
+    removed: 'Removed',
+    emptyTitle: 'No items',
+    searchPlaceholder: 'Search commands…',
+    noResults: 'No matching results',
+    selectPlaceholder: 'Select…',
+    dragToConfirm: 'Slide to confirm',
+    confirmed: 'Confirmed',
+    uploadHint: 'Drop files here or click to upload',
+    clear: 'Clear',
+    listening: 'Listening…',
+    countdownDone: 'Done',
+    countdownStart: 'Start',
+    countdownPause: 'Pause',
+    countdownReset: 'Reset',
+    countdownPlusTen: '+10s',
+    sfx: {
+      impact: 'BOOM!!',
+      tear: 'RIP!!',
+      complete: 'DONE!!',
+      quiet: 'shh ...',
+      rumble: 'VRM',
+      lock: 'CLANK!!',
+      alarm: 'BEEP!!',
+      drop: 'SLAM!!',
+      full: 'FULL!!',
+      overdrive: 'MAX!!',
+      whoosh: 'WHOOSH!',
+      zip: 'ZIP!',
+      chime: 'DING!!',
+      ring: 'RING',
+      tick: 'TICK!',
+      snap: 'SNAP!',
+      swish: 'SWISH!',
+      ping: 'HEY!!',
+      pop: 'POP!',
+      click: 'SNAP!',
+      sparkle: 'SHINE!',
+      spin: 'SPIN',
+      clack: 'CLACK!',
+      flip: 'FLIP!',
+      scrollSlow: 'ZIP──',
+      scrollFast: 'ZOOM!!',
+    },
   },
 }
 
@@ -116,11 +264,14 @@ export interface AcConfigContext {
   theme: Ref<AcThemeMode>
   preset: Ref<string>
   motion: Ref<AcMotionPreference>
+  mood?: Ref<AcMood>
   dir: Ref<AcDirection>
   locale: Ref<AcLocaleCode>
-  messages?: Ref<Partial<AcLocaleMessages> | undefined>
+  messages?: Ref<AcLocaleMessageOverrides | undefined>
   zIndexBase: Ref<number>
   teleportTo: Ref<string | HTMLElement | undefined>
+  impactFlash?: Ref<boolean>
+  impactFlashCooldownMs?: Ref<number>
   soundAdapter?: AcSoundAdapter
 }
 
@@ -141,8 +292,12 @@ export function useLocale(): Ref<AcLocaleMessages> {
     const override = cfg?.messages?.value
     if (!override) return base
     return {
-      dialogClose: override.dialogClose ?? base.dialogClose,
-      buttonLoading: override.buttonLoading ?? base.buttonLoading,
+      ...base,
+      ...override,
+      sfx: {
+        ...base.sfx,
+        ...override.sfx,
+      },
     }
   })
 }

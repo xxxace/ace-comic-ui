@@ -36,7 +36,20 @@
       "on-info": { "$value": "{ac.color.neutral.0}" },
       "focus-ring": { "$value": "{ac.color.cobalt.600}" },
       "halftone": { "$value": "{ac.color.inkAlpha.16}" },
-      "speedline": { "$value": "{ac.color.inkAlpha.24}" }
+      "speedline": { "$value": "{ac.color.inkAlpha.24}" },
+      "fx-puff-core": { "$value": "{ac.color.neutral.0}" },
+      "fx-puff-fill": { "$value": "{ac.color.inkAlpha.22}" },
+      "fx-puff-stroke": { "$value": "{ac.color.inkAlpha.56}" },
+      "fx-puff-outline": { "$value": "{ac.color.neutral.950}" },
+      "fx-puff-rim": { "$value": "transparent" },
+      "fx-debris-lit": { "$value": "{ac.color.neutral.0}" },
+      "fx-debris-shade": { "$value": "{ac.color.neutral.950}" },
+      "fx-debris-stroke": { "$value": "{ac.color.neutral.950}" },
+      "fx-flash-bg": { "$value": "{ac.color.neutral.1000}" },
+      "fx-flash-ink": { "$value": "{ac.color.neutral.50}" },
+      "fx-flash-stroke": { "$value": "{ac.color.neutral.0}" },
+      "fx-sfx-fade": { "$value": "{ac.color.neutral.600}" },
+      "fx-sfx-halo": { "$value": "{ac.color.neutral.0}" }
     },
     "border": {
       "width": {

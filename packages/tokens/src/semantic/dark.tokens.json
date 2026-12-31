@@ -36,7 +36,20 @@
       "on-info": { "$value": "{ac.color.neutral.900}" },
       "focus-ring": { "$value": "{ac.color.cobalt.400}" },
       "halftone": { "$value": "{ac.color.chalkAlpha.14}" },
-      "speedline": { "$value": "{ac.color.chalkAlpha.22}" }
+      "speedline": { "$value": "{ac.color.chalkAlpha.22}" },
+      "fx-puff-core": { "$value": "{ac.color.neutral.50}" },
+      "fx-puff-fill": { "$value": "{ac.color.chalkLightAlpha.22}" },
+      "fx-puff-stroke": { "$value": "{ac.color.chalkLightAlpha.56}" },
+      "fx-puff-outline": { "$value": "{ac.color.neutral.950}" },
+      "fx-puff-rim": { "$value": "{ac.color.chalkLightAlpha.56}" },
+      "fx-debris-lit": { "$value": "{ac.color.neutral.50}" },
+      "fx-debris-shade": { "$value": "{ac.color.neutral.800}" },
+      "fx-debris-stroke": { "$value": "{ac.color.neutral.50}" },
+      "fx-flash-bg": { "$value": "{ac.color.neutral.200}" },
+      "fx-flash-ink": { "$value": "{ac.color.neutral.1000}" },
+      "fx-flash-stroke": { "$value": "{ac.color.neutral.1000}" },
+      "fx-sfx-fade": { "$value": "{ac.color.neutral.500}" },
+      "fx-sfx-halo": { "$value": "{ac.color.neutral.950}" }
     }
   }
 }
