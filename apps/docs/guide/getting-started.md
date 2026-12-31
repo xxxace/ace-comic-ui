@@ -45,6 +45,29 @@ import '@ace-comic/ui/style.css'
 import { AcConfigProvider } from '@ace-comic/ui'
 ```
 
+## TypeScript 与 IDE 类型支持
+
+- **具名按需引入**（`import { AcButton } from '@ace-comic/ui'`）：自带完整 `.d.ts` 类型声明，开箱即用。
+- **全量注册（`app.use(AceComicUI)`）**：推荐在 `src/vite-env.d.ts`（或 `env.d.ts`）中加入三斜线引用，避免覆盖已有的 `vite/client` 等类型：
+
+```ts
+/// <reference types="@ace-comic/ui/volar" />
+```
+
+  或在 `tsconfig.json` 中与现有 `types` 并列声明：
+
+```json
+{
+  "compilerOptions": {
+    "types": ["vite/client", "@ace-comic/ui/volar"]
+  }
+}
+```
+
+- **JetBrains IDE（WebStorm / IntelliJ）**：`@ace-comic/ui` 已通过 `package.json` 的 `"web-types"` 字段内置 `web-types.json`，自动提供组件补全。
+- **按需引入插件（`unplugin-vue-components`）**：使用 `@ace-comic/ui/resolver` 提供的 `AceComicResolver()`，会自动按需导入组件及其 `style.css` 并生成 `components.d.ts`。
+- **令牌类型**：`AcPresetName` 与 `AcCssToken` 可直接从 `@ace-comic/ui` 导入。
+
 ## 语言切换
 
 本文档中文为默认语言；右上角语言菜单可切换到 English（`/en/`）。

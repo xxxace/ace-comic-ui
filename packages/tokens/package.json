@@ -1,18 +1,42 @@
 {
   "name": "@ace-comic/tokens",
   "version": "0.0.1",
+  "description": "W3C DTCG design tokens compiled to CSS variables, Tailwind v4 @theme, JSON, and TypeScript types for ace-comic-ui.",
+  "keywords": ["vue", "vue3", "comic", "acg", "design-tokens", "css-variables", "tailwind", "ace-comic-ui"],
+  "author": "xxxace",
+  "homepage": "https://xxxace.github.io/ace-comic-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxxace/ace-comic-ui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/xxxace/ace-comic-ui/issues"
+  },
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": ["*.css", "./dist/**/*.css"],
+  "types": "./dist/tokens.d.ts",
   "exports": {
     "./css": "./dist/tokens.css",
     "./reset": "./dist/reset.css",
     "./tailwind": "./dist/tokens.tailwind.css",
-    "./json": "./dist/tokens.json"
+    "./json": "./dist/tokens.json",
+    "./types": {
+      "types": "./dist/tokens.d.ts"
+    },
+    "./package.json": "./package.json"
   },
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "node ./scripts/build.mjs",
+    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "echo ok"
   },
   "devDependencies": {

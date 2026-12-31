@@ -93,6 +93,7 @@ export * from '@ace-comic/components'
 export * from '@ace-comic/hooks'
 export * from '@ace-comic/icons'
 export * from '@ace-comic/motion'
+export type { AcCssToken, AcPresetName } from '@ace-comic/tokens/types'
 
 const components = [
   AcConfigProvider,

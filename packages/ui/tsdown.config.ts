@@ -18,6 +18,7 @@ export default defineConfig({
       '@ace-comic/motion',
       '@ace-comic/resolver',
       '@ace-comic/tokens',
+      '@ace-comic/tokens/types',
     ],
   },
 })

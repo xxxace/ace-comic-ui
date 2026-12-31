@@ -1,20 +1,41 @@
 {
   "name": "@ace-comic/icons",
   "version": "0.0.1",
+  "description": "Lightweight AcIcon Vue 3.5+ wrapper component for ace-comic-ui.",
+  "keywords": ["vue", "vue3", "icons", "svg", "comic", "acg", "ace-comic-ui"],
+  "author": "xxxace",
+  "homepage": "https://xxxace.github.io/ace-comic-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxxace/ace-comic-ui.git",
+    "directory": "packages/icons"
+  },
+  "bugs": {
+    "url": "https://github.com/xxxace/ace-comic-ui/issues"
+  },
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": ["*.css", "./dist/**/*.css"],
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "tsdown",
+    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

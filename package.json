@@ -21,6 +21,7 @@
     "test:browser": "vitest run --project browser",
     "verify:repo": "tsx scripts/check-repo.ts",
     "verify:readme": "tsx scripts/check-readme.ts",
+    "verify:publish": "tsx scripts/verify-publish.ts",
     "readme:assets": "pnpm docs:build && tsx scripts/readme-assets.ts",
     "sync:exports": "tsx scripts/sync-exports.ts",
     "gen:component": "tsx scripts/gen-component.ts",

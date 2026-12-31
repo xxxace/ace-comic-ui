@@ -1,5 +1,6 @@
 {
   "name": "@ace-comic/metadata",
+  "private": true,
   "version": "0.0.1",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

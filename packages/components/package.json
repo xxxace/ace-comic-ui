@@ -1,8 +1,38 @@
 {
   "name": "@ace-comic/components",
   "version": "0.0.1",
+  "description": "60 comic/ACG-styled, composable, accessible Vue 3.5+ components with dual-layer APIs and pure CSS layer tokens.",
+  "keywords": [
+    "vue",
+    "vue3",
+    "components",
+    "ui",
+    "comic",
+    "acg",
+    "manga",
+    "design-system",
+    "accessible",
+    "ace-comic-ui"
+  ],
+  "author": "xxxace",
+  "homepage": "https://xxxace.github.io/ace-comic-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxxace/ace-comic-ui.git",
+    "directory": "packages/components"
+  },
+  "bugs": {
+    "url": "https://github.com/xxxace/ace-comic-ui/issues"
+  },
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
+  "module": "./dist/index.js",
   "sideEffects": [
     "*.css",
     "**/*.css",
@@ -313,14 +343,17 @@
       "import": "./dist/voice-pulse/index.js"
     },
     "./voice-pulse/style.css": "./dist/voice-pulse/style.css",
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsdown && node ./scripts/build-css.mjs",
+    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run all build/package checks without publishing to npm'
+        required: false
+        default: true
+        type: boolean
+      npm_tag:
+        description: 'npm dist-tag (e.g. latest, beta, next)'
+        required: false
+        default: 'latest'
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          # Omit registry-url so NODE_AUTH_TOKEN is not forced and npm OIDC Trusted Publishing works.
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:repo
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm verify:publish
+
+      - name: Determine npm dist-tag and dry-run mode
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_NPM_TAG: ${{ inputs.npm_tag }}
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const event = process.env.EVENT_NAME;
+            const ref = process.env.REF_NAME || '';
+            let dryRun = event === 'workflow_dispatch' && process.env.INPUT_DRY_RUN !== 'false';
+            let tag = process.env.INPUT_NPM_TAG || 'latest';
+            if (event === 'push' && ref.startsWith('v')) {
+              const pre = ref.match(/-(alpha|beta|rc)\b/i);
+              tag = pre ? pre[1].toLowerCase() : 'latest';
+              dryRun = false;
+            }
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, 'dry_run=' + dryRun + '\n');
+            fs.appendFileSync(out, 'npm_tag=' + tag + '\n');
+            fs.appendFileSync(out, 'version=' + ref.replace(/^v/, '') + '\n');
+          "
+
+      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
+        if: steps.meta.outputs.dry_run == 'false'
+        run: npm install -g npm@latest
+
+      - name: Publish packages to npm (OIDC Trusted Publishing)
+        if: steps.meta.outputs.dry_run == 'false'
+        env:
+          NPM_TAG: ${{ steps.meta.outputs.npm_tag }}
+        run: >-
+          pnpm -r
+          --filter @ace-comic/tokens
+          --filter @ace-comic/hooks
+          --filter @ace-comic/motion
+          --filter @ace-comic/icons
+          --filter @ace-comic/resolver
+          --filter @ace-comic/components
+          --filter @ace-comic/ui
+          publish --access public --tag "$NPM_TAG" --no-git-checks --provenance
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}

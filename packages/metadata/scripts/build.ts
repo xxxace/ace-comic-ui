@@ -464,11 +464,15 @@ const manifest = {
 writeFileSync(join(distDir, 'component-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 
 // 3. Emit web-types.json (JetBrains IDE autocomplete)
+const uiPkgPath = resolve(pkgDir, '../ui/package.json')
+const uiPkgVersion = existsSync(uiPkgPath)
+  ? ((JSON.parse(readFileSync(uiPkgPath, 'utf8')) as { version?: string }).version ?? '0.0.1')
+  : '0.0.1'
 const webTypes = {
   $schema: 'https://raw.githubusercontent.com/JetBrains/web-types/master/schema/web-types.json',
   framework: 'vue',
   name: '@ace-comic/ui',
-  version: '0.0.1',
+  version: uiPkgVersion,
   contributions: {
     html: {
       'vue-components': components.map((c) => ({
@@ -488,6 +492,10 @@ const webTypes = {
   },
 }
 writeFileSync(join(distDir, 'web-types.json'), `${JSON.stringify(webTypes, null, 2)}\n`)
+const uiDistDir = resolve(pkgDir, '../ui/dist')
+if (existsSync(uiDistDir)) {
+  writeFileSync(join(uiDistDir, 'web-types.json'), `${JSON.stringify(webTypes, null, 2)}\n`)
+}
 
 // 4. Emit VitePress sidebar data (locale-agnostic: config prepends the /en prefix)
 const sidebar = components.map((c) => ({

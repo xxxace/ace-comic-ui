@@ -2,10 +2,27 @@
   "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
-  "fixed": [],
+  "fixed": [
+    [
+      "@ace-comic/tokens",
+      "@ace-comic/hooks",
+      "@ace-comic/motion",
+      "@ace-comic/icons",
+      "@ace-comic/resolver",
+      "@ace-comic/components",
+      "@ace-comic/ui"
+    ]
+  ],
   "linked": [],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@ace-comic/playground", "@ace-comic/docs"]
+  "ignore": [
+    "@ace-comic/playground",
+    "@ace-comic/docs",
+    "@ace-comic/metadata",
+    "@ace-comic/registry",
+    "@ace-comic/cli",
+    "@ace-comic/agent-skills"
+  ]
 }

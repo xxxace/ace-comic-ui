@@ -70,6 +70,7 @@ for (const e of entries) {
   compExports[`./${e.slug}/style.css`] = `./dist/${e.slug}/style.css`
 }
 compExports['./style.css'] = './dist/style.css'
+compExports['./package.json'] = './package.json'
 compPkg.exports = compExports
 writeFileSync(compPkgPath, `${JSON.stringify(compPkg, null, 2)}\n`)
 
@@ -131,6 +132,7 @@ export * from '@ace-comic/components'
 export * from '@ace-comic/hooks'
 export * from '@ace-comic/icons'
 export * from '@ace-comic/motion'
+export type { AcCssToken, AcPresetName } from '@ace-comic/tokens/types'
 
 const components = [
 ${uiInstallList.map((n) => `  ${n},`).join('\n')}
@@ -171,6 +173,8 @@ uiExports['./reset.css'] = './dist/reset.css'
 uiExports['./style.css'] = './dist/style.css'
 uiExports['./tailwind.css'] = './dist/tailwind.css'
 uiExports['./volar'] = { types: './volar.d.ts' }
+uiExports['./web-types.json'] = './dist/web-types.json'
+uiExports['./package.json'] = './package.json'
 uiPkg.exports = uiExports
 writeFileSync(uiPkgPath, `${JSON.stringify(uiPkg, null, 2)}\n`)
 

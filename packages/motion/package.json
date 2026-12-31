@@ -1,19 +1,40 @@
 {
   "name": "@ace-comic/motion",
   "version": "0.0.1",
+  "description": "Comic motion duration/easing tokens and state-machine lifecycle primitives for ace-comic-ui.",
+  "keywords": ["vue", "vue3", "motion", "animation", "comic", "acg", "ace-comic-ui"],
+  "author": "xxxace",
+  "homepage": "https://xxxace.github.io/ace-comic-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxxace/ace-comic-ui.git",
+    "directory": "packages/motion"
+  },
+  "bugs": {
+    "url": "https://github.com/xxxace/ace-comic-ui/issues"
+  },
   "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
   "scripts": {
     "build": "tsdown",
+    "prepack": "node ../../scripts/copy-license.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

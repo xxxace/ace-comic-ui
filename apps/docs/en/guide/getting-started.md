@@ -45,6 +45,29 @@ import '@ace-comic/ui/style.css'
 import { AcConfigProvider } from '@ace-comic/ui'
 ```
 
+## TypeScript & IDE Support
+
+- **Named imports** (`import { AcButton } from '@ace-comic/ui'`) ship full `.d.ts` declarations out of the box.
+- **Global registration (`app.use(AceComicUI)`)**: add `@ace-comic/ui/volar` via a triple-slash reference in `src/vite-env.d.ts` (recommended so existing `types` like `vite/client` are preserved):
+
+```ts
+/// <reference types="@ace-comic/ui/volar" />
+```
+
+  Or include it alongside `vite/client` in `tsconfig.json`:
+
+```json
+{
+  "compilerOptions": {
+    "types": ["vite/client", "@ace-comic/ui/volar"]
+  }
+}
+```
+
+- **JetBrains IDEs (WebStorm / IntelliJ)**: `@ace-comic/ui` bundles `web-types.json` via the `"web-types"` field in `package.json` for automatic component completion.
+- **On-demand auto-import (`unplugin-vue-components`)**: use `AceComicResolver()` from `@ace-comic/ui/resolver` to auto-import components and their `style.css` while generating `components.d.ts`.
+- **Token types**: `AcPresetName` and `AcCssToken` are re-exported directly from `@ace-comic/ui`.
+
 ## Language
 
 Chinese is the default documentation language at the site root; use the language menu in the top nav to switch to English (`/en/`).
