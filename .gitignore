@@ -3,6 +3,7 @@
 
 # Local AI / editor scratch & workspace state
 .workbuddy/
+.impeccable/
 .idea/
 .vscode/*
 !.vscode/extensions.json
