@@ -3,8 +3,8 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Single-thumb (`涡轮速度 40`) or dual-thumb range (`价格区间 ¥19–¥98`) comic sliders.
+## 何时使用
+- 单滑块（`涡轮速度 40`）或双滑块范围（`价格区间 ¥19–¥98`）漫画风滑块。
 
-## Keyboard & Accessibility
-- Backed by Reka UI `Slider` inside `_internal/reka.ts` (Arrow/Home/End/PageUp/PageDown built in).
+## 键盘与无障碍
+- 底层由 `_internal/reka.ts` 中的 Reka UI `Slider` 驱动（内置方向键、Home、End、PageUp、PageDown）。

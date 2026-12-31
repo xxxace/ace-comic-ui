@@ -3,8 +3,8 @@
 - **Status**: beta
 - **Category**: feedback
 
-## When to Use
-- Compact comic loading ring (with optional integral bottom-arc halftone tone).
+## 何时使用
+- 紧凑的漫画风加载圆环（可选自带底部弧形半色调网点）。
 
-## Keyboard & Accessibility
-- Renders `role="status"` with visually hidden accessible label; stops spinning under `prefers-reduced-motion`.
+## 键盘与无障碍
+- 渲染 `role="status"` 并提供视觉隐藏的无障碍标签；在 `prefers-reduced-motion` 下停止旋转。

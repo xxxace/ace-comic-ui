@@ -3,8 +3,8 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- High-confirmation swipe track matching the video's `滑动触发必杀批准` → `已强力批准 ✓`.
+## 何时使用
+- 高确认强度的滑动轨道，复刻视频中`滑动触发必杀批准` → `已强力批准 ✓`的交互。
 
-## Keyboard & Accessibility
-- Includes full keyboard alternative (`Enter` / `Space` toggles confirm) so users are never forced to drag.
+## 键盘与无障碍
+- 内置完整的键盘替代操作（`Enter` / `Space` 切换确认状态），用户无需被迫拖拽。

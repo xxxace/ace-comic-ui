@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: layout
 
-## When to Use
-- Responsive manga panel layout grid (`columns` + crisp gutter).
+## 何时使用
+- 响应式漫画分镜布局网格（`columns` + 利落的分镜间距）。

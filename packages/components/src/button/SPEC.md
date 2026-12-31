@@ -3,20 +3,20 @@
 - **Status**: beta
 - **Category**: core
 
-## When to Use
-- Primary/secondary comic-styled interactive actions (`必杀确认`, submit, toolbar triggers, icon actions).
-- Destructive actions (`danger` / `impact` variants) and compact pill CTA controls.
+## 何时使用
+- 主／次漫画风交互操作（`必杀确认`、提交、工具栏触发器、图标操作）。
+- 破坏性操作（`danger` / `impact` 变体）以及紧凑的胶囊形 CTA 控件。
 
-## When NOT to Use
-- Pure page navigation links with no button action — use semantic `<a>` or `variant="link"` thoughtfully.
-- Grouping toggleable options (`日 / 周 / 月`) — use `AcSegmented` (Cluster C5).
-- Never replace with `<div @click>`.
+## 何时不要使用
+- 没有按钮行为的纯页面跳转链接——请酌情使用语义化 `<a>` 或 `variant="link"`。
+- 对可切换选项进行分组（`日 / 周 / 月`）——请使用 `AcSegmented`（Cluster C5）。
+- 切勿用 `<div @click>` 替代。
 
-## Keyboard & Accessibility
-- Uses native `<button type="button">` by default (`Enter` / `Space` activation built in).
-- Exposes `aria-busy="true"` when `loading` is active and suppresses duplicate clicks.
-- Icon-only buttons (`iconOnly`) MUST provide `aria-label` or `aria-labelledby` (dev warning emitted if missing).
-- Clear double-layer `:focus-visible` ring using `--ac-color-focus-ring` separated from ink border.
+## 键盘与无障碍
+- 默认使用原生 `<button type="button">`（内置 `Enter` / `Space` 激活）。
+- `loading` 激活时暴露 `aria-busy="true"` 并抑制重复点击。
+- 纯图标按钮（`iconOnly`）必须提供 `aria-label` 或 `aria-labelledby`（缺失时会发出开发警告）。
+- 使用 `--ac-color-focus-ring` 呈现清晰的双层 `:focus-visible` 焦点环，与墨线边框分离。
 
-## Design Tokens
+## 设计令牌
 - `--ac-button-bg`, `--ac-button-color`, `--ac-button-border-color`, `--ac-button-shadow-color`, `--ac-button-radius`, `--ac-button-shadow-offset`

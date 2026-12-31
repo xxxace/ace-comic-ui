@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- Circular numeric dial pad (`1–9 / 0 / ←`) matching the reference video PIN keypad.
+## 何时使用
+- 圆形数字键盘（`1–9 / 0 / ←`），与参考视频中的 PIN 键盘一致。

@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: layout
 
-## When to Use
-- Vertical webtoon or horizontal manga strip reading container with uniform gutter spacing.
+## 何时使用
+- 竖向条漫或横向漫画的条带式阅读容器，间距均匀。

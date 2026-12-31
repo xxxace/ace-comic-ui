@@ -3,8 +3,8 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Pill numeric stepper (`- 3 +`) for quantities, counts, or zoom factors.
+## 何时使用
+- 胶囊形数字步进器（`- 3 +`），用于数量、计数或缩放系数。
 
-## Keyboard & Accessibility
-- Backed by Reka UI `NumberField` inside `_internal/reka.ts` (ArrowUp/ArrowDown/Home/End built in).
+## 键盘与无障碍
+- 基于 `_internal/reka.ts` 中的 Reka UI `NumberField`（内置 ArrowUp/ArrowDown/Home/End）。

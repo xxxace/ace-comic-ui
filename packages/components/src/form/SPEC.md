@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Lightweight semantic `<form>` layout container wrapping `AcField` controls (compatible with VeeValidate / Zod / Valibot).
+## 何时使用
+- 轻量级语义化 `<form>` 布局容器，用于包裹 `AcField` 控件（兼容 VeeValidate / Zod / Valibot）。

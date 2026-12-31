@@ -3,16 +3,16 @@
 - **Status**: beta
 - **Category**: core
 
-## When to Use
-- Structured comic cards with header/body/footer slots (e.g., `收件箱·2`, `夏日相册 248 FILES` removable card).
-- Default surface is clean solid white/dark — opt into `screentone="corner"` only when integral comic rim-shading is desired.
+## 何时使用
+- 带 header/body/footer 插槽的结构化漫画卡片（例如 `收件箱·2`、`夏日相册 248 FILES` 可移除卡片）。
+- 默认表面为干净的纯白／深色——仅当需要整体漫画边缘阴影时，才启用 `screentone="corner"`。
 
-## When NOT to Use
-- Free-form bare comic framing panels — use `AcPanel`.
+## 何时不要使用
+- 自由形态的裸漫画边框面板——请使用 `AcPanel`。
 
-## Keyboard & Accessibility
-- Uses semantic `<article>` by default (customizable via `as`).
-- Static unless `interactive` is explicitly set (keeps hover lift inside `@media (hover: hover)`).
+## 键盘与无障碍
+- 默认使用语义化 `<article>`（可通过 `as` 自定义）。
+- 除非显式设置 `interactive`，否则保持静态（悬停上浮效果限定在 `@media (hover: hover)` 内）。
 
-## Design Tokens
+## 设计令牌
 - `--ac-card-bg`, `--ac-card-border-color`, `--ac-card-radius`, `--ac-card-shadow-color`, `--ac-card-shadow-offset`

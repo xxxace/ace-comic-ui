@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: feedback
 
-## When to Use
-- CLS-safe placeholder blocks during async loading (`aria-hidden="true"`, reduced-motion safe).
+## 何时使用
+- 异步加载期间避免 CLS 的占位区块（`aria-hidden="true"`，兼容减弱动效设置）。

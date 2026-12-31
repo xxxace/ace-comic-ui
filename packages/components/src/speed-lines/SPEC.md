@@ -3,15 +3,15 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- Dramatic comic focus rays behind hero callouts, burst feedback banners, or horizontal action lines.
+## 何时使用
+- 用于突出主角的戏剧化漫画聚焦射线、爆发式反馈横幅或横向动作线。
 
-## When NOT to Use
-- Never loop rapid strobing flash animations (WCAG 2.3.1: `< 3Hz`). Use one-shot `trigger` or subtle static rays.
+## 何时不要使用
+- 切勿循环播放快速频闪动画（WCAG 2.3.1：`< 3Hz`）。请使用一次性 `trigger` 或柔和的静态射线。
 
-## Keyboard & Accessibility
-- Decorative layer renders `aria-hidden="true"` and `pointer-events: none`.
-- Respects `prefers-reduced-motion: reduce` and `@media print`.
+## 键盘与无障碍
+- 装饰层渲染 `aria-hidden="true"` 与 `pointer-events: none`。
+- 遵循 `prefers-reduced-motion: reduce` 与 `@media print`。
 
-## Design Tokens
-- `--ac-speedlines-color`, `--ac-speedlines-accent`, `--ac-speedlines-opacity`
+## 设计令牌
+- `--ac-speedlines-color`、`--ac-speedlines-accent`、`--ac-speedlines-opacity`

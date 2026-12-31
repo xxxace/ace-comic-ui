@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Dashed comic file dropzone (`PNG` / `MP4`) with integral corner screentone option and keyboard activation.
+## 何时使用
+- 虚线漫画风文件拖放区（`PNG` / `MP4`），可选内置角落网点，并支持键盘触发。

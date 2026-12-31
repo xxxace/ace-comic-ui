@@ -3,8 +3,8 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Searchable dropdown picker when option lists exceed ~10 items.
+## 何时使用
+- 选项列表超过约 10 项时可使用的可搜索下拉选择器。
 
-## Keyboard & Accessibility
-- Backed by Reka UI `Combobox` inside `_internal/reka.ts` (Arrow navigation, type-to-filter, Enter/Escape).
+## 键盘与无障碍
+- 底层由 `_internal/reka.ts` 中的 Reka UI `Combobox` 提供支持（方向键导航、键入即筛选、Enter/Escape）。

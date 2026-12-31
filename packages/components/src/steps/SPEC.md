@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: navigation
 
-## When to Use
-- Sequential workflow or comic chapter progress indicator (`aria-current="step"`).
+## 何时使用
+- 顺序工作流或漫画章节进度指示器（`aria-current="step"`）。

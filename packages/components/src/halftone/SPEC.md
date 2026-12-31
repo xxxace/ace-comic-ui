@@ -3,15 +3,15 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- Applying integral cel-shaded comic screen-tone shading tucked tightly along the bottom-right corner, top-right corner, bottom arc, or edge of a component surface (NOT a full-page wallpaper background).
+## 何时使用
+- 在组件表面的右下角、右上角、底部弧形或边缘紧贴地应用整体赛璐璐风格漫画网点阴影（不是整页壁纸背景）。
 
-## When NOT to Use
-- Behind small body text without a solid contrasting base — always keep dots tucked toward edges or decorative zones.
+## 何时不要使用
+- 不要放在没有纯色对比底衬的小号正文后面——始终让网点收拢到边缘或装饰区域。
 
-## Keyboard & Accessibility
-- Purely decorative (`aria-hidden="true"` and `pointer-events: none` on the dot layer).
-- Automatically hidden under `@media forced-colors: active` and `@media print`.
+## 键盘与无障碍
+- 纯装饰（网点层设置 `aria-hidden="true"` 与 `pointer-events: none`）。
+- 在 `@media forced-colors: active` 与 `@media print` 下自动隐藏。
 
-## Design Tokens
+## 设计令牌
 - `--ac-halftone-color`, `--ac-halftone-size`, `--ac-halftone-dot`

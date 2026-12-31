@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: overlay
 
-## When to Use
-- Action menu with ink-inverted highlighted items backed by Reka UI `DropdownMenu`.
+## 何时使用
+- 基于 Reka UI `DropdownMenu` 的操作菜单，高亮项采用墨色反转。

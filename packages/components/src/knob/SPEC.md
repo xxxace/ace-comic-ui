@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- Rotary comic dial matching the video's `轰鸣音量` knob with bottom-arc integral screentone and full keyboard `role="slider"` support.
+## 何时使用
+- 旋转式漫画旋钮，与视频中的 `轰鸣音量` 旋钮一致，底部弧形自带整体网点，并完整支持键盘操作与 `role="slider"`。

@@ -3,14 +3,14 @@
 - **Status**: beta
 - **Category**: core
 
-## When to Use
-- Separating sections or inbox rows (`收件箱·2`) with a crisp comic ink line and optional centered label.
+## 何时使用
+- 用利落的漫画墨线分隔区块或收件箱条目（`收件箱·2`），可选居中标签。
 
-## When NOT to Use
-- Decorative multi-line speed rays — use `AcSpeedLines`.
+## 何时不要使用
+- 装饰性多行速度线——请使用 `AcSpeedLines`。
 
-## Keyboard & Accessibility
-- Exposes `role="separator"` and `aria-orientation`.
+## 键盘与无障碍
+- 暴露 `role="separator"` 与 `aria-orientation`。
 
-## Design Tokens
+## 设计令牌
 - `--ac-divider-color`, `--ac-divider-width`

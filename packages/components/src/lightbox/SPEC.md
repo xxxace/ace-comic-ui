@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: data
 
-## When to Use
-- Modal artwork/panel previewer backed by Reka UI `Dialog` with Escape close and Teleport theme pass-through.
+## 何时使用
+- 基于 Reka UI `Dialog` 的模态画作/漫画格预览器，支持 Escape 关闭与 Teleport 主题透传。

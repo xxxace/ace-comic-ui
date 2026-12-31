@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: comic
 
-## When to Use
-- Tilted die-cut comic sticker badge (optionally draggable with `PointerEvent` + Arrow-key nudge).
+## 何时使用
+- 倾斜的模切漫画贴纸徽章（可选支持 `PointerEvent` 拖拽 + 方向键微调）。

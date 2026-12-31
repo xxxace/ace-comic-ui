@@ -3,14 +3,14 @@
 - **Status**: beta
 - **Category**: core
 
-## When to Use
-- File format chips (`PNG`, `MP4`), category pills, status labels, or removable filter tags.
+## 何时使用
+- 文件格式标签（`PNG`、`MP4`）、分类胶囊、状态标签或可移除的筛选标签。
 
-## When NOT to Use
-- Primary page actions — use `AcButton`.
+## 何时不要使用
+- 页面主操作——请使用 `AcButton`。
 
-## Keyboard & Accessibility
-- Close control uses a native `<button type="button">` with an accessible `aria-label`.
+## 键盘与无障碍
+- 关闭控件使用原生 `<button type="button">`，并带有可访问的 `aria-label`。
 
-## Design Tokens
+## 设计令牌
 - `--ac-tag-bg`, `--ac-tag-color`, `--ac-tag-border-color`

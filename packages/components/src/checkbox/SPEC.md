@@ -3,9 +3,9 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Binary selection with soft-square comic ink border (`记住登录状态`).
+## 何时使用
+- 带柔和圆角方形墨线边框的二元选择（`记住登录状态`）。
 
-## Keyboard & Accessibility
-- Backed by Reka UI `CheckboxRoot` / `CheckboxIndicator` inside `_internal/reka.ts`.
-- Supports checked / unchecked / `'indeterminate'`, keyboard `Space`, and `useFormField`.
+## 键盘与无障碍
+- 底层由 `_internal/reka.ts` 中的 Reka UI `CheckboxRoot` / `CheckboxIndicator` 提供支持。
+- 支持 checked / unchecked / `'indeterminate'` 状态、键盘 `Space` 以及 `useFormField`。

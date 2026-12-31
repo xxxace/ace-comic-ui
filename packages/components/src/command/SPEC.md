@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: navigation
 
-## When to Use
-- Quick-search command palette modal (`⌘K`) backed by Reka UI `Dialog` with live filtering and keyboard selection.
+## 何时使用
+- 基于 Reka UI `Dialog` 的快速搜索命令面板弹窗（`⌘K`），支持实时过滤与键盘选择。

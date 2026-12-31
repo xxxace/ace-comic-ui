@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: navigation
 
-## When to Use
-- Collapsible comic FAQ / chapter detail panels backed by Reka UI `Accordion`.
+## 何时使用
+- 基于 Reka UI `Accordion` 实现的可折叠漫画 FAQ／章节详情面板。

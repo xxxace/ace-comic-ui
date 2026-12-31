@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: data
 
-## When to Use
-- Lightweight display-only comic data table (strictly respects non-goal: no heavy pivot grid).
+## 何时使用
+- 轻量的、仅用于展示的漫画数据表格（严格遵循非目标：不做重型透视网格）。

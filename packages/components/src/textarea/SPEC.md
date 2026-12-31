@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- Multi-line comic notes, comments, or script input wired to `useFormField`.
+## 何时使用
+- 多行漫画笔记、评论或脚本输入，可接入 `useFormField`。

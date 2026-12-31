@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: navigation
 
-## When to Use
-- Tabbed content switcher backed by Reka UI `Tabs` inside `_internal/reka.ts`.
+## 何时使用
+- 标签页内容切换器，底层由 Reka UI 的 `Tabs` 实现，封装在 `_internal/reka.ts` 内。

@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: overlay
 
-## When to Use
-- Edge-anchored comic drawer / sheet panel (`right | left | bottom | top`) backed by Reka UI `Dialog`.
+## 何时使用
+- 基于 Reka UI `Dialog` 的贴边漫画抽屉/面板（`right | left | bottom | top`）。

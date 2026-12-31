@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: navigation
 
-## When to Use
-- Comic chapter / gallery pagination backed by Reka UI `Pagination`.
+## 何时使用
+- 基于 Reka UI `Pagination` 的漫画章节/画廊分页。

@@ -3,5 +3,5 @@
 - **Status**: beta
 - **Category**: form
 
-## When to Use
-- 5-star comic rating pill matching the reference video (`★★★★★`), with keyboard arrow support.
+## 何时使用
+- 与参考视频一致的 5 星漫画评分胶囊（`★★★★★`），支持键盘方向键。
