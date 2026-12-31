@@ -1,3 +1,6 @@
+# Local QA visual contact sheets (never commit reference/captured frames)
+.qa-sheets/
+
 node_modules/
 dist/
 coverage/
