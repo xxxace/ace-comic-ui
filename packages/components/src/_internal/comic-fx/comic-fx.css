@@ -1,0 +1,1096 @@
+@layer ac.components {
+  /* =========================================================================
+     Shared Zero-Filter Comic FX Primitives (ADR-0007 / MOTION-AND-STATES v3)
+     Compositor-only: transform & opacity only; zero box-shadow transitions.
+     Multi-layer staggered blast detonation -> kinetic boil -> smoke morph.
+     ========================================================================= */
+
+  /* Global motion override enforcement for ConfigProvider data-ac-motion */
+  [data-ac-motion='reduced'] .ac-fx-stage,
+  [data-ac-motion='none'] .ac-fx-stage,
+  [data-ac-motion='reduced'] .ac-fx-flash,
+  [data-ac-motion='none'] .ac-fx-flash,
+  [data-ac-motion='reduced'] .ac-fx-puff,
+  [data-ac-motion='none'] .ac-fx-puff,
+  [data-ac-motion='reduced'] .ac-fx-debris,
+  [data-ac-motion='none'] .ac-fx-debris,
+  [data-ac-motion='reduced'] .ac-fx-starburst,
+  [data-ac-motion='none'] .ac-fx-starburst {
+    display: none;
+  }
+
+  [data-ac-motion='reduced'] *,
+  [data-ac-motion='none'] * {
+    animation-duration: 0ms;
+    transition-duration: 0ms;
+  }
+
+  /* ---- 1. Starburst (4 independent staggered blast layers + shockwaves + speedlines) ---- */
+  .ac-fx-starburst {
+    --ac-fx-burst-outer: var(--ac-color-secondary);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-impact);
+    --ac-fx-burst-shock: var(--ac-color-surface);
+    --ac-fx-burst-speedline: var(--ac-color-ink-alpha-32, var(--ac-color-ink-muted));
+    --ac-fx-burst-dash: var(--ac-color-ink);
+    --ac-fx-burst-dur: calc(var(--ac-motion-duration-hero-burst, 1333ms) * var(--ac-fx-time-scale, 1));
+
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+    overflow: visible;
+    transform-origin: center;
+    transform: scale(var(--ac-fx-ray-scale, 1));
+  }
+
+  /* Tone assignments (outer cyan spears / mid black knives / inner impact core — never flat nested badge) */
+  .ac-fx-starburst--primary {
+    --ac-fx-burst-outer: var(--ac-color-secondary);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-primary);
+    --ac-fx-burst-shock: var(--ac-color-primary);
+  }
+
+  .ac-fx-starburst--secondary,
+  .ac-fx-starburst--result {
+    --ac-fx-burst-outer: var(--ac-color-primary);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-secondary);
+    --ac-fx-burst-shock: var(--ac-color-secondary);
+  }
+
+  .ac-fx-starburst--ink {
+    --ac-fx-burst-outer: var(--ac-color-ink-muted);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-surface-muted);
+    --ac-fx-burst-shock: var(--ac-color-ink);
+  }
+
+  .ac-fx-starburst--impact {
+    --ac-fx-burst-outer: var(--ac-color-secondary);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-impact);
+    --ac-fx-burst-shock: var(--ac-color-impact);
+  }
+
+  [data-theme='dark'] .ac-fx-starburst--impact {
+    --ac-fx-burst-outer: var(--ac-color-secondary);
+    --ac-fx-burst-mid: var(--ac-color-neutral-50, var(--ac-color-ink));
+    --ac-fx-burst-inner: var(--ac-color-impact);
+    --ac-fx-burst-speedline: var(--ac-color-chalk-light-alpha-56, var(--ac-color-ink-muted));
+    --ac-fx-burst-dash: var(--ac-color-ink);
+  }
+
+  [data-theme='dark'] .ac-fx-starburst--primary {
+    --ac-fx-burst-mid: var(--ac-color-neutral-50, var(--ac-color-ink));
+    --ac-fx-burst-speedline: var(--ac-color-chalk-light-alpha-56, var(--ac-color-ink-muted));
+  }
+
+  /* Pure B/W G-pen starburst inside mono preset (zero neon/crimson fill) */
+  [data-ac-preset='mono'] .ac-fx-starburst {
+    --ac-fx-burst-outer: var(--ac-color-ink-muted);
+    --ac-fx-burst-mid: var(--ac-color-ink);
+    --ac-fx-burst-inner: var(--ac-color-surface-muted);
+    --ac-fx-burst-shock: var(--ac-color-ink);
+    --ac-fx-burst-speedline: var(--ac-color-ink-muted);
+    --ac-fx-burst-dash: var(--ac-color-ink);
+  }
+
+  .ac-fx-starburst__layer,
+  .ac-fx-starburst__speedlines,
+  .ac-fx-starburst__shockwave {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+
+  .ac-fx-starburst__speedlines {
+    animation: ac-fx-speedlines-life var(--ac-fx-burst-dur) linear both;
+  }
+
+  .ac-fx-starburst__layer--outer {
+    animation: ac-fx-burst-outer-life var(--ac-fx-burst-dur) linear both;
+  }
+
+  .ac-fx-starburst__layer--mid {
+    animation: ac-fx-burst-mid-life var(--ac-fx-burst-dur) linear both;
+  }
+
+  .ac-fx-starburst__layer--inner {
+    animation: ac-fx-burst-inner-life var(--ac-fx-burst-dur) linear both;
+  }
+
+  .ac-fx-starburst__shockwave {
+    stroke: none;
+  }
+
+  .ac-fx-starburst__shockwave--lead {
+    animation: ac-fx-shockwave-lead var(--ac-fx-burst-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Expanding crisp pressure crescent arc fading cleanly by 210ms */
+  @keyframes ac-fx-shockwave-lead {
+    0% {
+      opacity: 0;
+      transform: scale(0.55);
+    }
+    2.5% {
+      opacity: 0.92;
+      transform: scale(0.86);
+    }
+    7.5% {
+      opacity: 0.72;
+      transform: scale(1.38);
+    }
+    16%,
+    100% {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  /* Inner furnace core: explodes first, snaps back slightly on boil, hollow-dissolves FIRST (~480ms) */
+  @keyframes ac-fx-burst-inner-life {
+    0% {
+      opacity: 0;
+      transform: scale(0.32) rotate(-4deg);
+    }
+    2.5% {
+      opacity: 1;
+      transform: scale(1.12) rotate(3deg);
+    }
+    7.5% {
+      opacity: 1;
+      transform: scale(1.24) rotate(-2deg);
+    }
+    16.5% {
+      opacity: 1;
+      transform: scale(0.94) rotate(2deg);
+    }
+    27% {
+      opacity: 0.94;
+      transform: scale(0.88) rotate(0deg);
+    }
+    36%,
+    100% {
+      opacity: 0;
+      transform: scale(1.12) rotate(3deg);
+    }
+  }
+
+  /* Mid ink knives: slam outward to peak at 95ms, shift angle on boil, stretch-dissolve by 573ms */
+  @keyframes ac-fx-burst-mid-life {
+    0% {
+      opacity: 0;
+      transform: scale(0.28) rotate(3deg);
+    }
+    2.5% {
+      opacity: 1;
+      transform: scale(0.92) rotate(-2deg);
+    }
+    7.5% {
+      opacity: 1;
+      transform: scale(1.18) rotate(1deg);
+    }
+    16.5% {
+      opacity: 1;
+      transform: scale(1.02) rotate(-1.5deg);
+    }
+    28% {
+      opacity: 0.98;
+      transform: scale(1) rotate(0deg);
+    }
+    34% {
+      opacity: 0.56;
+      transform: scale(1.08) rotate(1deg);
+    }
+    43%,
+    100% {
+      opacity: 0;
+      transform: scale(1.18) rotate(2deg);
+    }
+  }
+
+  /* Outer cyan spears: tear outward slightly trailing inner core, blow wide & fade last (~626ms) */
+  @keyframes ac-fx-burst-outer-life {
+    0% {
+      opacity: 0;
+      transform: scale(0.22) rotate(-3deg);
+    }
+    2.5% {
+      opacity: 0.96;
+      transform: scale(0.74) rotate(3deg);
+    }
+    7.5% {
+      opacity: 1;
+      transform: scale(1.14) rotate(-1deg);
+    }
+    16.5% {
+      opacity: 1;
+      transform: scale(1.06) rotate(2deg);
+    }
+    29% {
+      opacity: 0.92;
+      transform: scale(1.1) rotate(1deg);
+    }
+    37% {
+      opacity: 0.44;
+      transform: scale(1.2) rotate(-1deg);
+    }
+    47%,
+    100% {
+      opacity: 0;
+      transform: scale(1.3) rotate(-2deg);
+    }
+  }
+
+  /* Full-bleed radial manga speed-lines linger faintest after solid spikes retract (~693ms) */
+  @keyframes ac-fx-speedlines-life {
+    0% {
+      opacity: 0;
+      transform: scale(0.55);
+    }
+    2.5% {
+      opacity: 0.72;
+      transform: scale(0.92);
+    }
+    7.5% {
+      opacity: 0.95;
+      transform: scale(1.06);
+    }
+    22% {
+      opacity: 0.58;
+      transform: scale(1.14);
+    }
+    36% {
+      opacity: 0.28;
+      transform: scale(1.22);
+    }
+    52%,
+    100% {
+      opacity: 0;
+      transform: scale(1.32);
+    }
+  }
+
+  @keyframes ac-fx-dashes-life {
+    0% {
+      opacity: 0;
+      transform: scale(0.62);
+    }
+    4% {
+      opacity: 1;
+      transform: scale(0.98);
+    }
+    12% {
+      opacity: 1;
+      transform: scale(1.14);
+    }
+    24% {
+      opacity: 0.78;
+      transform: scale(1.26);
+    }
+    35%,
+    100% {
+      opacity: 0;
+      transform: scale(1.38);
+    }
+  }
+
+  /* ---- 2. CloudPuff (v3 smooth 2-layer crossfade: solid cumulus -> soft Venn-overlapping discs -> fade) ---- */
+  .ac-fx-puff {
+    --ac-fx-puff-dur: calc(var(--ac-motion-duration-hero-burst, 1333ms) * var(--ac-fx-time-scale, 1));
+    --ac-fx-puff-dir: -1;
+    --ac-fx-puff-travel: 72px;
+    --ac-fx-puff-delay: 0ms;
+
+    position: relative;
+    display: block;
+    inline-size: 112px;
+    block-size: 80px;
+    pointer-events: none;
+    overflow: visible;
+    /* Decoupled 2-stop move + linear appear => C-infinity smooth glide, ZERO per-stop gear stutter! */
+    animation:
+      ac-fx-puff-move var(--ac-fx-puff-dur) cubic-bezier(0.16, 1, 0.3, 1)
+        calc(var(--ac-fx-puff-delay) * var(--ac-fx-time-scale, 1)) both,
+      ac-fx-puff-appear var(--ac-fx-puff-dur) linear
+        calc(var(--ac-fx-puff-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  .ac-fx-puff--right {
+    --ac-fx-puff-dir: 1;
+  }
+
+  .ac-fx-puff--sm {
+    inline-size: 72px;
+    block-size: 52px;
+    --ac-fx-puff-travel: 54px;
+  }
+
+  .ac-fx-puff--lg {
+    inline-size: 138px;
+    block-size: 98px;
+    --ac-fx-puff-travel: 86px;
+  }
+
+  .ac-fx-puff__svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .ac-fx-puff__rim circle,
+  .ac-fx-puff__rim polygon {
+    fill: none;
+    stroke: var(--ac-color-fx-puff-rim);
+    stroke-width: calc(var(--ac-fx-puff-stroke-width, 6) + 2.5);
+    stroke-linejoin: round;
+  }
+
+  .ac-fx-puff__outline circle,
+  .ac-fx-puff__outline polygon {
+    fill: var(--ac-color-fx-puff-outline);
+    stroke: var(--ac-color-fx-puff-outline);
+    stroke-width: var(--ac-fx-puff-stroke-width, 6);
+    stroke-linejoin: round;
+  }
+
+  .ac-fx-puff__core circle,
+  .ac-fx-puff__core polygon {
+    fill: var(--ac-color-fx-puff-core);
+    stroke: none;
+  }
+
+  /* Unified Layer A fade (zero mismatched rim/outline/core fighting!) */
+  .ac-fx-puff__solid {
+    animation: ac-fx-puff-solid-life var(--ac-fx-puff-dur) linear
+      calc(var(--ac-fx-puff-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  /* Unified Layer B fade (zero multiplied child opacity dips!) */
+  .ac-fx-puff__rings {
+    animation: ac-fx-puff-rings-life var(--ac-fx-puff-dur) linear
+      calc(var(--ac-fx-puff-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  /* Soft Venn-overlapping filled mist discs with delicate rim (matches Reference Image 7) */
+  .ac-fx-puff__ring {
+    fill: var(--ac-color-fx-puff-fill);
+    fill-opacity: 1;
+    stroke: var(--ac-color-fx-puff-stroke);
+    stroke-opacity: 0.28;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ac-fx-puff-ring-spread var(--ac-fx-puff-dur) linear
+      calc(var(--ac-fx-puff-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  /* Variant visibility controlled by preset --ac-fx-geometry / --ac-fx-puff-pattern */
+  .ac-fx-puff__angular {
+    display: none;
+  }
+
+  [data-ac-preset='cyber'] .ac-fx-puff__rounded {
+    display: none;
+  }
+
+  [data-ac-preset='cyber'] .ac-fx-puff__angular {
+    display: inline;
+  }
+
+  .ac-fx-puff__hatch {
+    display: none;
+  }
+
+  [data-ac-preset='mono'] .ac-fx-puff__hatch {
+    display: inline;
+  }
+
+  [data-ac-preset='mono'] .ac-fx-puff__ring {
+    stroke-opacity: 0.42;
+    stroke-width: 1.15;
+  }
+
+  /* Static variants (for Motion Lab / previews / custom states) */
+  .ac-fx-puff--static-merged,
+  .ac-fx-puff--static-merged .ac-fx-puff__solid,
+  .ac-fx-puff--static-merged .ac-fx-puff__rings,
+  .ac-fx-puff--static-merged .ac-fx-puff__ring,
+  .ac-fx-puff--static-split,
+  .ac-fx-puff--static-split .ac-fx-puff__solid,
+  .ac-fx-puff--static-split .ac-fx-puff__rings,
+  .ac-fx-puff--static-split .ac-fx-puff__ring {
+    animation: none;
+  }
+
+  .ac-fx-puff--static-merged .ac-fx-puff__solid {
+    opacity: 1;
+  }
+
+  .ac-fx-puff--static-merged .ac-fx-puff__rings {
+    opacity: 0;
+  }
+
+  .ac-fx-puff--static-split .ac-fx-puff__solid {
+    opacity: 0;
+  }
+
+  .ac-fx-puff--static-split .ac-fx-puff__rings {
+    opacity: 0.92;
+  }
+
+  @keyframes ac-fx-puff-move {
+    0% {
+      transform: translate3d(calc(var(--ac-fx-puff-dir) * -14px), 4px, 0) scale(0.32);
+    }
+    100% {
+      transform: translate3d(calc(var(--ac-fx-puff-dir) * var(--ac-fx-puff-travel) * 1.06), -16px, 0)
+        scale(1.24);
+    }
+  }
+
+  @keyframes ac-fx-puff-appear {
+    0% {
+      opacity: 0;
+    }
+    5%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* Unified Layer A: solid white cumulus stays crisp through 48%, dissolves cleanly by 72% */
+  @keyframes ac-fx-puff-solid-life {
+    0%,
+    48% {
+      opacity: 1;
+    }
+    54% {
+      opacity: 0.86;
+    }
+    60% {
+      opacity: 0.56;
+    }
+    66% {
+      opacity: 0.22;
+    }
+    72%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Unified Layer B: overlapping translucent mist discs crossfade in zero-dip (44% -> 68%) then evaporate */
+  @keyframes ac-fx-puff-rings-life {
+    0%,
+    44% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.32;
+    }
+    56% {
+      opacity: 0.72;
+    }
+    62% {
+      opacity: 0.96;
+    }
+    68% {
+      opacity: 1;
+    }
+    78% {
+      opacity: 0.76;
+    }
+    90% {
+      opacity: 0.32;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Single smooth ease-out expansion across 48% -> 100% (zero choppy stepping) */
+  @keyframes ac-fx-puff-ring-spread {
+    0%,
+    48% {
+      transform: translate3d(0, 0, 0) scale(1);
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    100% {
+      transform: translate3d(var(--ac-ring-dx, 0px), var(--ac-ring-dy, 0px), 0)
+        scale(var(--ac-ring-s, 1.14));
+    }
+  }
+
+  /* ---- 3. CelDebris (2-tone SVG polygons + kinetic spark needles + nested X/Y ballistic tumble) ---- */
+  .ac-fx-debris {
+    --ac-fx-debris-dur: calc(var(--ac-motion-duration-hero-burst, 1333ms) * var(--ac-fx-time-scale, 1));
+    --ac-fx-debris-tx: 0px;
+    --ac-fx-debris-ty0: -32px;
+    --ac-fx-debris-fall: 42px;
+    --ac-fx-debris-rot: 220deg;
+    --ac-fx-debris-delay: 0ms;
+
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    pointer-events: none;
+    overflow: visible;
+    animation: ac-fx-debris-x-mid var(--ac-fx-debris-dur) linear
+      calc(var(--ac-fx-debris-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  .ac-fx-debris__y {
+    display: block;
+    transform-origin: center;
+    animation: ac-fx-debris-y var(--ac-fx-debris-dur) linear
+      calc(var(--ac-fx-debris-delay) * var(--ac-fx-time-scale, 1)) both;
+  }
+
+  .ac-fx-debris__lit {
+    fill: var(--ac-color-fx-debris-lit);
+    stroke: var(--ac-color-fx-debris-stroke);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+
+  .ac-fx-debris__shade {
+    fill: var(--ac-color-fx-debris-shade);
+  }
+
+  .ac-fx-debris--early {
+    animation-name: ac-fx-debris-x-early;
+  }
+
+  .ac-fx-debris--mid {
+    animation-name: ac-fx-debris-x-mid;
+  }
+
+  .ac-fx-debris--late {
+    animation-name: ac-fx-debris-x-late;
+  }
+
+  /* Smooth monotonic X coast (linear root, zero per-stop stall) paired with parabolic Y gravity fall */
+  @keyframes ac-fx-debris-x-early {
+    0% {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.35);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    6% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.28), -50%, 0) scale(1.1);
+      animation-timing-function: linear;
+    }
+    40% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.72), -50%, 0) scale(1);
+    }
+    58% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.84), -50%, 0) scale(0.92);
+    }
+    76%,
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 1.04), -50%, 0) scale(0.68);
+    }
+  }
+
+  @keyframes ac-fx-debris-x-mid {
+    0% {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.35);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    6% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.28), -50%, 0) scale(1.1);
+      animation-timing-function: linear;
+    }
+    40% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.72), -50%, 0) scale(1);
+    }
+    68% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.9), -50%, 0) scale(0.9);
+    }
+    88%,
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 1.04), -50%, 0) scale(0.74);
+    }
+  }
+
+  @keyframes ac-fx-debris-x-late {
+    0% {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.35);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    6% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.28), -50%, 0) scale(1.1);
+      animation-timing-function: linear;
+    }
+    40% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.72), -50%, 0) scale(1);
+    }
+    78% {
+      opacity: 1;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 0.94), -50%, 0) scale(0.88);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(calc(-50% + var(--ac-fx-debris-tx) * 1.04), -50%, 0) scale(0.75);
+    }
+  }
+
+  @keyframes ac-fx-debris-y {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    15% {
+      transform: translate3d(0, var(--ac-fx-debris-ty0), 0)
+        rotate(calc(var(--ac-fx-debris-rot) * 0.22));
+      animation-timing-function: linear;
+    }
+    40% {
+      transform: translate3d(0, calc(var(--ac-fx-debris-ty0) + var(--ac-fx-debris-fall) * 0.1), 0)
+        rotate(calc(var(--ac-fx-debris-rot) * 0.46));
+    }
+    70% {
+      transform: translate3d(0, calc(var(--ac-fx-debris-ty0) + var(--ac-fx-debris-fall) * 0.45), 0)
+        rotate(calc(var(--ac-fx-debris-rot) * 0.74));
+    }
+    100% {
+      transform: translate3d(0, calc(var(--ac-fx-debris-ty0) + var(--ac-fx-debris-fall)), 0)
+        rotate(var(--ac-fx-debris-rot));
+    }
+  }
+
+  /* ---- 4. ImpactFrame (opt-in 1-frame organic radial snap ticks + broken crescents — zero box clipping!) ---- */
+  .ac-fx-flash {
+    position: absolute;
+    inset: -108px -168px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+    background-color: transparent;
+    color: var(--ac-color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ac-fx-flash--viewport {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ac-z-tooltip);
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--ac-color-fx-flash-bg) 72%, transparent);
+    color: var(--ac-color-fx-flash-ink);
+  }
+
+  .ac-fx-flash__svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .ac-fx-flash__wedge {
+    fill: var(--ac-color-ink);
+    opacity: 0.72;
+  }
+
+  .ac-fx-flash--viewport .ac-fx-flash__wedge {
+    fill: var(--ac-color-fx-flash-stroke);
+    opacity: 0.92;
+  }
+
+  .ac-fx-flash__wedge-accent {
+    fill: var(--ac-color-impact);
+    opacity: 0.9;
+  }
+
+  .ac-fx-flash__arcs {
+    fill: var(--ac-color-secondary);
+    opacity: 0.85;
+  }
+
+  .ac-fx-flash--viewport .ac-fx-flash__arcs {
+    fill: var(--ac-color-fx-flash-stroke);
+    opacity: 1;
+  }
+
+  [data-ac-preset='mono'] .ac-fx-flash__wedge-accent,
+  [data-ac-preset='mono'] .ac-fx-flash__arcs {
+    fill: var(--ac-color-ink);
+  }
+
+  [data-ac-preset='mono'] .ac-fx-flash--viewport .ac-fx-flash__wedge-accent,
+  [data-ac-preset='mono'] .ac-fx-flash--viewport .ac-fx-flash__arcs {
+    fill: var(--ac-color-fx-flash-stroke);
+  }
+
+  [data-theme='dark'] .ac-fx-flash__wedge-accent {
+    fill: var(--ac-color-secondary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-fx-starburst,
+    .ac-fx-starburst__layer,
+    .ac-fx-starburst__speedlines,
+    .ac-fx-starburst__flashcore,
+    .ac-fx-starburst__shockwave,
+    .ac-fx-starburst__dashes,
+    .ac-fx-puff,
+    .ac-fx-puff__solid,
+    .ac-fx-puff__rings,
+    .ac-fx-puff__ring,
+    .ac-fx-puff__ring--early,
+    .ac-fx-puff__ring--mid,
+    .ac-fx-puff__ring--late,
+    .ac-fx-debris,
+    .ac-fx-debris__y,
+    .ac-fx-flash {
+      display: none;
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .ac-fx-starburst,
+    .ac-fx-puff,
+    .ac-fx-debris,
+    .ac-fx-flash {
+      display: none;
+    }
+  }
+
+  /* ---- 5. HalftoneVessel (true 45° tapering dot lattice; outer overflow:visible) ---- */
+  .ac-fx-vessel {
+    --ac-vessel-border: var(--ac-color-border);
+    --ac-vessel-shadow: var(--ac-color-shadow);
+    --ac-vessel-border-w: var(--ac-border-width-default);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    vertical-align: middle;
+  }
+
+  .ac-fx-vessel--strong {
+    --ac-vessel-border-w: var(--ac-border-width-strong);
+  }
+
+  .ac-fx-vessel--primary {
+    --ac-vessel-shadow: var(--ac-color-primary);
+  }
+
+  .ac-fx-vessel--impact {
+    --ac-vessel-border: var(--ac-color-impact);
+    --ac-vessel-shadow: var(--ac-color-impact);
+  }
+
+  .ac-fx-vessel--success {
+    --ac-vessel-shadow: var(--ac-color-success);
+  }
+
+  .ac-fx-vessel--warning {
+    --ac-vessel-shadow: var(--ac-color-warning);
+  }
+
+  .ac-fx-vessel--error {
+    --ac-vessel-shadow: var(--ac-color-danger);
+  }
+
+  .ac-fx-vessel--info {
+    --ac-vessel-shadow: var(--ac-color-info);
+  }
+
+  .ac-fx-vessel__disc {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    box-sizing: border-box;
+    border: var(--ac-vessel-border-w) solid var(--ac-vessel-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    overflow: hidden;
+  }
+
+  .ac-fx-vessel--shadow .ac-fx-vessel__disc {
+    box-shadow: var(--ac-shadow-hard-offset) var(--ac-shadow-hard-offset) 0 0
+      var(--ac-vessel-shadow);
+  }
+
+  .ac-fx-vessel__dots {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .ac-fx-vessel__body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .ac-fx-vessel--shadow .ac-fx-vessel__disc {
+      box-shadow: none;
+      border-color: CanvasText;
+    }
+    .ac-fx-vessel__dots {
+      display: none;
+    }
+  }
+
+  /* ---- 6. TearSplit (sawtooth destructive split + CLS=0 ghost slot + Undo) ---- */
+  .ac-fx-tear {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--ac-motion-duration-panel, 280ms) var(--ac-motion-easing-snappy),
+      opacity var(--ac-motion-duration-snappy, 160ms) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-fx-tear.is-collapsed {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .ac-fx-tear__inner {
+    position: relative;
+    min-block-size: 0;
+    overflow: visible;
+  }
+
+  .ac-fx-tear.is-collapsed .ac-fx-tear__inner {
+    overflow: hidden;
+  }
+
+  .ac-fx-tear__ghost {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ac-space-3);
+    min-block-size: 96px;
+    padding: var(--ac-space-4);
+    box-sizing: border-box;
+    border: var(--ac-border-width-default) dashed var(--ac-color-border-subtle);
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-color-surface-muted);
+    color: var(--ac-color-ink-muted);
+    font-size: var(--ac-font-size-sm);
+    font-weight: var(--ac-font-weight-bold);
+  }
+
+  .ac-fx-tear__undo {
+    padding-block: var(--ac-space-1);
+    padding-inline: var(--ac-space-3);
+    border: var(--ac-border-width-default) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-pill);
+    background-color: var(--ac-color-surface);
+    color: var(--ac-color-ink);
+    font-family: inherit;
+    font-size: var(--ac-font-size-xs);
+    font-weight: var(--ac-font-weight-bold);
+    cursor: pointer;
+    box-shadow: var(--ac-shadow-hard-sm) var(--ac-shadow-hard-sm) 0 0 var(--ac-color-shadow);
+    transition: transform var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
+  }
+
+  .ac-fx-tear__undo:active {
+    transform: translate3d(var(--ac-shadow-hard-sm), var(--ac-shadow-hard-sm), 0);
+  }
+
+  .ac-fx-tear__undo:focus-visible {
+    outline: 3px solid var(--ac-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .ac-fx-tear__fx {
+    --ac-fx-tear-dur: calc(var(--ac-motion-duration-tear, 633ms) * 1.2 * var(--ac-fx-time-scale, 1));
+    --ac-fx-debris-dur: var(--ac-fx-tear-dur);
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .ac-fx-tear__half {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    transform-origin: center;
+  }
+
+  .ac-fx-tear__shadow-svg,
+  .ac-fx-tear__seam-svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+  }
+
+  .ac-fx-tear__shadow-svg {
+    z-index: 0;
+  }
+
+  .ac-fx-tear__clip {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+  }
+
+  .ac-fx-tear__clip--left {
+    clip-path: polygon(0 0, 50% 0, 39% 18%, 59% 36%, 40% 56%, 58% 76%, 44% 100%, 0 100%);
+  }
+
+  .ac-fx-tear__clip--right {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 44% 100%, 58% 76%, 40% 56%, 59% 36%, 39% 18%);
+  }
+
+  .ac-fx-tear__seam-svg {
+    z-index: 2;
+  }
+
+  .ac-fx-tear__sheet {
+    inline-size: 100%;
+    block-size: 100%;
+    box-sizing: border-box;
+    border: var(--ac-border-width-strong, 2.5px) solid var(--ac-color-border);
+    border-radius: var(--ac-radius-panel);
+    background-color: var(--ac-color-surface);
+  }
+
+  .ac-fx-tear__half--left {
+    animation: ac-fx-tear-left var(--ac-fx-tear-dur) linear both;
+  }
+
+  .ac-fx-tear__half--right {
+    animation: ac-fx-tear-right var(--ac-fx-tear-dur) linear both;
+  }
+
+  .ac-fx-tear__crack {
+    position: absolute;
+    inset-block: -16px;
+    inset-inline-start: 50%;
+    z-index: 21;
+    inline-size: 96px;
+    block-size: calc(100% + 32px);
+    transform: translateX(-50%);
+    animation: ac-fx-tear-crack var(--ac-fx-tear-dur) linear both;
+  }
+
+  .ac-fx-tear__sfx {
+    position: absolute;
+    inset-block-start: -22px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    z-index: 22;
+  }
+
+  @keyframes ac-fx-tear-left {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    22% {
+      opacity: 1;
+      transform: translate3d(-28px, 8px, 0) rotate(-11deg);
+      animation-timing-function: linear;
+    }
+    52% {
+      opacity: 1;
+      transform: translate3d(-48px, 24px, 0) rotate(-15deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(-78px, 64px, 0) rotate(-21deg);
+    }
+  }
+
+  @keyframes ac-fx-tear-right {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    22% {
+      opacity: 1;
+      transform: translate3d(28px, -2px, 0) rotate(11deg);
+      animation-timing-function: linear;
+    }
+    52% {
+      opacity: 1;
+      transform: translate3d(48px, 18px, 0) rotate(15deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(78px, 58px, 0) rotate(21deg);
+    }
+  }
+
+  @keyframes ac-fx-tear-crack {
+    0%,
+    48% {
+      opacity: 1;
+    }
+    64%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-fx-tear,
+    .ac-fx-tear__undo {
+      transition: none;
+    }
+    .ac-fx-tear__fx {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active), print {
+    .ac-fx-tear__fx {
+      display: none;
+    }
+  }
+
+  /* ---- 7. Reusable tactile / state-flip micro-interaction utilities ---- */
+  [data-ac-motion='reduced'] .ac-fx-tear__fx,
+  [data-ac-motion='none'] .ac-fx-tear__fx {
+    display: none;
+  }
+
+  [data-ac-mood='calm'] .ac-fx-stage {
+    display: none;
+  }
+}

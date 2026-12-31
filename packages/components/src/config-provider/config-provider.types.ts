@@ -1,7 +1,8 @@
 import type {
   AcDirection,
   AcLocaleCode,
-  AcLocaleMessages,
+  AcLocaleMessageOverrides,
+  AcMood,
   AcMotionPreference,
   AcSoundAdapter,
   AcThemeMode,
@@ -14,12 +15,18 @@ export interface AcConfigProviderProps {
   preset?: string
   /** Motion preference override; still respects OS prefers-reduced-motion. */
   motion?: AcMotionPreference
+  /** Global comic energy mood (`calm` | `balanced` | `comic`; default `balanced`). */
+  mood?: AcMood
   /** Text direction propagated to Teleported overlays. */
   dir?: AcDirection
   /** Built-in UI locale code for accessible labels. */
   locale?: AcLocaleCode
   /** Optional partial locale message overrides. */
-  messages?: Partial<AcLocaleMessages>
+  messages?: AcLocaleMessageOverrides
+  /** Global kill switch for opt-in 1-frame negative impact flashes (default true; individual components still default `impactFrame` to false). */
+  impactFlash?: boolean
+  /** Minimum cooldown between impact flashes in ms (clamped >= 500ms; default 1000ms). */
+  impactFlashCooldownMs?: number
   /** Starting z-index offset for overlays spawned inside this provider. */
   zIndexBase?: number
   /** Custom Teleport container for floating layers. */

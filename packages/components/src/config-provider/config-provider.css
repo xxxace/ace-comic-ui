@@ -3,4 +3,11 @@
     background-color: var(--ac-color-canvas);
     color: var(--ac-color-ink);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-config-provider {
+      transition: none;
+      animation: none;
+    }
+  }
 }

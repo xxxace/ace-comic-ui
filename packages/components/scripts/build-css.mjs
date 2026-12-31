@@ -25,20 +25,48 @@ function findComponentCss(dir) {
   return result.toSorted((a, b) => a.slug.localeCompare(b.slug))
 }
 
+const sharedFxCssPath = join(srcDir, '_internal', 'comic-fx', 'comic-fx.css')
+const hasSharedFxCss = (() => {
+  try {
+    return statSync(sharedFxCssPath).isFile()
+  } catch {
+    return false
+  }
+})()
+const sharedFxRaw = hasSharedFxCss ? readFileSync(sharedFxCssPath, 'utf8').trim() : ''
+
+function componentUsesSharedFx(slug) {
+  const dir = join(srcDir, slug)
+  for (const entry of readdirSync(dir)) {
+    if (!entry.endsWith('.vue') && !entry.endsWith('.ts')) continue
+    if (entry.endsWith('.test.ts')) continue
+    const text = readFileSync(join(dir, entry), 'utf8')
+    if (text.includes('_internal/comic-fx')) return true
+  }
+  return false
+}
+
 const cssFiles = findComponentCss(srcDir)
 const combinedParts = ['@layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;']
+if (sharedFxRaw) combinedParts.push(sharedFxRaw)
 
+let sharedFxConsumers = 0
 for (const item of cssFiles) {
-  const raw = readFileSync(item.path)
+  const rawText = readFileSync(item.path, 'utf8').trim()
+  const needsFx = Boolean(sharedFxRaw) && componentUsesSharedFx(item.slug)
+  if (needsFx) sharedFxConsumers += 1
+  const perComponentCode = needsFx
+    ? `@layer ac.reset, ac.tokens, ac.base, ac.components, ac.utilities;\n\n${sharedFxRaw}\n\n${rawText}`
+    : rawText
   const compiled = transform({
     filename: `${item.slug}.css`,
-    code: raw,
+    code: Buffer.from(perComponentCode, 'utf8'),
     minify: true,
   })
   const outDir = join(distDir, item.slug)
   mkdirSync(outDir, { recursive: true })
   writeFileSync(join(outDir, 'style.css'), compiled.code)
-  combinedParts.push(new TextDecoder().decode(raw).trim())
+  combinedParts.push(rawText)
 }
 
 const combined = transform({
@@ -48,4 +76,6 @@ const combined = transform({
 })
 mkdirSync(distDir, { recursive: true })
 writeFileSync(join(distDir, 'style.css'), combined.code)
-console.log(`✅ Compiled ${cssFiles.length} component stylesheet(s) via LightningCSS.`)
+console.log(
+  `✅ Compiled ${cssFiles.length} component stylesheet(s) via LightningCSS (${sharedFxConsumers} with shared comic-fx).`,
+)

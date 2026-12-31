@@ -16,6 +16,12 @@ function collectComponentCssImports(): string[] {
     toPosix(join(pkg('tokens'), 'dist/tokens.css')),
     toPosix(join(pkg('icons'), 'src/icon.css')),
   ]
+  const sharedFxCss = join(srcDir, '_internal/comic-fx/comic-fx.css')
+  try {
+    if (statSync(sharedFxCss).isFile()) imports.push(toPosix(sharedFxCss))
+  } catch {
+    // Shared FX stylesheet not present yet
+  }
   for (const entry of readdirSync(srcDir).toSorted((a, b) => a.localeCompare(b))) {
     if (entry === '_internal') continue
     const cssPath = join(srcDir, entry, `${entry}.css`)
@@ -63,10 +69,19 @@ export default defineConfig(({ command }) => {
       ? {
           // Order matters: subpath entries before bare package aliases.
           alias: [
-            { find: /^@ace-comic\/ui\/reset\.css$/, replacement: join(pkg('tokens'), 'src/reset.css') },
-            { find: /^@ace-comic\/ui\/tokens\.css$/, replacement: join(pkg('tokens'), 'dist/tokens.css') },
+            {
+              find: /^@ace-comic\/ui\/reset\.css$/,
+              replacement: join(pkg('tokens'), 'src/reset.css'),
+            },
+            {
+              find: /^@ace-comic\/ui\/tokens\.css$/,
+              replacement: join(pkg('tokens'), 'dist/tokens.css'),
+            },
             { find: /^@ace-comic\/ui$/, replacement: join(pkg('ui'), 'src/index.ts') },
-            { find: /^@ace-comic\/components$/, replacement: join(pkg('components'), 'src/index.ts') },
+            {
+              find: /^@ace-comic\/components$/,
+              replacement: join(pkg('components'), 'src/index.ts'),
+            },
             { find: /^@ace-comic\/hooks$/, replacement: join(pkg('hooks'), 'src/index.ts') },
             { find: /^@ace-comic\/motion$/, replacement: join(pkg('motion'), 'src/index.ts') },
             { find: /^@ace-comic\/icons$/, replacement: join(pkg('icons'), 'src/index.ts') },
