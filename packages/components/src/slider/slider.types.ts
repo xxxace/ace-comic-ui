@@ -9,5 +9,7 @@ export interface AcSliderProps {
   disabled?: boolean
   name?: string
   ariaLabel?: string
+  /** Optional kinetic drag/turbo SFX (`false` | `'auto'` | custom glyph). */
+  sfx?: boolean | 'auto' | string
   pt?: Partial<Record<AcSliderSlotKey, PtAttrs>>
 }

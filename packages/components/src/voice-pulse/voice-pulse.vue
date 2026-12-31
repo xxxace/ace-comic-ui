@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { useNamespace } from '@ace-comic/hooks'
+import { computed } from 'vue'
+import { useLocale, useNamespace } from '@ace-comic/hooks'
 import type { AcVoicePulseProps } from './voice-pulse.types'
 
 defineOptions({
@@ -8,11 +9,12 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<AcVoicePulseProps>(), {
-  label: '声纹拟音',
   disabled: false,
 })
 const active = defineModel<boolean>({ default: false })
+const locale = useLocale()
 const ns = useNamespace('voice-pulse')
+const ariaLabel = computed(() => props.label ?? locale.value.listening)
 </script>
 
 <template>
@@ -21,7 +23,7 @@ const ns = useNamespace('voice-pulse')
       type="button"
       :class="ns.e('btn')"
       :aria-pressed="active"
-      :aria-label="props.label"
+      :aria-label="ariaLabel"
       :disabled="props.disabled"
       v-bind="props.pt?.button"
       @click="active = !active"
@@ -35,6 +37,8 @@ const ns = useNamespace('voice-pulse')
         />
       </svg>
     </button>
-    <span v-if="props.label" :class="ns.e('label')" v-bind="props.pt?.label">{{ props.label }}</span>
+    <span v-if="props.label" :class="ns.e('label')" v-bind="props.pt?.label">{{
+      props.label
+    }}</span>
   </div>
 </template>

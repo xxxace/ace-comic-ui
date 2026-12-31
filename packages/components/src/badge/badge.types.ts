@@ -10,7 +10,7 @@ export interface AcBadgeProps {
   max?: number
   /** Renders as a compact dot instead of text. */
   dot?: boolean
-  /** Color tone (all tones pass WCAG AA/AAA). */
+  /** Color tone (defaults to `'impact'`; all tones pass WCAG AA/AAA). */
   tone?: AcBadgeTone
   /** Hides the badge indicator. */
   hidden?: boolean

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { useFormField, useNamespace, useZIndex } from '@ace-comic/hooks'
+import { useFormField, useLocale, useNamespace, useZIndex } from '@ace-comic/hooks'
 import { useAcPortalAttrs, useAcTeleportTo } from '../_internal/portal'
 import { mergePtAttrs } from '../_internal/pt'
 import {
@@ -23,7 +23,6 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<AcSelectProps>(), {
-  placeholder: '请选择',
   disabled: undefined,
   required: undefined,
 })
@@ -31,14 +30,13 @@ const props = withDefaults(defineProps<AcSelectProps>(), {
 const model = defineModel<string>({ default: '' })
 const attrs = useAttrs()
 const field = useFormField()
+const locale = useLocale()
 const ns = useNamespace('select')
 const portalAttrs = useAcPortalAttrs()
 const target = useAcTeleportTo(() => props.teleportTo)
 const zIndex = useZIndex('dropdown')
 
-const selectedLabel = computed(
-  () => props.options.find((opt) => opt.value === model.value)?.label,
-)
+const selectedLabel = computed(() => props.options.find((opt) => opt.value === model.value)?.label)
 
 const triggerAttrs = computed(() =>
   mergePtAttrs(
@@ -63,8 +61,8 @@ const triggerAttrs = computed(() =>
     @update:model-value="(next) => (model = String(next ?? ''))"
   >
     <RekaSelectTrigger v-bind="triggerAttrs">
-      <RekaSelectValue :placeholder="props.placeholder">
-        {{ selectedLabel || props.placeholder }}
+      <RekaSelectValue :placeholder="props.placeholder ?? locale.selectPlaceholder">
+        {{ selectedLabel || props.placeholder || locale.selectPlaceholder }}
       </RekaSelectValue>
       <RekaSelectIcon :class="ns.e('icon')" aria-hidden="true">
         <svg viewBox="0 0 16 16" width="14" height="14" fill="none">

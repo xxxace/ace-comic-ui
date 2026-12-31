@@ -2,6 +2,7 @@
   .ac-badge {
     position: relative;
     display: inline-flex;
+    inline-size: fit-content;
     vertical-align: middle;
   }
 
@@ -31,16 +32,17 @@
 
   .ac-badge.is-wrapped .ac-badge__content {
     --ac-badge-border-color: var(--ac-color-surface);
+    --ac-badge-tx: 35%;
     position: absolute;
     inset-block-start: 0;
     inset-inline-end: 0;
-    transform: translate(35%, -35%);
+    transform: translate(var(--ac-badge-tx), -35%);
     z-index: 2;
     box-shadow: 1.5px 1.5px 0 0 var(--ac-color-shadow);
   }
 
   [dir='rtl'] .ac-badge.is-wrapped .ac-badge__content {
-    transform: translate(-35%, -35%);
+    --ac-badge-tx: -35%;
   }
 
   .ac-badge--primary .ac-badge__content {
@@ -88,13 +90,13 @@
 
   @keyframes ac-badge-pop {
     0% {
-      transform: translate(35%, -35%) scale(0.7);
+      transform: translate(var(--ac-badge-tx, 0%), var(--ac-badge-ty, 0%)) scale(0.7);
     }
     55% {
-      transform: translate(35%, -35%) scale(1.22);
+      transform: translate(var(--ac-badge-tx, 0%), var(--ac-badge-ty, 0%)) scale(1.22);
     }
     100% {
-      transform: translate(35%, -35%) scale(1);
+      transform: translate(var(--ac-badge-tx, 0%), var(--ac-badge-ty, 0%)) scale(1);
     }
   }
 }

@@ -9,7 +9,14 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const { value, max = 99, dot = false, tone = 'ink', hidden = false, pt } = defineProps<AcBadgeProps>()
+const {
+  value,
+  max = 99,
+  dot = false,
+  tone = 'impact',
+  hidden = false,
+  pt,
+} = defineProps<AcBadgeProps>()
 const attrs = useAttrs()
 const slots = useSlots()
 const ns = useNamespace('badge')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNamespace, useZIndex } from '@ace-comic/hooks'
+import { useLocale, useNamespace, useZIndex } from '@ace-comic/hooks'
 import { useAcPortalAttrs, useAcTeleportTo } from '../_internal/portal'
 import {
   RekaComboboxAnchor,
@@ -21,12 +21,11 @@ defineOptions({
 })
 
 const props = withDefaults(defineProps<AcComboboxProps>(), {
-  placeholder: '搜索并选择...',
-  emptyText: '无匹配结果',
   disabled: false,
 })
 
 const model = defineModel<string>({ default: '' })
+const locale = useLocale()
 const ns = useNamespace('combobox')
 const portalAttrs = useAcPortalAttrs()
 const target = useAcTeleportTo(() => props.teleportTo)
@@ -43,7 +42,7 @@ const zIndex = useZIndex('dropdown')
       <RekaComboboxAnchor :class="ns.e('anchor')">
         <RekaComboboxInput
           :class="ns.e('input')"
-          :placeholder="props.placeholder"
+          :placeholder="props.placeholder ?? locale.searchPlaceholder"
           v-bind="props.pt?.input"
         />
         <RekaComboboxTrigger :class="ns.e('trigger')" aria-label="Toggle options">
@@ -71,7 +70,11 @@ const zIndex = useZIndex('dropdown')
           :dir="portalAttrs.dir"
         >
           <RekaComboboxViewport :class="ns.e('viewport')">
-            <RekaComboboxEmpty :class="ns.e('empty')">{{ props.emptyText }}</RekaComboboxEmpty>
+            <RekaComboboxEmpty :class="ns.e('empty')">
+              {{
+                props.emptyText ?? locale.noResults
+              }}
+            </RekaComboboxEmpty>
             <RekaComboboxItem
               v-for="opt in props.options"
               :key="opt.value"

@@ -106,7 +106,14 @@
       color var(--ac-motion-duration-press) var(--ac-motion-easing-snappy);
   }
 
-  .ac-command__item:hover,
+  @media (hover: hover) and (pointer: fine) {
+    .ac-command__item:hover {
+      background-color: var(--ac-color-ink);
+      color: var(--ac-color-ink-inverse);
+      font-weight: var(--ac-font-weight-bold);
+    }
+  }
+
   .ac-command__item:focus-visible {
     background-color: var(--ac-color-ink);
     color: var(--ac-color-ink-inverse);

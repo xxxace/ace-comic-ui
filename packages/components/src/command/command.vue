@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useNamespace, useZIndex } from '@ace-comic/hooks'
+import { useLocale, useNamespace, useZIndex } from '@ace-comic/hooks'
 import { useAcPortalAttrs, useAcTeleportTo } from '../_internal/portal'
 import {
   RekaDialogContent,
@@ -16,14 +16,11 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<AcCommandProps>(), {
-  title: '快捷命令',
-  placeholder: '输入关键字搜索命令...',
-  emptyText: '没有匹配的命令',
-})
+const props = defineProps<AcCommandProps>()
 const emit = defineEmits<{ select: [item: AcCommandItem] }>()
 const open = defineModel<boolean>('open', { default: false })
 const query = ref('')
+const locale = useLocale()
 const ns = useNamespace('command')
 const portalAttrs = useAcPortalAttrs()
 const target = useAcTeleportTo(() => props.teleportTo)
@@ -64,12 +61,16 @@ function pick(item: AcCommandItem) {
         :data-ac-motion="portalAttrs['data-ac-motion']"
         :dir="portalAttrs.dir"
       >
-        <RekaDialogTitle :class="ns.e('title')">{{ props.title }}</RekaDialogTitle>
+        <RekaDialogTitle :class="ns.e('title')">
+          {{
+            props.title ?? locale.commandTitle
+          }}
+        </RekaDialogTitle>
         <input
           v-model="query"
           type="search"
           :class="ns.e('input')"
-          :placeholder="props.placeholder"
+          :placeholder="props.placeholder ?? locale.searchPlaceholder"
           v-bind="props.pt?.input"
         />
         <ul v-if="filtered.length" :class="ns.e('list')" v-bind="props.pt?.list">
@@ -80,7 +81,7 @@ function pick(item: AcCommandItem) {
             </button>
           </li>
         </ul>
-        <p v-else :class="ns.e('empty')">{{ props.emptyText }}</p>
+        <p v-else :class="ns.e('empty')">{{ props.emptyText ?? locale.noResults }}</p>
       </RekaDialogContent>
     </RekaDialogPortal>
   </RekaDialogRoot>

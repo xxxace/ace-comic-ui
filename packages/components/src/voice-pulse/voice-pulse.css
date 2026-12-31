@@ -59,11 +59,12 @@
     border-radius: var(--ac-radius-pill);
     pointer-events: none;
     opacity: 0.7;
-    animation: ac-voice-ring 1.15s ease-out infinite;
+    animation: ac-voice-ring var(--ac-motion-duration-ambient, 1350ms) var(--ac-motion-easing-coast)
+      infinite;
   }
 
   .ac-voice-pulse__ring--delay {
-    animation-delay: 0.55s;
+    animation-delay: calc(var(--ac-motion-duration-ambient, 1350ms) * 0.45);
   }
 
   .ac-voice-pulse__label {

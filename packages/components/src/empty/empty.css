@@ -29,4 +29,11 @@
   .ac-empty__action {
     margin-block-start: var(--ac-space-2);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-empty {
+      transition: none;
+      animation: none;
+    }
+  }
 }

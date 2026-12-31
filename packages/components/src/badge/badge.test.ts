@@ -3,6 +3,16 @@ import { mount } from '@vue/test-utils'
 import { AcBadge } from './index'
 
 describe('AcBadge', () => {
+  it('defaults to impact tone and supports explicit tone overrides', () => {
+    const defaultBadge = mount(AcBadge, { props: { value: 5 } })
+    expect(defaultBadge.classes()).toContain('ac-badge--impact')
+    expect(defaultBadge.attributes('data-tone')).toBe('impact')
+
+    const inkBadge = mount(AcBadge, { props: { value: 2, tone: 'ink' } })
+    expect(inkBadge.classes()).toContain('ac-badge--ink')
+    expect(inkBadge.attributes('data-tone')).toBe('ink')
+  })
+
   it('formats capped numeric values and dot mode', () => {
     const capped = mount(AcBadge, {
       props: { value: 120, max: 99, tone: 'impact' },

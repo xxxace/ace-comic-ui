@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNamespace, useZIndex } from '@ace-comic/hooks'
+import { useLocale, useNamespace, useZIndex } from '@ace-comic/hooks'
 import { useAcPortalAttrs, useAcTeleportTo } from '../_internal/portal'
 import {
   RekaAlertDialogAction,
@@ -19,13 +19,11 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = withDefaults(defineProps<AcAlertDialogProps>(), {
-  confirmLabel: '确认',
-  cancelLabel: '取消',
-})
+const props = defineProps<AcAlertDialogProps>()
 
 const emit = defineEmits<{ confirm: []; cancel: [] }>()
 const open = defineModel<boolean>('open', { default: false })
+const locale = useLocale()
 const ns = useNamespace('alert-dialog')
 const portalAttrs = useAcPortalAttrs()
 const target = useAcTeleportTo(() => props.teleportTo)
@@ -47,7 +45,10 @@ const modalZ = useZIndex('modal')
       <RekaAlertDialogContent
         :class="ns.e('content')"
         :style="{ zIndex: modalZ }"
-        v-bind="{ ...(props.description ? {} : { 'aria-describedby': undefined }), ...props.pt?.content }"
+        v-bind="{
+          ...(props.description ? {} : { 'aria-describedby': undefined }),
+          ...props.pt?.content,
+        }"
         :data-theme="portalAttrs['data-theme']"
         :data-ac-preset="portalAttrs['data-ac-preset']"
         :data-ac-motion="portalAttrs['data-ac-motion']"
@@ -66,13 +67,13 @@ const modalZ = useZIndex('modal')
         <slot />
         <div :class="ns.e('footer')" v-bind="props.pt?.footer">
           <RekaAlertDialogCancel :class="ns.e('btn')" @click="emit('cancel')">
-            {{ props.cancelLabel }}
+            {{ props.cancelLabel ?? locale.cancel }}
           </RekaAlertDialogCancel>
           <RekaAlertDialogAction
             :class="[ns.e('btn'), ns.e('btn--confirm')]"
             @click="emit('confirm')"
           >
-            {{ props.confirmLabel }}
+            {{ props.confirmLabel ?? locale.confirm }}
           </RekaAlertDialogAction>
         </div>
       </RekaAlertDialogContent>

@@ -15,9 +15,9 @@ import { AcPanel } from '../panel'
 import { AcSpeechBubble } from '../speech-bubble'
 import { AcDialog } from './index'
 
-async function flush() {
+async function flush(ms = 340) {
   await nextTick()
-  await new Promise((resolve) => setTimeout(resolve, 80))
+  await new Promise((resolve) => setTimeout(resolve, ms))
 }
 
 describe('AcDialog & vertical slice (Browser + axe-core)', () => {
@@ -156,7 +156,7 @@ describe('AcDialog & vertical slice (Browser + axe-core)', () => {
 
     // Escape closes dialog with exit animation and restores focus to trigger after unmount
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-    await flush()
+    await flush(40)
     expect(document.querySelector('.ac-dialog__content')?.getAttribute('data-state')).toBe('closed')
     const deadline = Date.now() + 600
     while (document.querySelector('.ac-dialog__content') && Date.now() < deadline) {
