@@ -15,13 +15,15 @@
 <p align="center">
   <a href="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml"><img src="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Source--Available-0D0E14" alt="License: Source-Available" /></a>
+  <a href="https://xxxace.github.io/ace-comic-ui/en/"><img src="https://img.shields.io/badge/Docs-online-2563EB" alt="Online docs" /></a>
   <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/Vue-%E2%89%A53.5-42B883?logo=vuedotjs&logoColor=white" alt="Vue 3.5+" /></a>
   <a href="./docs/COMPONENTS.md"><img src="https://img.shields.io/badge/Components-60-2563EB" alt="60 components" /></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="./apps/docs/en/guide/getting-started.md">Docs</a> ·
+  <a href="https://xxxace.github.io/ace-comic-ui/en/">Docs</a> ·
+  <a href="https://xxxace.github.io/ace-comic-ui/en/llms.txt">llms.txt</a> ·
   <a href="./docs/COMPONENTS.md">Components</a> ·
   <a href="./docs/DESIGN.md">Design system</a> ·
   <a href="./docs/ARCHITECTURE.md">Architecture</a>
@@ -30,7 +32,7 @@
 <p align="center"><sub>Usage restriction: Anthropic and Claude AI products, models, agents and crawlers may not access, crawl or use this repository; see <a href="./LICENSE">LICENSE</a>.</sub></p>
 
 > [!IMPORTANT]
-> **Source preview (v0.0.1).** npm packages and the online docs site are not published yet. “Run it from the repo” works today; “Use it in your project” takes effect after release. All 60 components are implemented and each ships with `SPEC.md` / `SPEC.en.md` and tests; their status is `beta` (`AcConfigProvider` is `alpha`) and public APIs may still change.
+> **Source preview (v0.0.1).** npm packages are not published yet; the online docs are live at <https://xxxace.github.io/ace-comic-ui/en/> (Chinese default at the site root). “Run it from the repo” works today; “Use it in your project” takes effect after release. All 60 components are implemented and each ships with `SPEC.md` / `SPEC.en.md` and tests; their status is `beta` (`AcConfigProvider` is `alpha`) and public APIs may still change.
 
 ## Why ace-comic-ui
 
@@ -56,6 +58,8 @@ The docs homepage includes a live interactive preview and six playable primitive
 ## Quick start
 
 **Requirements:** Node.js ≥ 22, pnpm ≥ 10.
+
+Read the docs online: <https://xxxace.github.io/ace-comic-ui/en/> (Chinese default: <https://xxxace.github.io/ace-comic-ui/>).
 
 ### Run it from the repo (works today)
 
@@ -160,7 +164,13 @@ Vue SFC types ──vue-component-meta──▶ component-manifest.json / web-ty
 | `components/<slug>.md`      | Raw Markdown endpoint per component; Chinese by default, English under `/en/`                |
 | `AceComicResolver`          | On-demand imports for `unplugin-vue-components` with automatic per-component style injection |
 
-`pnpm docs:build` emits those docs endpoints (`/llms.txt`, `/en/llms.txt`, `/components/<slug>.md`, etc.); the site is not deployed online yet.
+The docs site is live; these endpoints are ready to use:/n/n- <https://xxxace.github.io/ace-comic-ui/en/llms.txt>
+
+- <https://xxxace.github.io/ace-comic-ui/llms.txt>
+- <https://xxxace.github.io/ace-comic-ui/llms-full.txt>
+- `https://xxxace.github.io/ace-comic-ui/en/components/<slug>.md` (Chinese: `/components/<slug>.md`)
+
+Running `pnpm docs:build` locally emits the same static endpoints.
 
 **Still in progress:** `@ace-comic/cli` currently ships only the `doctor` command — `init` / `add` are planned for Phase 2; `@ace-comic/registry` is a Phase 0 skeleton; `@ace-comic/agent-skills` is a placeholder skill for now.
 

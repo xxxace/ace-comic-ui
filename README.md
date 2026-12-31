@@ -15,13 +15,15 @@
 <p align="center">
   <a href="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml"><img src="https://github.com/xxxace/ace-comic-ui/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI 状态" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Source--Available-0D0E14" alt="License: Source-Available" /></a>
+  <a href="https://xxxace.github.io/ace-comic-ui/"><img src="https://img.shields.io/badge/Docs-online-2563EB" alt="在线文档" /></a>
   <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/Vue-%E2%89%A53.5-42B883?logo=vuedotjs&logoColor=white" alt="Vue 3.5+" /></a>
   <a href="./docs/COMPONENTS.md"><img src="https://img.shields.io/badge/Components-60-2563EB" alt="60 个组件" /></a>
 </p>
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
-  <a href="./apps/docs/guide/getting-started.md">文档</a> ·
+  <a href="https://xxxace.github.io/ace-comic-ui/">在线文档</a> ·
+  <a href="https://xxxace.github.io/ace-comic-ui/llms.txt">llms.txt</a> ·
   <a href="./docs/COMPONENTS.md">组件总览</a> ·
   <a href="./docs/DESIGN.md">设计系统</a> ·
   <a href="./docs/ARCHITECTURE.md">架构</a>
@@ -30,7 +32,7 @@
 <p align="center"><sub>使用限制：禁止 Anthropic / Claude 系列 AI 访问、抓取或使用，详见 <a href="./LICENSE">LICENSE</a>。</sub></p>
 
 > [!IMPORTANT]
-> **当前为源码预览期（v0.0.1）。** npm 包与线上文档站尚未发布；下面的「仓库内体验」现在即可运行，「项目接入」代码将在发布后生效。60 个组件均已实现，且各自配有 `SPEC.md` / `SPEC.en.md` 与测试；当前状态为 `beta`（`AcConfigProvider` 为 `alpha`），公开 API 仍可能调整。
+> **当前为源码预览期（v0.0.1）。** npm 包尚未发布，在线文档已上线（<https://xxxace.github.io/ace-comic-ui/>）；下面的「仓库内体验」现在即可运行，「项目接入」代码将在发布后生效。60 个组件均已实现，且各自配有 `SPEC.md` / `SPEC.en.md` 与测试；当前状态为 `beta`（`AcConfigProvider` 为 `alpha`），公开 API 仍可能调整。
 
 ## 为什么是 ace-comic-ui
 
@@ -56,6 +58,8 @@
 ## 快速开始
 
 **环境要求**：Node.js ≥ 22、pnpm ≥ 10。
+
+在线文档：<https://xxxace.github.io/ace-comic-ui/>（英文镜像：<https://xxxace.github.io/ace-comic-ui/en/>）。
 
 ### 现在就能跑：仓库内体验
 
@@ -160,7 +164,14 @@ Vue SFC 类型 ──vue-component-meta──▶ component-manifest.json / web-t
 | `components/<slug>.md`      | 每组件原始 Markdown 端点，中文默认、`/en/` 英文             |
 | `AceComicResolver`          | `unplugin-vue-components` 按需引入并自动注入对应组件样式    |
 
-`pnpm docs:build` 的产物包含上述文档站端点（`/llms.txt`、`/en/llms.txt`、`/components/<slug>.md` 等），当前尚未部署线上站点。
+文档站已上线，以下端点可直接使用：
+
+- <https://xxxace.github.io/ace-comic-ui/llms.txt>
+- <https://xxxace.github.io/ace-comic-ui/llms-full.txt>
+- <https://xxxace.github.io/ace-comic-ui/en/llms.txt>
+- `https://xxxace.github.io/ace-comic-ui/components/<slug>.md`（英文：`/en/components/<slug>.md`）
+
+本地 `pnpm docs:build` 同样会生成这些静态端点。
 
 **仍在建设中**：`@ace-comic/cli` 目前只有 `doctor` 命令，`init` / `add` 属于 Phase 2；`@ace-comic/registry` 为 Phase 0 骨架；`@ace-comic/agent-skills` 目前是占位 Skill。
 
