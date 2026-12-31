@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import MotionLab from './MotionLab.vue'
 import {
   AcBadge,
   AcButton,
@@ -29,10 +30,37 @@ const dialogOpen = ref(false)
 const composedOpen = ref(false)
 const bellCount = ref(3)
 const presets = ['default', 'crimson', 'cyber', 'mono'] as const
+const activeTab = ref<'showcase' | 'lab'>(
+  typeof window !== 'undefined' &&
+    (window.location.hash === '#lab' ||
+      new URLSearchParams(window.location.search).get('tab') === 'lab')
+    ? 'lab'
+    : 'showcase',
+)
+
+function setTab(next: 'showcase' | 'lab') {
+  activeTab.value = next
+  if (typeof window !== 'undefined') {
+    window.location.hash = next === 'lab' ? '#lab' : ''
+  }
+}
+
+function syncTabFromHash() {
+  activeTab.value = window.location.hash === '#lab' ? 'lab' : 'showcase'
+}
+
+onMounted(() => {
+  window.addEventListener('hashchange', syncTabFromHash)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', syncTabFromHash)
+})
 </script>
 
 <template>
-  <AcConfigProvider :theme="theme" :preset="preset" class="pg-shell">
+  <MotionLab v-if="activeTab === 'lab'" />
+  <AcConfigProvider v-else :theme="theme" :preset="preset" class="pg-shell">
     <main class="pg-main">
       <header class="pg-header">
         <div>
@@ -40,6 +68,9 @@ const presets = ['default', 'crimson', 'cyber', 'mono'] as const
           <p class="pg-sub">冷白中性漫画基底（零黄底） · {{ theme }} / {{ preset }}</p>
         </div>
         <div class="pg-row">
+          <AcButton size="sm" variant="secondary" shadow="accent" @click="setTab('lab')">
+            Motion Lab
+          </AcButton>
           <AcButton size="sm" @click="theme = theme === 'light' ? 'dark' : 'light'">
             切换 {{ theme === 'light' ? '暗黑' : '亮色' }}
           </AcButton>
@@ -72,7 +103,13 @@ const presets = ['default', 'crimson', 'cyber', 'mono'] as const
             <AcBadge :value="bellCount" tone="impact">
               <AcButton icon-only aria-label="通知" @click="bellCount += 1">
                 <AcIcon :size="18">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
                     <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
@@ -148,7 +185,9 @@ const presets = ['default', 'crimson', 'cyber', 'mono'] as const
               </AcDialogTrigger>
               <AcDialogContent variant="impact" show-close>
                 <AcDialogTitle>自定义分镜弹窗</AcDialogTitle>
-                <AcDialogDescription>扁平子组件组合 + 自动继承 {{ theme }}/{{ preset }}。</AcDialogDescription>
+                <AcDialogDescription>
+                  扁平子组件组合 + 自动继承 {{ theme }}/{{ preset }}。
+                </AcDialogDescription>
                 <AcSpeechBubble tail="bottom-start">Teleport 浮层不会丢主题！</AcSpeechBubble>
                 <div class="pg-row" style="justify-content: flex-end">
                   <AcDialogClose as-child>
