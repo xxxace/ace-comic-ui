@@ -29,4 +29,11 @@
     font-weight: var(--ac-font-weight-bold);
     color: var(--ac-color-danger);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-field {
+      transition: none;
+      animation: none;
+    }
+  }
 }

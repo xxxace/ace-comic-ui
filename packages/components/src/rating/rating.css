@@ -30,7 +30,7 @@
 
   .ac-rating__star.is-filled {
     color: var(--ac-color-primary);
-    animation: ac-rating-pop 280ms var(--ac-motion-easing-overshoot);
+    animation: ac-rating-pop var(--ac-motion-duration-panel) var(--ac-motion-easing-overshoot);
   }
 
   @media (hover: hover) and (pointer: fine) {

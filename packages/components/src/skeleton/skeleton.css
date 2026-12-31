@@ -1,6 +1,8 @@
 @layer ac.components {
   .ac-skeleton {
+    position: relative;
     display: block;
+    overflow: hidden;
     inline-size: 100%;
     block-size: 16px;
     border: var(--ac-border-width-hairline) solid var(--ac-color-border-subtle);
@@ -19,21 +21,26 @@
     aspect-ratio: 1;
   }
 
-  .ac-skeleton.is-animated {
+  /* Compositor-only sheen translation (replaces background-position repaint) */
+  .ac-skeleton.is-animated::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background-image: linear-gradient(
       110deg,
-      var(--ac-color-surface-muted) 25%,
-      var(--ac-color-surface) 45%,
-      var(--ac-color-surface-muted) 65%
+      transparent 20%,
+      var(--ac-color-surface) 48%,
+      transparent 76%
     );
-    background-size: 200% 100%;
-    animation: ac-skeleton-shimmer 1.35s var(--ac-motion-easing-snappy) infinite;
+    animation: ac-skeleton-shimmer var(--ac-motion-duration-ambient, 1350ms)
+      var(--ac-motion-easing-snappy) infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ac-skeleton.is-animated {
+    .ac-skeleton.is-animated::after {
       animation: none;
-      background-image: none;
+      display: none;
     }
   }
 
@@ -45,10 +52,10 @@
 
   @keyframes ac-skeleton-shimmer {
     from {
-      background-position: 200% 0;
+      transform: translate3d(-100%, 0, 0);
     }
     to {
-      background-position: -200% 0;
+      transform: translate3d(100%, 0, 0);
     }
   }
 }

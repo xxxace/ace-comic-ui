@@ -46,4 +46,11 @@
     inline-size: 100%;
     block-size: 100%;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-avatar {
+      transition: none;
+      animation: none;
+    }
+  }
 }

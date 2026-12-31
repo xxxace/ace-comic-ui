@@ -57,4 +57,11 @@
       border-block-end: 2px solid CanvasText;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-table {
+      transition: none;
+      animation: none;
+    }
+  }
 }

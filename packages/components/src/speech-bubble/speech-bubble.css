@@ -141,7 +141,9 @@
   }
 
   .ac-speech-bubble--tail-top-start .ac-speech-bubble__tail {
-    inset-block-start: calc(-1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2);
+    inset-block-start: calc(
+      -1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2
+    );
     inset-inline-start: var(--ac-space-5);
     border-inline-start: var(--ac-bubble-border-width) var(--ac-bubble-border-style)
       var(--ac-bubble-border-color);
@@ -151,7 +153,9 @@
   }
 
   .ac-speech-bubble--tail-top-end .ac-speech-bubble__tail {
-    inset-block-start: calc(-1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2);
+    inset-block-start: calc(
+      -1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2
+    );
     inset-inline-end: var(--ac-space-5);
     border-inline-start: var(--ac-bubble-border-width) var(--ac-bubble-border-style)
       var(--ac-bubble-border-color);
@@ -162,7 +166,9 @@
 
   .ac-speech-bubble--tail-start .ac-speech-bubble__tail {
     inset-block-start: 50%;
-    inset-inline-start: calc(-1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2);
+    inset-inline-start: calc(
+      -1 * var(--ac-bubble-tail-size) / 2 - var(--ac-bubble-border-width) / 2
+    );
     border-inline-start: var(--ac-bubble-border-width) var(--ac-bubble-border-style)
       var(--ac-bubble-border-color);
     border-block-end: var(--ac-bubble-border-width) var(--ac-bubble-border-style)
@@ -273,6 +279,13 @@
   @media print {
     .ac-speech-bubble__body {
       box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-speech-bubble {
+      transition: none;
+      animation: none;
     }
   }
 }

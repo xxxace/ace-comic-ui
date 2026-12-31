@@ -46,4 +46,11 @@
     font-size: var(--ac-font-size-xs);
     color: var(--ac-color-ink-muted);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-list {
+      transition: none;
+      animation: none;
+    }
+  }
 }

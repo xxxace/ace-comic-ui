@@ -62,4 +62,11 @@
       --ac-divider-color: CanvasText;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-divider {
+      transition: none;
+      animation: none;
+    }
+  }
 }

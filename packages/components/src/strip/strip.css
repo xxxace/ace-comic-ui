@@ -26,4 +26,11 @@
   .ac-strip--gap-lg {
     gap: var(--ac-space-6);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-strip {
+      transition: none;
+      animation: none;
+    }
+  }
 }

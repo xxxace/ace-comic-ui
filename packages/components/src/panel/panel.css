@@ -150,4 +150,11 @@
       display: none;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-panel {
+      transition: none;
+      animation: none;
+    }
+  }
 }

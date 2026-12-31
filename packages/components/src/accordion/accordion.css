@@ -98,23 +98,23 @@
 
   @keyframes ac-accordion-down {
     from {
-      block-size: 0;
       opacity: 0;
+      transform: translate3d(0, -6px, 0);
     }
     to {
-      block-size: var(--reka-accordion-content-height);
       opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
   }
 
   @keyframes ac-accordion-up {
     from {
-      block-size: var(--reka-accordion-content-height);
       opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
     to {
-      block-size: 0;
       opacity: 0;
+      transform: translate3d(0, -4px, 0);
     }
   }
 }
